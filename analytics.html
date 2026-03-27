@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khanofkhan</title>
+  <link rel="stylesheet" href="khanofkhan.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+  /* Keyframes for smooth horizontal scroll */
+  @keyframes marquee {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* Applies scrolling animation */
+  .animate-marquee {
+    display: inline-block;
+    white-space: nowrap;
+    animation: marquee 10s linear infinite; /* Adjust duration to control speed */
+    will-change: transform;
+  }
+
+  /* Container to hide overflow */
+  .marquee-container {
+    overflow: hidden;
+    background-color: #f3f4f6;
+  }
+
+
+  @keyframes marquee {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+
+  .animate-marquee {
+    display: inline-block;
+    white-space: nowrap;
+    animation: marquee 25s linear infinite;
+    will-change: transform;
+  }
+
+  .marquee-container {
+    overflow: hidden;
+    background-color: #f3f4f6;
+  }
+
+</style>
+
+  <script src="https://cdn.jsdelivr.net/npm/echarts/dist/echarts.min.js"></script>
+</head>
+<body class="bg-white text-gray-800">
+
+  <!-- 🔵 Crypto Ticker -->
+  <div class="marquee-container py-2">
+    <div class="flex whitespace-nowrap">
+      <div id="cryptoTicker" class="animate-marquee flex items-center gap-12 text-sm px-4"></div>
+      <div id="cryptoTickerClone" class="animate-marquee flex items-center gap-12 text-sm px-4"></div>
+      
+    </div>
+
+    <div id="cryptoTicker" class="animate-marquee flex items-center gap-6 sm:gap-12 text-xs sm:text-sm px-2 sm:px-4 whitespace-nowrap">
+  <span class="text-gray-400">
+    Subscribe now to KHANOFKHAN on YOUTUBE. Daily tips on crypto, investing, blockchain, finance, and AI!
+  </span>
+</div>
+<div id="cryptoTickerClone" class="animate-marquee flex items-center gap-6 sm:gap-12 text-xs sm:text-sm px-2 sm:px-4 whitespace-nowrap"></div>  
+  
+    
+  </div>
+  
+  <!-- Navbar -->
+<nav class="flex justify-between items-center px-6 py-4 bg-white shadow-md relative">
+  <!-- Logo -->
+  <div class="flex items-center">
+    <img src="khanofkhan.png?text=K" alt="Logo" class="w-15 h-10 mr-2">
+    <h1 class="text-2xl font-bold text-[#10375C]">khanofkhan</h1>
+  </div>
+
+  
+  
+  <!-- Desktop Menu -->
+  <div class="hidden md:flex items-center space-x-6">
+    <a href="khanofkhan.html" class="text-[#10375C] hover:text-green-600">Home</a>
+    <a href="YouTube.html" class="text-[#10375C] hover:text-green-600">YouTube</a>
+    <a href="market.html" class="text-[#10375C] hover:text-green-600">Market</a>
+    <a href="about.html" class="text-[#10375C] hover:text-green-600">About</a>
+    <a href="contacts.html" class="text-[#10375C] hover:text-green-600">Contact</a>
+    <a href="signup.html" class="text-[#10375C] hover:text-green-600">Sign up</a>
+  </div>
+
+
+  <!-- Icons + Hamburger -->
+  <div class="flex items-center space-x-4 md:hidden">
+    
+    <div class="relative">
+  <span class="absolute -top-1 -right-2 bg-green-600 text-white rounded-full text-xs px-1">0</span>
+  <svg class="w-6 h-6 text-[#10375C]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+    <path d="M3 3h18l-1.5 13.5h-15zM7 22a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm6 0a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"/>
+  </svg>
+</div>
+    
+    <!-- Hamburger Button -->
+    <button id="menuBtn" class="focus:outline-none">
+      <svg class="w-6 h-6 text-[#10375C]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="absolute top-full left-0 w-full bg-white shadow-md hidden flex-col px-6 py-4 space-y-3 md:hidden z-10">
+    <a href="khanofkhan.html" class="block text-[#10375C] hover:text-green-600">Home</a>
+    <a href="YouTube.html" class="block text-[#10375C] hover:text-green-600">YouTube</a>
+        <a href="market.html" class="block text-[#10375C] hover:text-green-600">Market</a>
+    <a href="about.html" class="block text-[#10375C] hover:text-green-600">About</a>
+    <a href="contacts.html" class="block text-[#10375C] hover:text-green-600">Contact</a>
+     <a href="signup.html" class="block text-[#10375C] hover:text-green-600">Sign up</a>
+  </div>
+</nav>
+  
+   <!-- 🔍 Search Bar Section -->
+<section class="bg-gray-50 py-4 shadow-sm">
+  <div class="max-w-4xl mx-auto px-4">
+    <form class="flex items-center">
+      <input
+        type="text"
+        placeholder="Search articles..."
+        class="flex-grow px-4 py-2 border border-gray-300 rounded-l-md focus:outline-none focus:ring-2 focus:ring-green-500 text-sm"
+      />
+      <button
+        type="submit"
+        class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-r-md text-sm"
+      >
+        🔍 Search
+      </button>
+    </form>
+  </div>
+</section>
+  <!-- 1. Analytics -->
+<section class="lg:col-span-3">
+  <!-- Header with date filter -->
+  <div class="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+  <h2 class="text-lg font-semibold text-center sm:text-left">Analytics</h2>
+  
+  <div class="flex justify-center sm:justify-end">
+    <label for="analyticsRange" class="sr-only">Range</label>
+    <select id="analyticsRange" class="w-full sm:w-auto rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm">
+      <option value="7d">Last 7 days</option>
+      <option value="30d">Last 30 days</option>
+      <option value="12m">Last 12 months</option>
+    </select>
+  </div>
+</div>
+
+  <!-- Overview List -->
+  <div class="mb-6 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+    <h3 class="mb-4 text-base font-semibold text-gray-800">Analytics Overview</h3>
+    <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 text-sm text-gray-700">
+      <li class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-blue-600"></span> Blog Performance Metrics</li>
+      <li class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-emerald-600"></span> Audience &amp; Traffic</li>
+      <li class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-amber-500"></span> Engagement Analysis</li>
+      <li class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-indigo-600"></span> User Stats</li>
+      <li class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-fuchsia-600"></span> Authors &amp; Moderator Stats</li>
+      <li class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-rose-500"></span> Content Categories &amp; Tags</li>
+      <li class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-teal-600"></span> Monetization</li>
+      <li class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-slate-500"></span> System Health</li>
+    </ul>
+  </div>
+
+  <!-- KPI Cards (kept from your design) -->
+  <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4 mb-6">
+    <!-- Card: Visitors -->
+    <div class="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
+      <div class="flex items-center justify-between">
+        <p class="text-sm text-gray-500">Visitors</p>
+        <span class="rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-700">+8.4%</span>
+      </div>
+      <p class="mt-2 text-2xl font-semibold">12,487</p>
+      <div class="mt-4 h-2 w-full overflow-hidden rounded-full bg-gray-100">
+        <div class="h-full w-3/4 rounded-full bg-gray-900"></div>
+      </div>
+    </div>
+    <!-- Card: Signups -->
+    <div class="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
+      <div class="flex items-center justify-between">
+        <p class="text-sm text-gray-500">Sign ups</p>
+        <span class="rounded-full bg-red-100 px-2 py-0.5 text-xs font-medium text-red-700">-1.2%</span>
+      </div>
+      <p class="mt-2 text-2xl font-semibold">1,042</p>
+      <div class="mt-4 h-2 w-full overflow-hidden rounded-full bg-gray-100">
+        <div class="h-full w-2/5 rounded-full bg-gray-900"></div>
+      </div>
+    </div>
+    <!-- Card: Page Views -->
+    <div class="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
+      <div class="flex items-center justify-between">
+        <p class="text-sm text-gray-500">Page views</p>
+        <span class="rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-700">+3.1%</span>
+      </div>
+      <p class="mt-2 text-2xl font-semibold">58,930</p>
+      <div class="mt-4 h-2 w-full overflow-hidden rounded-full bg-gray-100">
+        <div class="h-full w-4/5 rounded-full bg-gray-900"></div>
+      </div>
+    </div>
+    <!-- Card: Conversions -->
+    <div class="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
+      <div class="flex items-center justify-between">
+        <p class="text-sm text-gray-500">Conversions</p>
+        <span class="rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-700">+0.6%</span>
+      </div>
+      <p class="mt-2 text-2xl font-semibold">3.4%</p>
+      <div class="mt-4 h-2 w-full overflow-hidden rounded-full bg-gray-100">
+        <div class="h-full w-1/3 rounded-full bg-gray-900"></div>
+      </div>
+    </div>
+    
+    <!-- Card: Monetization -->
+<div class="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
+  <div class="flex items-center justify-between">
+    <p class="text-sm text-gray-500">Monetization</p>
+    <span class="rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-700">+8.5%</span>
+  </div>
+  <p class="mt-2 text-2xl font-semibold">$12,540</p>
+  <div class="mt-4 h-2 w-full overflow-hidden rounded-full bg-gray-100">
+    <div class="h-full w-3/4 rounded-full bg-green-600"></div>
+  </div>
+</div>
+  </div>
+
+  
+  
+  
+  
+  
+  
+  <main class="p-6 bg-gray-100 min-h-screen">
+  <h1 class="text-3xl font-bold mb-6">Admin Dashboard</h1>
+
+  <!-- 1. Analytics -->
+  <section class="mb-10 bg-white rounded-lg shadow p-6">
+    <h2 class="text-xl font-semibold mb-4">Blog Performance Metrics</h2>
+    <div id="blogPerformanceChart" class="w-full h-64"></div>
+  </section>
+
+  <!-- 2. Audience & Traffic -->
+  <section class="mb-10 bg-white rounded-lg shadow p-6">
+    <h2 class="text-xl font-semibold mb-4">Audience & Traffic</h2>
+    <div id="audienceTrafficChart" class="w-full h-64"></div>
+  </section>
+
+  <!-- 3. Engagement Analysis -->
+  <section class="mb-10 bg-white rounded-lg shadow p-6">
+    <h2 class="text-xl font-semibold mb-4">Engagement Analysis</h2>
+    <div id="engagementAnalysisChart" class="w-full h-64"></div>
+  </section>
+
+  <!-- 4. User Stats -->
+  <section class="mb-10 bg-white rounded-lg shadow p-6">
+    <h2 class="text-xl font-semibold mb-4">User Stats</h2>
+    <div id="userStatsChart" class="w-full h-64"></div>
+  </section>
+
+  <!-- 5. Authors & Moderator Stats -->
+  <section class="mb-10 bg-white rounded-lg shadow p-6">
+    <h2 class="text-xl font-semibold mb-4">Authors & Moderator Stats</h2>
+    <div id="authorsModeratorsChart" class="w-full h-64"></div>
+  </section>
+
+  <!-- 6. Content Categories & Tags -->
+  <section class="mb-10 bg-white rounded-lg shadow p-6">
+    <h2 class="text-xl font-semibold mb-4">Content Categories & Tags</h2>
+    <div id="contentCategoriesChart" class="w-full h-64"></div>
+  </section>
+
+  <!-- 7. Monetization -->
+  <section class="mb-10 bg-white rounded-lg shadow p-6">
+    <h2 class="text-xl font-semibold mb-4">Monetization</h2>
+    <div id="monetizationChart" class="w-full h-64"></div>
+  </section>
+
+  <!-- 8. System Health -->
+  <section class="mb-10 bg-white rounded-lg shadow p-6">
+    <h2 class="text-xl font-semibold mb-4">System Health</h2>
+    <div id="systemHealthChart" class="w-full h-64"></div>
+  </section>
+
+</main>
+
+<!-- ECharts CDN -->
+<script src="https://cdn.jsdelivr.net/npm/echarts/dist/echarts.min.js"></script>
+
+<script>
+  function createChart(id, title, categories, data) {
+    var chart = echarts.init(document.getElementById(id));
+    var option = {
+      title: { text: title },
+      tooltip: {},
+      xAxis: { type: 'category', data: categories },
+      yAxis: { type: 'value' },
+      series: [{ type: 'bar', data: data }]
+    };
+    chart.setOption(option);
+  }
+
+  // Sample charts with dummy data
+  createChart('blogPerformanceChart', 'Blog Performance', ['Jan', 'Feb', 'Mar', 'Apr'], [500, 1200, 900, 1400]);
+  createChart('audienceTrafficChart', 'Audience & Traffic', ['Jan', 'Feb', 'Mar', 'Apr'], [1500, 2200, 1800, 2500]);
+  createChart('engagementAnalysisChart', 'Engagement Analysis', ['Jan', 'Feb', 'Mar', 'Apr'], [80, 90, 75, 88]);
+  createChart('userStatsChart', 'User Stats', ['New', 'Active', 'Inactive'], [300, 1200, 150]);
+  createChart('authorsModeratorsChart', 'Authors & Moderators', ['Authors', 'Moderators'], [15, 5]);
+  createChart('contentCategoriesChart', 'Content Categories', ['Crypto', 'AI', 'Finance', 'Lifestyle'], [20, 15, 30, 10]);
+  createChart('monetizationChart', 'Monetization', ['Ads', 'Subs', 'Donations'], [500, 800, 200]);
+  createChart('systemHealthChart', 'System Health', ['CPU', 'Memory', 'Disk'], [60, 45, 70]);
+</script>
+  
+  
+  <div class="trending-news">
+  <h2>Before You Go:</h2>
+  <ul class="news-list">
+    <li>
+  <span class="news-number">1</span>
+  <div class="news-content">
+    <h3>
+      <a href="storecrypto.html" class="text-[#10375C] hover:text-green-600" ">
+        How to Store Your Crypto Safely (Hardware vs Software Wallets)
+      </a>
+    </h3>
+    <div class="news-meta">
+      <span>1 February, 2019</span>
+      <span class="comments">💬 0</span>
+    </div>
+  </div>
+</li>
+    <li>
+      <span class="news-number">2</span>
+      <div class="news-content">
+        <h3><a href="scams.html" class="text-[#10375C] hover:text-green-600" ">
+       Avoid These Common Crypto Scams</h3>
+        </a>
+          <div class="news-meta">
+          <span>13 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="news-number">3</span>
+      <div class="news-content">
+        <h3><a href="spot.html" class="text-[#10375C] hover:text-green-600" ">
+    How to Spot a Fake Crypto Website or App</h3>
+        </a>
+          <div class="news-meta">
+          <span>11 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="news-number">4</span>
+      <div class="news-content">
+        <h3><a href="seedphrase.html" class="text-[#10375C] hover:text-green-600" ">
+          Why You Should Never Share Your Seed Phrase
+        </a>
+          </h3>
+        <div class="news-meta">
+          <span>7 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="news-number">5</span>
+      <div class="news-content">
+        <h3><a href="wallet.html" class="text-[#10375C] hover:text-green-600" ">
+          Hot Wallet vs Cold Wallet: What’s the Difference?
+        </a>
+       </h3>
+        <div class="news-meta">
+          <span>5 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="news-number">6</span>
+      <div class="news-content">
+        <h3><a href="holding.html" class="text-[#10375C] hover:text-green-600" ">
+          Best Cold Wallets for Long-Term Holding
+        </a>
+        </h3>
+        <div class="news-meta">
+          <span>5 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+  </ul>
+</div>
+  
+  <!-- Footer -->
+  <footer class="bg-[#0E1621] text-gray-300 py-16 px-6">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-12">
+
+      <!-- Logo and Links -->
+      <div>
+        <div class="flex items-center mb-8">
+          <img src="khanofkhan.png" alt="Logo" class="w-10 h-10 mr-2">
+          <h1 class="text-2xl font-bold text-white">khanofkhan</h1>
+        </div>
+        <ul class="space-y-4 text-sm">
+          <li><a href="about.html" class="hover:underline">About Us</a></li>
+          <li><a href="terms.html" class="hover:underline">Terms & Conditions</a></li>
+          <li><a href="privacy.html" class="hover:underline">Privacy Policy</a></li>
+          <li><a href="adoption.html" class="hover:underline">Adoption & Community</a></li>
+          <li><a href="blockchain.html" class="hover:underline">Blockchain</a></li>
+          <li><a href="investing.html" class="hover:underline">Investing</a></li>
+          <li><a href="contacts.html" class="hover:underline">Contacts</a></li>
+        </ul>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="lg:col-span-2">
+        <h2 class="text-xl font-semibold text-white mb-4">Subscribe to Our Newsletter</h2>
+        <p class="text-sm mb-4">Stay updated with the latest news on crypto, investing, and blockchain from Khanofkhan.</p>
+        <form class="flex flex-col sm:flex-row gap-4">
+          <input
+            type="email"
+            placeholder="Enter your email"
+            class="w-full px-4 py-2 rounded border border-gray-500 bg-transparent text-white placeholder-gray-400"
+          />
+          <button
+            type="submit"
+            class="px-6 py-2 bg-green-500 hover:bg-green-600 text-white rounded transition"
+          >
+            Subscribe
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Bottom note -->
+    <div class="text-center text-xs text-gray-500 mt-12">&copy; 2025 Khanofkhan. All rights reserved.</div>
+
+    <!-- Scroll to Top Button -->
+    <div class="fixed bottom-4 right-4">
+      <a href="#" class="bg-green-500 text-white p-3 rounded-full shadow hover:bg-green-600 transition">
+        ▲
+      </a>
+    </div>
+    
+     <!-- 🔵 Crypto JS Logic -->
+  <script>
+    async function fetchCryptoPrices() {
+      try {
+        const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,binancecoin,cardano&vs_currencies=usd&include_24hr_change=true');
+        const data = await res.json();
+
+        const cryptos = {
+  bitcoin: { name: 'Bitcoin', logo: 'https://assets.coingecko.com/coins/images/1/small/bitcoin.png' },
+  ethereum: { name: 'Ethereum', logo: 'https://assets.coingecko.com/coins/images/279/small/ethereum.png' },
+  solana: { name: 'Solana', logo: 'https://assets.coingecko.com/coins/images/4128/small/solana.png' },
+  binancecoin: { name: 'Binance Coin', logo: 'https://assets.coingecko.com/coins/images/825/small/binance-coin-logo.png' },
+  cardano: { name: 'Cardano', logo: 'https://assets.coingecko.com/coins/images/975/small/cardano.png' },
+};
+
+        const tickerHTML = Object.keys(cryptos).map(key => {
+          const coin = cryptos[key];
+          const price = data[key].usd;
+          const change = data[key].usd_24h_change.toFixed(2);
+          const isUp = change >= 0;
+
+          return `
+            <div class="flex items-center space-x-2">
+              <img src="${coin.logo}" alt="${coin.name}" class="w-5 h-5">
+              <strong>${coin.name}</strong>
+              <span>$${price.toLocaleString()}</span>
+              <span class="${isUp ? 'text-green-600' : 'text-red-600'}">
+                ${isUp ? '▲' : '▼'} ${Math.abs(change)}%
+              </span>
+            </div>
+          `;
+        }).join('');
+
+        document.getElementById('cryptoTicker').innerHTML = tickerHTML;
+        document.getElementById('cryptoTickerClone').innerHTML = tickerHTML;
+
+      } catch (err) {
+        console.error('Error loading crypto prices:', err);
+        document.getElementById('cryptoTicker').innerHTML = '<span class="text-red-600"></span>';
+      }
+    }
+
+    fetchCryptoPrices();
+    setInterval(fetchCryptoPrices, 60000); // update every 1 min
+  </script>
+    
+  </footer>
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+  });
+</script>
+  
+  <script>
+  // Initialize the chart
+  var chartDom = document.getElementById('blogPerformanceChart');
+  var myChart = echarts.init(chartDom);
+
+  // Chart options
+  var option = {
+    title: {
+      text: 'Blog Performance Metrics'
+    },
+    tooltip: {},
+    xAxis: {
+      type: 'category',
+      data: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun']
+    },
+    yAxis: {
+      type: 'value'
+    },
+    series: [{
+      name: 'Views',
+      type: 'bar',
+      data: [500, 1200, 900, 1400, 1000, 1800]
+    }]
+  };
+
+  // Set options and render
+  myChart.setOption(option);
+</script>
+  
+</body>
+</html>

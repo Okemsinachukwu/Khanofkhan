@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khanofkhan</title>
+  <link rel="stylesheet" href="khanofkhan.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+  /* Keyframes for smooth horizontal scroll */
+  @keyframes marquee {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* Applies scrolling animation */
+  .animate-marquee {
+    display: inline-block;
+    white-space: nowrap;
+    animation: marquee 10s linear infinite; /* Adjust duration to control speed */
+    will-change: transform;
+  }
+
+  /* Container to hide overflow */
+  .marquee-container {
+    overflow: hidden;
+    background-color: #f3f4f6;
+  }
+
+
+  @keyframes marquee {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+
+  .animate-marquee {
+    display: inline-block;
+    white-space: nowrap;
+    animation: marquee 25s linear infinite;
+    will-change: transform;
+  }
+
+  .marquee-container {
+    overflow: hidden;
+    background-color: #f3f4f6;
+  }
+
+</style>
+
+</head>
+<body class="bg-white text-gray-800">
+
+  <!-- 🔵 Crypto Ticker -->
+  <div class="marquee-container py-2">
+    <div class="flex whitespace-nowrap">
+      <div id="cryptoTicker" class="animate-marquee flex items-center gap-12 text-sm px-4"></div>
+      <div id="cryptoTickerClone" class="animate-marquee flex items-center gap-12 text-sm px-4"></div>
+      
+    </div>
+
+    <div id="cryptoTicker" class="animate-marquee flex items-center gap-6 sm:gap-12 text-xs sm:text-sm px-2 sm:px-4 whitespace-nowrap">
+  <span class="text-gray-400">
+    Subscribe now to KHANOFKHAN on YOUTUBE. Daily tips on crypto, investing, blockchain, finance, and AI!
+  </span>
+</div>
+<div id="cryptoTickerClone" class="animate-marquee flex items-center gap-6 sm:gap-12 text-xs sm:text-sm px-2 sm:px-4 whitespace-nowrap"></div>  
+  
+    
+  </div>
+  
+  <!-- Navbar -->
+<nav class="flex justify-between items-center px-6 py-4 bg-white shadow-md relative">
+  <!-- Logo -->
+  <div class="flex items-center">
+    <img src="khanofkhan.png?text=K" alt="Logo" class="w-15 h-10 mr-2">
+    <h1 class="text-2xl font-bold text-[#10375C]">khanofkhan</h1>
+  </div>
+
+  
+  
+  <!-- Desktop Menu -->
+  <div class="hidden md:flex items-center space-x-6">
+    <a href="khanofkhan.html" class="text-[#10375C] hover:text-green-600">Home</a>
+    <a href="YouTube.html" class="text-[#10375C] hover:text-green-600">YouTube</a>
+    <a href="market.html" class="text-[#10375C] hover:text-green-600">Market</a>
+    <a href="about.html" class="text-[#10375C] hover:text-green-600">About</a>
+    <a href="contacts.html" class="text-[#10375C] hover:text-green-600">Contact</a>
+    <a href="signup.html" class="text-[#10375C] hover:text-green-600">Sign up</a>
+  </div>
+
+
+  <!-- Icons + Hamburger -->
+  <div class="flex items-center space-x-4 md:hidden">
+    
+    <div class="relative">
+  <span class="absolute -top-1 -right-2 bg-green-600 text-white rounded-full text-xs px-1">0</span>
+  <svg class="w-6 h-6 text-[#10375C]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+    <path d="M3 3h18l-1.5 13.5h-15zM7 22a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm6 0a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"/>
+  </svg>
+</div>
+    
+    <!-- Hamburger Button -->
+    <button id="menuBtn" class="focus:outline-none">
+      <svg class="w-6 h-6 text-[#10375C]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="absolute top-full left-0 w-full bg-white shadow-md hidden flex-col px-6 py-4 space-y-3 md:hidden z-10">
+    <a href="khanofkhan.html" class="block text-[#10375C] hover:text-green-600">Home</a>
+    <a href="YouTube.html" class="block text-[#10375C] hover:text-green-600">YouTube</a>
+        <a href="market.html" class="block text-[#10375C] hover:text-green-600">Market</a>
+    <a href="about.html" class="block text-[#10375C] hover:text-green-600">About</a>
+    <a href="contacts.html" class="block text-[#10375C] hover:text-green-600">Contact</a>
+     <a href="signup.html" class="block text-[#10375C] hover:text-green-600">Sign up</a>
+  </div>
+</nav>
+  
+   <!-- 🔍 Search Bar Section -->
+<section class="bg-gray-50 py-4 shadow-sm">
+  <div class="max-w-4xl mx-auto px-4">
+    <form class="flex items-center">
+      <input
+        type="text"
+        placeholder="Search articles..."
+        class="flex-grow px-4 py-2 border border-gray-300 rounded-l-md focus:outline-none focus:ring-2 focus:ring-green-500 text-sm"
+      />
+      <button
+        type="submit"
+        class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-r-md text-sm"
+      >
+        🔍 Search
+      </button>
+    </form>
+  </div>
+</section>
+  
+  <main class="min-h-screen bg-gray-50 text-gray-900 p-4 sm:p-6">
+  <!-- Top bar -->
+  <header class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <h1 class="text-2xl font-bold tracking-tight">Admin Dashboard</h1>
+    <div class="flex items-center gap-2">
+      <button class="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm shadow-sm hover:bg-gray-100">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+        New Item
+      </button>
+      <button class="rounded-xl bg-gray-900 px-3 py-2 text-sm font-medium text-white shadow-sm hover:bg-black/90">Publish</button>
+    </div>
+  </header>
+
+  <div class="grid gap-6 lg:grid-cols-3">
+    <!-- 1. Analytics -->
+   
+    <!-- 1. Analytics -->
+<section class="lg:col-span-3">
+  <!-- Header with date filter -->
+  <div class="mb-3 flex items-center justify-between">
+    <h2 class="text-lg font-semibold hover:text-green-600"><a href="analytics.html"> 1. Analytics </a></h2>
+    
+  </div>
+
+  
+ <!-- 2. Give Permission -->
+<section class="w-full px-6 py-8">
+  <div class="max-w-6xl mx-auto">
+    <h2 class="mb-6 text-lg font-semibold">2. Give Permission</h2>
+
+    <!-- Responsive grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-fr">
+
+      <!-- Assign user to role -->
+      <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm flex flex-col">
+        <label class="block text-sm font-medium">Select User</label>
+        <input 
+          type="text" 
+          placeholder="Search or type username…" 
+          class="mt-2 w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:border-gray-400 focus:outline-none" 
+        />
+        <p class="mt-2 text-xs text-gray-500">Assign roles to a user below.</p>
+      </div>
+
+      <!-- Role: Author -->
+      <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm flex flex-col">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <h3 class="font-semibold text-base sm:text-lg">Author</h3>
+          <label class="inline-flex cursor-pointer items-center">
+            <input type="checkbox" class="peer sr-only">
+            <span class="h-5 w-9 rounded-full bg-gray-200 transition peer-checked:bg-gray-900"></span>
+          </label>
+        </div>
+        <ul class="mt-4 list-disc space-y-1 pl-5 text-sm text-gray-600">
+          <li>Create and edit own posts</li>
+          <li>Upload media</li>
+          <li>Cannot publish without approval</li>
+        </ul>
+      </div>
+
+      <!-- Role: Moderator -->
+      <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm flex flex-col">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <h3 class="font-semibold text-base sm:text-lg">Moderator</h3>
+          <label class="inline-flex cursor-pointer items-center">
+            <input type="checkbox" class="peer sr-only">
+            <span class="h-5 w-9 rounded-full bg-gray-200 transition peer-checked:bg-gray-900"></span>
+          </label>
+        </div>
+        <ul class="mt-4 list-disc space-y-1 pl-5 text-sm text-gray-600">
+          <li>Review & approve posts</li>
+          <li>Manage comments</li>
+          <li>Limited access to settings</li>
+        </ul>
+      </div>
+
+      <!-- Save Button -->
+      <div class="sm:col-span-2 lg:col-span-3">
+        <button class="w-full rounded-lg bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-black/90">
+          Save Permissions
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+  
+    <!-- 3. Edit Pages -->
+    <section class="lg:col-span-2">
+      <h2 class="mb-3 text-lg font-semibold">2. Edit Pages</h2>
+
+      <!-- Menu Page -->
+      <div class="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
+        <div class="mb-3 flex items-center justify-between">
+          <h3 class="font-semibold">*menu Page*</h3>
+          <div class="flex items-center gap-2">
+            <input type="text" placeholder="Add new menu item…" class="w-44 rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm">
+            <button class="rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm hover:bg-gray-100">Add</button>
+          </div>
+        </div>
+        <ul class="divide-y divide-gray-100 text-sm">
+          <!-- helper template for an item -->
+          <!-- Repeat for each page item -->
+          <li class="flex items-center justify-between gap-3 py-2">
+            <div class="flex items-center gap-3">
+              <span class="cursor-grab rounded-lg border border-gray-200 px-2 py-1 text-xs text-gray-500">≡</span>
+              <span>Home</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button class="rounded-lg border border-gray-200 px-2 py-1 hover:bg-gray-100">Edit</button>
+              <button class="rounded-lg border border-red-200 text-red-700 px-2 py-1 hover:bg-red-50">Delete</button>
+            </div>
+          </li>
+          <li class="flex items-center justify-between gap-3 py-2">
+            <div class="flex items-center gap-3">
+              <span class="cursor-grab rounded-lg border border-gray-200 px-2 py-1 text-xs text-gray-500">≡</span>
+              <span>YouTube</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button class="rounded-lg border border-gray-200 px-2 py-1 hover:bg-gray-100">Edit</button>
+              <button class="rounded-lg border border-red-200 text-red-700 px-2 py-1 hover:bg-red-50">Delete</button>
+            </div>
+          </li>
+          <li class="flex items-center justify-between gap-3 py-2">
+            <div class="flex items-center gap-3">
+              <span class="cursor-grab rounded-lg border border-gray-200 px-2 py-1 text-xs text-gray-500">≡</span>
+              <span>Market</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button class="rounded-lg border border-gray-200 px-2 py-1 hover:bg-gray-100">Edit</button>
+              <button class="rounded-lg border border-red-200 text-red-700 px-2 py-1 hover:bg-red-50">Delete</button>
+            </div>
+          </li>
+          <li class="flex items-center justify-between gap-3 py-2">
+            <div class="flex items-center gap-3">
+              <span class="cursor-grab rounded-lg border border-gray-200 px-2 py-1 text-xs text-gray-500">≡</span>
+              <span>About</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button class="rounded-lg border border-gray-200 px-2 py-1 hover:bg-gray-100">Edit</button>
+              <button class="rounded-lg border border-red-200 text-red-700 px-2 py-1 hover:bg-red-50">Delete</button>
+            </div>
+          </li>
+          <li class="flex items-center justify-between gap-3 py-2">
+            <div class="flex items-center gap-3">
+              <span class="cursor-grab rounded-lg border border-gray-200 px-2 py-1 text-xs text-gray-500">≡</span>
+              <span>Contact</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button class="rounded-lg border border-gray-200 px-2 py-1 hover:bg-gray-100">Edit</button>
+              <button class="rounded-lg border border-red-200 text-red-700 px-2 py-1 hover:bg-red-50">Delete</button>
+            </div>
+          </li>
+          <li class="flex items-center justify-between gap-3 py-2">
+            <div class="flex items-center gap-3">
+              <span class="cursor-grab rounded-lg border border-gray-200 px-2 py-1 text-xs text-gray-500">≡</span>
+              <span>Sign up</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button class="rounded-lg border border-gray-200 px-2 py-1 hover:bg-gray-100">Edit</button>
+              <button class="rounded-lg border border-red-200 text-red-700 px-2 py-1 hover:bg-red-50">Delete</button>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Footer link page -->
+      <div class="mt-6 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
+        <div class="mb-3 flex items-center justify-between">
+          <h3 class="font-semibold">*footer_link_page*</h3>
+          <div class="flex items-center gap-2">
+            <input type="text" placeholder="Add new footer link…" class="w-56 rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm">
+            <button class="rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm hover:bg-gray-100">Add</button>
+          </div>
+        </div>
+        <ul class="grid gap-2 sm:grid-cols-2">
+          <!-- Each item -->
+          <li class="flex items-center justify-between rounded-xl border border-gray-100 bg-gray-50 px-3 py-2">
+            <span>About us</span>
+            <div class="flex items-center gap-2">
+              <button class="rounded-lg border border-gray-200 px-2 py-1 hover:bg-gray-100 text-sm">Edit</button>
+              <button class="rounded-lg border border-red-200 text-red-700 px-2 py-1 hover:bg-red-50 text-sm">Delete</button>
+            </div>
+          </li>
+          <li class="flex items-center justify-between rounded-xl border border-gray-100 bg-gray-50 px-3 py-2">
+            <span>Terms and Condition</span>
+            <div class="flex items-center gap-2">
+              <button class="rounded-lg border border-gray-200 px-2 py-1 hover:bg-gray-100 text-sm">Edit</button>
+              <button class="rounded-lg border border-red-200 text-red-700 px-2 py-1 hover:bg-red-50 text-sm">Delete</button>
+            </div>
+          </li>
+          <li class="flex items-center justify-between rounded-xl border border-gray-100 bg-gray-50 px-3 py-2">
+            <span>Privacy policy</span>
+            <div class="flex items-center gap-2">
+              <button class="rounded-lg border border-gray-200 px-2 py-1 hover:bg-gray-100 text-sm">Edit</button>
+              <button class="rounded-lg border border-red-200 text-red-700 px-2 py-1 hover:bg-red-50 text-sm">Delete</button>
+            </div>
+          </li>
+          <li class="flex items-center justify-between rounded-xl border border-gray-100 bg-gray-50 px-3 py-2">
+            <span>Adoption &amp; Community</span>
+            <div class="flex items-center gap-2">
+              <button class="rounded-lg border border-gray-200 px-2 py-1 hover:bg-gray-100 text-sm">Edit</button>
+              <button class="rounded-lg border border-red-200 text-red-700 px-2 py-1 hover:bg-red-50 text-sm">Delete</button>
+            </div>
+          </li>
+          <li class="flex items-center justify-between rounded-xl border border-gray-100 bg-gray-50 px-3 py-2">
+            <span>Blockchain</span>
+            <div class="flex items-center gap-2">
+              <button class="rounded-lg border border-gray-200 px-2 py-1 hover:bg-gray-100 text-sm">Edit</button>
+              <button class="rounded-lg border border-red-200 text-red-700 px-2 py-1 hover:bg-red-50 text-sm">Delete</button>
+            </div>
+          </li>
+          <li class="flex items-center justify-between rounded-xl border border-gray-100 bg-gray-50 px-3 py-2">
+            <span>Investing</span>
+            <div class="flex items-center gap-2">
+              <button class="rounded-lg border border-gray-200 px-2 py-1 hover:bg-gray-100 text-sm">Edit</button>
+              <button class="rounded-lg border border-red-200 text-red-700 px-2 py-1 hover:bg-red-50 text-sm">Delete</button>
+            </div>
+          </li>
+          <li class="flex items-center justify-between rounded-xl border border-gray-100 bg-gray-50 px-3 py-2">
+            <span>Contact's</span>
+            <div class="flex items-center gap-2">
+              <button class="rounded-lg border border-gray-200 px-2 py-1 hover:bg-gray-100 text-sm">Edit</button>
+              <button class="rounded-lg border border-red-200 text-red-700 px-2 py-1 hover:bg-red-50 text-sm">Delete</button>
+            </div>
+          </li>
+          <li class="flex items-center justify-between rounded-xl border border-gray-100 bg-gray-50 px-3 py-2">
+            <span>Newsletter</span>
+            <div class="flex items-center gap-2">
+              <button class="rounded-lg border border-gray-200 px-2 py-1 hover:bg-gray-100 text-sm">Edit</button>
+              <button class="rounded-lg border border-red-200 text-red-700 px-2 py-1 hover:bg-red-50 text-sm">Delete</button>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. Categories Page -->
+    <section class="lg:col-span-3">
+      <h2 class="mb-3 text-lg font-semibold">3. Categories Page</h2>
+      <div class="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
+        <div class="mb-4 flex flex-wrap items-center gap-2">
+          <input type="text" placeholder="Add new category…" class="w-56 rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm">
+          <button class="rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm hover:bg-gray-100">Add</button>
+          <div class="ml-auto">
+            <label class="mr-2 text-sm text-gray-600">Sort</label>
+            <select class="rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm">
+              <option>A–Z</option>
+              <option>Z–A</option>
+              <option>Newest</option>
+            </select>
+          </div>
+        </div>
+        <ul class="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+          <!-- Category pill rows -->
+          <li class="flex items-center justify-between rounded-xl border border-gray-100 bg-gray-50 px-3 py-2">
+            <span>Mining</span>
+            <div class="flex items-center gap-2">
+              <button class="rounded-lg border border-gray-200 px-2 py-1 text-sm hover:bg-gray-100">Rename</button>
+              <button class="rounded-lg border border-red-200 text-red-700 px-2 py-1 text-sm hover:bg-red-50">Delete</button>
+            </div>
+          </li>
+          <li class="flex items-center justify-between rounded-xl border border-gray-100 bg-gray-50 px-3 py-2">
+            <span>Crypto</span>
+            <div class="flex items-center gap-2">
+              <button class="rounded-lg border border-gray-200 px-2 py-1 text-sm hover:bg-gray-100">Rename</button>
+              <button class="rounded-lg border border-red-200 text-red-700 px-2 py-1 text-sm hover:bg-red-50">Delete</button>
+            </div>
+          </li>
+          <li class="flex items-center justify-between rounded-xl border border-gray-100 bg-gray-50 px-3 py-2">
+            <span>Blockchain</span>
+            <div class="flex items-center gap-2">
+              <button class="rounded-lg border border-gray-200 px-2 py-1 text-sm hover:bg-gray-100">Rename</button>
+              <button class="rounded-lg border border-red-200 text-red-700 px-2 py-1 text-sm hover:bg-red-50">Delete</button>
+            </div>
+          </li>
+          <li class="flex items-center justify-between rounded-xl border border-gray-100 bg-gray-50 px-3 py-2">
+            <span>Investing</span>
+            <div class="flex items-center gap-2">
+              <button class="rounded-lg border border-gray-200 px-2 py-1 text-sm hover:bg-gray-100">Rename</button>
+              <button class="rounded-lg border border-red-200 text-red-700 px-2 py-1 text-sm hover:bg-red-50">Delete</button>
+            </div>
+          </li>
+          <li class="flex items-center justify-between rounded-xl border border-gray-100 bg-gray-50 px-3 py-2">
+            <span>Finance</span>
+            <div class="flex items-center gap-2">
+              <button class="rounded-lg border border-gray-200 px-2 py-1 text-sm hover:bg-gray-100">Rename</button>
+              <button class="rounded-lg border border-red-200 text-red-700 px-2 py-1 text-sm hover:bg-red-50">Delete</button>
+            </div>
+          </li>
+          <li class="flex items-center justify-between rounded-xl border border-gray-100 bg-gray-50 px-3 py-2">
+            <span>Artificial Intelligence</span>
+            <div class="flex items-center gap-2">
+              <button class="rounded-lg border border-gray-200 px-2 py-1 text-sm hover:bg-gray-100">Rename</button>
+              <button class="rounded-lg border border-red-200 text-red-700 px-2 py-1 text-sm hover:bg-red-50">Delete</button>
+            </div>
+          </li>
+          <li class="flex items-center justify-between rounded-xl border border-gray-100 bg-gray-50 px-3 py-2">
+            <span>Fitness &amp; Lifestyle</span>
+            <div class="flex items-center gap-2">
+              <button class="rounded-lg border border-gray-200 px-2 py-1 text-sm hover:bg-gray-100">Rename</button>
+              <button class="rounded-lg border border-red-200 text-red-700 px-2 py-1 text-sm hover:bg-red-50">Delete</button>
+            </div>
+          </li>
+          <li class="flex items-center justify-between rounded-xl border border-gray-100 bg-gray-50 px-3 py-2">
+            <span>Merchandise</span>
+            <div class="flex items-center gap-2">
+              <button class="rounded-lg border border-gray-200 px-2 py-1 text-sm hover:bg-gray-100">Rename</button>
+              <button class="rounded-lg border border-red-200 text-red-700 px-2 py-1 text-sm hover:bg-red-50">Delete</button>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <!-- Sticky footer actions -->
+  <div class="pointer-events-none sticky bottom-4 mt-8 flex justify-end">
+    <div class="pointer-events-auto flex items-center gap-2 rounded-2xl border border-gray-200 bg-white p-2 shadow-lg">
+      <button class="rounded-xl border border-gray-200 px-3 py-2 text-sm hover:bg-gray-100">Discard</button>
+      <button class="rounded-xl bg-gray-900 px-3 py-2 text-sm font-medium text-white hover:bg-black/90">Save Changes</button>
+    </div>
+  </div>
+</main>
+  
+  <!-- Footer -->
+  <footer class="bg-[#0E1621] text-gray-300 py-16 px-6">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-12">
+
+      <!-- Logo and Links -->
+      <div>
+        <div class="flex items-center mb-8">
+          <img src="khanofkhan.png" alt="Logo" class="w-10 h-10 mr-2">
+          <h1 class="text-2xl font-bold text-white">khanofkhan</h1>
+        </div>
+        <ul class="space-y-4 text-sm">
+          <li><a href="about.html" class="hover:underline">About Us</a></li>
+          <li><a href="terms.html" class="hover:underline">Terms & Conditions</a></li>
+          <li><a href="privacy.html" class="hover:underline">Privacy Policy</a></li>
+          <li><a href="adoption.html" class="hover:underline">Adoption & Community</a></li>
+          <li><a href="blockchain.html" class="hover:underline">Blockchain</a></li>
+          <li><a href="investing.html" class="hover:underline">Investing</a></li>
+          <li><a href="contacts.html" class="hover:underline">Contacts</a></li>
+        </ul>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="lg:col-span-2">
+        <h2 class="text-xl font-semibold text-white mb-4">Subscribe to Our Newsletter</h2>
+        <p class="text-sm mb-4">Stay updated with the latest news on crypto, investing, and blockchain from Khanofkhan.</p>
+        <form class="flex flex-col sm:flex-row gap-4">
+          <input
+            type="email"
+            placeholder="Enter your email"
+            class="w-full px-4 py-2 rounded border border-gray-500 bg-transparent text-white placeholder-gray-400"
+          />
+          <button
+            type="submit"
+            class="px-6 py-2 bg-green-500 hover:bg-green-600 text-white rounded transition"
+          >
+            Subscribe
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Bottom note -->
+    <div class="text-center text-xs text-gray-500 mt-12">&copy; 2025 Khanofkhan. All rights reserved.</div>
+
+    <!-- Scroll to Top Button -->
+    <div class="fixed bottom-4 right-4">
+      <a href="#" class="bg-green-500 text-white p-3 rounded-full shadow hover:bg-green-600 transition">
+        ▲
+      </a>
+    </div>
+    
+     <!-- 🔵 Crypto JS Logic -->
+  <script>
+    async function fetchCryptoPrices() {
+      try {
+        const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,binancecoin,cardano&vs_currencies=usd&include_24hr_change=true');
+        const data = await res.json();
+
+        const cryptos = {
+  bitcoin: { name: 'Bitcoin', logo: 'https://assets.coingecko.com/coins/images/1/small/bitcoin.png' },
+  ethereum: { name: 'Ethereum', logo: 'https://assets.coingecko.com/coins/images/279/small/ethereum.png' },
+  solana: { name: 'Solana', logo: 'https://assets.coingecko.com/coins/images/4128/small/solana.png' },
+  binancecoin: { name: 'Binance Coin', logo: 'https://assets.coingecko.com/coins/images/825/small/binance-coin-logo.png' },
+  cardano: { name: 'Cardano', logo: 'https://assets.coingecko.com/coins/images/975/small/cardano.png' },
+};
+
+        const tickerHTML = Object.keys(cryptos).map(key => {
+          const coin = cryptos[key];
+          const price = data[key].usd;
+          const change = data[key].usd_24h_change.toFixed(2);
+          const isUp = change >= 0;
+
+          return `
+            <div class="flex items-center space-x-2">
+              <img src="${coin.logo}" alt="${coin.name}" class="w-5 h-5">
+              <strong>${coin.name}</strong>
+              <span>$${price.toLocaleString()}</span>
+              <span class="${isUp ? 'text-green-600' : 'text-red-600'}">
+                ${isUp ? '▲' : '▼'} ${Math.abs(change)}%
+              </span>
+            </div>
+          `;
+        }).join('');
+
+        document.getElementById('cryptoTicker').innerHTML = tickerHTML;
+        document.getElementById('cryptoTickerClone').innerHTML = tickerHTML;
+
+      } catch (err) {
+        console.error('Error loading crypto prices:', err);
+        document.getElementById('cryptoTicker').innerHTML = '<span class="text-red-600"></span>';
+      }
+    }
+
+    fetchCryptoPrices();
+    setInterval(fetchCryptoPrices, 60000); // update every 1 min
+  </script>
+    
+  </footer>
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+  });
+</script>
+  
+  </body>
+</html>

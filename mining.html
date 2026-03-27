@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khanofkhan</title>
+  <link rel="stylesheet" href="khanofkhan.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+  /* Keyframes for smooth horizontal scroll */
+  @keyframes marquee {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* Applies scrolling animation */
+  .animate-marquee {
+    display: inline-block;
+    white-space: nowrap;
+    animation: marquee 10s linear infinite; /* Adjust duration to control speed */
+    will-change: transform;
+  }
+
+  /* Container to hide overflow */
+  .marquee-container {
+    overflow: hidden;
+    background-color: #f3f4f6;
+  }
+
+
+  @keyframes marquee {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+
+  .animate-marquee {
+    display: inline-block;
+    white-space: nowrap;
+    animation: marquee 25s linear infinite;
+    will-change: transform;
+  }
+
+  .marquee-container {
+    overflow: hidden;
+    background-color: #f3f4f6;
+  }
+
+</style>
+
+</head>
+<body class="bg-white text-gray-800">
+
+  <!-- 🔵 Crypto Ticker -->
+  <div class="marquee-container py-2">
+    <div class="flex whitespace-nowrap">
+      <div id="cryptoTicker" class="animate-marquee flex items-center gap-12 text-sm px-4"></div>
+      <div id="cryptoTickerClone" class="animate-marquee flex items-center gap-12 text-sm px-4"></div>
+      
+    </div>
+
+    <div id="cryptoTicker" class="animate-marquee flex items-center gap-6 sm:gap-12 text-xs sm:text-sm px-2 sm:px-4 whitespace-nowrap">
+  <span class="text-gray-400">
+    Subscribe now to KHANOFKHAN on YOUTUBE. Daily tips on crypto, investing, blockchain, finance, and AI!
+  </span>
+</div>
+<div id="cryptoTickerClone" class="animate-marquee flex items-center gap-6 sm:gap-12 text-xs sm:text-sm px-2 sm:px-4 whitespace-nowrap"></div>  
+  
+    
+  </div>
+  
+  <!-- Navbar -->
+<nav class="flex justify-between items-center px-6 py-4 bg-white shadow-md relative">
+  <!-- Logo -->
+  <div class="flex items-center">
+    <img src="khanofkhan.png?text=K" alt="Logo" class="w-15 h-10 mr-2">
+    <h1 class="text-2xl font-bold text-[#10375C]">khanofkhan</h1>
+  </div>
+
+  
+  
+  <!-- Desktop Menu -->
+  <div class="hidden md:flex items-center space-x-6">
+    <a href="khanofkhan.html" class="text-[#10375C] hover:text-green-600">Home</a>
+    <a href="YouTube.html" class="text-[#10375C] hover:text-green-600">YouTube</a>
+    <a href="market.html" class="text-[#10375C] hover:text-green-600">Market</a>
+    <a href="about.html" class="text-[#10375C] hover:text-green-600">About</a>
+    <a href="contacts.html" class="text-[#10375C] hover:text-green-600">Contact</a>
+    <a href="signup.html" class="text-[#10375C] hover:text-green-600">Sign up</a>
+  </div>
+
+
+  <!-- Icons + Hamburger -->
+  <div class="flex items-center space-x-4 md:hidden">
+    
+    <div class="relative">
+  <span class="absolute -top-1 -right-2 bg-green-600 text-white rounded-full text-xs px-1">0</span>
+  <svg class="w-6 h-6 text-[#10375C]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+    <path d="M3 3h18l-1.5 13.5h-15zM7 22a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm6 0a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"/>
+  </svg>
+</div>
+    
+    <!-- Hamburger Button -->
+    <button id="menuBtn" class="focus:outline-none">
+      <svg class="w-6 h-6 text-[#10375C]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="absolute top-full left-0 w-full bg-white shadow-md hidden flex-col px-6 py-4 space-y-3 md:hidden z-10">
+    <a href="khanofkhan.html" class="block text-[#10375C] hover:text-green-600">Home</a>
+    <a href="YouTube.html" class="block text-[#10375C] hover:text-green-600">YouTube</a>
+        <a href="market.html" class="block text-[#10375C] hover:text-green-600">Market</a>
+    <a href="about.html" class="block text-[#10375C] hover:text-green-600">About</a>
+    <a href="contacts.html" class="block text-[#10375C] hover:text-green-600">Contact</a>
+     <a href="signup.html" class="block text-[#10375C] hover:text-green-600">Sign up</a>
+  </div>
+</nav>
+  
+   <!-- 🔍 Search Bar Section -->
+<section class="bg-gray-50 py-4 shadow-sm">
+  <div class="max-w-4xl mx-auto px-4">
+    <form class="flex items-center">
+      <input
+        type="text"
+        placeholder="Search articles..."
+        class="flex-grow px-4 py-2 border border-gray-300 rounded-l-md focus:outline-none focus:ring-2 focus:ring-green-500 text-sm"
+      />
+      <button
+        type="submit"
+        class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-r-md text-sm"
+      >
+        🔍 Search
+      </button>
+    </form>
+  </div>
+</section>
+  
+  
+  <main class="min-h-screen bg-gray-50 py-8 px-4 sm:px-6 lg:px-12">
+  <div class="max-w-7xl mx-auto">
+    <!-- Top visual -->
+    <div class="w-full rounded-2xl overflow-hidden shadow-sm mb-8">
+      <img
+        src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1600&auto=format&fit=crop"
+        alt="abstract mining visual"
+        class="w-full h-56 sm:h-72 md:h-96 object-cover"
+        loading="lazy"
+      />
+    </div>
+<h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-4">
+  The Beating Heart of Crypto-mining
+</h2>
+    <!-- Responsive layout: main article + aside -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <!-- Article column -->
+      <article class="lg:col-span-2 space-y-6">
+        <!-- Intro / lead -->
+        <section aria-label="lead" class="prose prose-sm sm:prose lg:prose-lg max-w-none">
+          <p class="text-gray-700">
+            Beneath the gloss of charts, glossy hardware advertisements, and the often noisy
+            headlines about prices, there exists a quieter, older rhythm that keeps many
+            decentralized digital currencies alive. This rhythm is mining — a blend of mathematics,
+            electricity and human ingenuity. It is methodical and relentless, a mechanical heartbeat
+            at the center of many cryptocurrency networks that issues new coins, validates
+            transactions and secures the ledger in a way no single entity can. The beating heart of
+            crypto-mining is simultaneously technical and cultural: it spans server rooms humming
+            in cold climates, hobbyist rigs humming on apartment balconies, and large operations
+            attempting industrial scale efficiencies. The story of mining is a story of trade-offs —
+            security for energy, decentralization for efficiency, and innovation for environmental
+            responsibility. This long-form exploration navigates the history, technology, economics,
+            environmental questions, practical how-to aspects, social dynamics, risks and the
+            likely future of the mining ecosystem.
+          </p>
+        </section>
+
+        <!-- Historical roots -->
+        <section aria-label="history" class="space-y-4">
+          <p class="text-gray-700 leading-relaxed">
+            Before there were ASICs and specialized firmware, mining could be done on a personal
+            computer. In the earliest days of many coins, miners were volunteers running software on
+            desktop machines, contributing computing power and earning newly minted tokens in
+            exchange. That grassroots phase taught the community two enduring lessons: first, that
+            decentralized security is viable when economic incentives align; second, that incentives
+            cause specialization. As soon as rewards had value, experimentation accelerated. Miners
+            began optimizing code, repurposing graphics cards, sharing optimizations and organizing
+            cooperatively. Over time the activity that began as a hobby evolved into a professional
+            pursuit. Mining farms grew from spare-room clusters into warehouses and ultimately into
+            the kinds of industrial-scale data centers that look, to an outsider, like any other
+            high-density computing operation. The narrative shows the natural cycle of innovation:
+            when value is present, competition drives efficiency and specialization, and the
+            landscape iterates rapidly.
+          </p>
+
+          <p class="text-gray-700 leading-relaxed">
+            The evolution also changed who participates and how the network behaves. Decentralization
+            remains a goal, but the distribution of mining power has ebbed and flowed with market
+            forces, regulatory shifts and technology. While early mining rewarded the general
+            participant, later phases favored those who could invest in high-efficiency hardware and
+            low-cost power. That shift raised important debates about centralization risk and the
+            governance of decentralized networks. Communities responded with changes in protocol
+            design, with ideas like hybrid consensus mechanisms and algorithm tweaks intended to
+            preserve participation for smaller actors. Those debates are alive today, shaping the
+            incentives and the ethical conversations around mining.
+          </p>
+        </section>
+
+        <!-- The mechanics: how mining secures a network -->
+        <section aria-label="mechanics" class="space-y-4">
+          <p class="text-gray-700 leading-relaxed">
+            At its core, mining is a process that ties economic incentives to computational work.
+            Different protocols implement this idea differently, but the most familiar approach uses
+            proof of work: miners solve computational puzzles to propose blocks of transactions that
+            get appended to a shared ledger. The puzzles are intentionally hard to solve but easy to
+            verify. When a miner finds a valid solution, the rest of the network quickly verifies
+            the block and updates their copy of the ledger. This mechanism achieves two important
+            outcomes: first, it allocates the right to propose a new block in a way that is
+            probabilistic but costly, discouraging malicious attempts to rewrite history; second, it
+            distributes newly created tokens as a reward for the work and expense incurred by the
+            miner. The costliness of the puzzle — often electricity and specialized hardware — is
+            the crucial deterrent against large-scale attacks because rewriting history would also
+            require expenditure proportional to the amount of change attempted.
+          </p>
+
+          <p class="text-gray-700 leading-relaxed">
+            Beyond the simple economic story, mining also enforces a temporal order of transactions.
+            Each newly confirmed block provides a checkpoint; transactions within older blocks are
+            increasingly immutable because reversing them requires redoing the work for that block
+            and all following blocks. This property underpins trustless exchange across permissionless
+            networks: participants do not need to know or trust each other because the protocol and
+            the incentives make fraud economically unviable at scale.
+          </p>
+        </section>
+
+        <!-- Hardware and architectures -->
+        <section aria-label="hardware" class="space-y-4">
+          <p class="text-gray-700 leading-relaxed">
+            Mining hardware is the visible face of the ecosystem. Early days used CPUs, then GPUs,
+            and, later, field-programmable gate arrays (FPGAs) and application-specific integrated
+            circuits (ASICs). Each transition offered gains in performance and energy efficiency,
+            dramatically reducing the marginal cost per unit of work. GPUs remain widely used for
+            coins designed to be ASIC-resistant or for algorithmic families where general-purpose
+            parallel computation is efficient. ASICs, on the other hand, dominate networks where a
+            fixed algorithm rewards extremely optimized devices. The trade-off is specialization:
+            ASICs are highly efficient but inflexible; if the underlying algorithm changes, the ASIC
+            can become obsolete overnight.
+          </p>
+
+          <p class="text-gray-700 leading-relaxed">
+            Hardware choices influence not just profitability but also the distribution of power in
+            the network. When one company or group controls a large fraction of ASICs for a given
+            algorithm, the risk of centralization rises. That risk shapes governance discussions and
+            has motivated diverse approaches, including rotating algorithms, hybrid consensus
+            schemes, and research into proof mechanisms that reduce energy intensity without
+            sacrificing security.
+          </p>
+
+          <p class="text-gray-700 leading-relaxed">
+            Modern mining operations also invest in cooling, networking, power distribution and
+            specialized firmware — every efficiency improvement compounds profit. Cooling techniques
+            range from standard air conditioning to immersion cooling where hardware is submerged in
+            dielectric fluid. Immersion reduces noise, allows higher density racks and can significantly
+            reduce energy wasted on moving heat. Networking is another practical consideration:
+            low-latency connections to peers and pools reduce orphaned blocks and wasted effort,
+            increasing effective earnings per unit of energy consumed.
+          </p>
+        </section>
+
+        <!-- The economics of mining -->
+        <section aria-label="economics" class="space-y-4">
+          <p class="text-gray-700 leading-relaxed">
+            Mining is an economic exercise. Profitability depends on several variables: the reward
+            per block (including fees), the difficulty or total network hash rate, electricity cost,
+            hardware efficiency (hash per watt), hardware and infrastructure capital expenses, and
+            operational costs like maintenance, repair and staffing. Because difficulty typically
+            adjusts to maintain a target block interval, miner revenue per unit of work declines as
+            more participants join, and conversely increases if miners exit. This dynamic creates a
+            natural equilibrium: as long as price and reward remain attractive relative to costs,
+            mining capacity grows; when margins narrow, less-efficient miners are nudged out.
+          </p>
+
+          <p class="text-gray-700 leading-relaxed">
+            Many miners hedge risk by diversifying strategies: operating different coins, joining
+            mining pools to stabilize revenue, or vertically integrating by owning power plants or
+            switching to other uses for their infrastructure when prices drop. Pools aggregate the
+            hashing power of many participants and distribute rewards based on contributed work. For
+            small miners, pools lower revenue variance but introduce counterparty risk: pools can
+            theoretically censor transactions or behave maliciously, though large pools have strong
+            incentives to remain honest because reputation and long-term profitability matter.
+          </p>
+
+          <p class="text-gray-700 leading-relaxed">
+            Another important economic element is issuance schedule. Many protocols reduce block
+            rewards over time according to a known schedule (often cryptically called “halving” in
+            some popular designs). This predictable supply shock is part of the asset’s monetary
+            policy and shapes miner expectations because future rewards per block will fall. When
+            reductions occur, lower rewards can push a fraction of the mining supply offline unless
+            prices or fees compensate, which can temporarily reduce the difficulty and reopen
+            opportunities for remaining miners.
+          </p>
+        </section>
+
+        <!-- Environmental impact and responses -->
+        <section aria-label="environment" class="space-y-4">
+          <p class="text-gray-700 leading-relaxed">
+            One of the most discussed topics around mining is its environmental footprint. Mining’s
+            energy consumption is not inherently wasteful if the energy used displaces other
+            electricity usage that would otherwise be produced. But because energy systems are local,
+            poorly timed or concentrated mining demand can stress grids and encourage fossil fuel use.
+            This has spurred scrutiny and regulation in some jurisdictions and has led many miners to
+            prioritize sustainable approaches. Responsible operators seek low-cost renewable power,
+            co-locate near stranded energy sources (like hydroelectric capacity with limited local
+            demand), or integrate with waste-heat capture systems that repurpose thermal output for
+            heating buildings or industrial processes.
+          </p>
+
+          <p class="text-gray-700 leading-relaxed">
+            Furthermore, the industry is innovating on cooling and energy efficiency. Immersion
+            cooling and more efficient power conversion reduce wasted energy. Operators are also
+            experimenting with flexible load strategies that can power down or ramp to match grid
+            conditions, effectively acting as demand response assets. These approaches can mitigate
+            environmental concerns while unlocking new synergies with the energy sector. Still,
+            concerns persist: there are legitimate debates about absolute energy consumption and how
+            to allocate responsibility between protocol design, miners, and consumers.
+          </p>
+        </section>
+
+        <!-- Mining pools, decentralization, and governance -->
+        <section aria-label="pools" class="space-y-4">
+          <p class="text-gray-700 leading-relaxed">
+            Mining pools are a cornerstone of modern mining economics. For many participants,
+            standalone mining is too volatile; pools provide steady payouts by smoothing the
+            probabilistic nature of block discovery. Pools use a variety of payout schemes — pay-per-share,
+            proportional, score-based and more — each balancing variance, fairness, and vulnerability
+            to certain attacks. While pools enable broader participation, they introduce governance
+            and centralization trade-offs because large pools wield influence over the transaction
+            ordering and can coordinate temporarily to affect the network.
+          </p>
+
+          <p class="text-gray-700 leading-relaxed">
+            To counter concentration risk, some networks incentivize smaller participants or use
+            protocol-level changes that reduce the advantage of certain hardware. Others accept a
+            pragmatic compromise: pools are useful and natural aggregators, and so the response is
+            to diversify pool operators and encourage transparency. Open-source mining software and
+            public reporting from major pools have increased visibility, allowing communities to
+            gauge concentration and encourage decentralization through social and economic pressure.
+          </p>
+        </section>
+
+        <!-- Social and cultural dimensions -->
+        <section aria-label="culture" class="space-y-4">
+          <p class="text-gray-700 leading-relaxed">
+            Mining communities are varied. In some places miners are entrepreneurs who negotiate
+            power contracts and automate operations to maximize margins. In other contexts,
+            grassroots hobbyists experiment with rigs out of curiosity and a DIY ethic. Entire
+            subcultures have grown around operating and modding hardware, sharing benchmarks, and
+            documenting novel cooling setups. That community knowledge is important because many
+            practical improvements are shared openly, from optimal BIOS tweaks to placement of
+            racks and cable management.
+          </p>
+
+          <p class="text-gray-700 leading-relaxed">
+            The culture also contributes to a broader narrative about ownership and participation in
+            monetary systems. For some participants, mining is ideological — a way to directly secure
+            a network and participate in a monetary experiment. For others it is purely economic —
+            an opportunity to monetize compute resources. The coexistence of motivations keeps the
+            ecosystem resilient: commercial players bring scale and efficiency; hobbyists bring
+            experimentation and grassroots decentralization.
+          </p>
+        </section>
+
+        <!-- Practical guide: getting started -->
+        <section aria-label="getting-started" class="space-y-4">
+          <p class="text-gray-700 leading-relaxed">
+            If you’re contemplating joining the mining community, there are a few practical
+            considerations to evaluate. First, define goals: are you experimenting, seeking a
+            long-term business, or aiming for short-term profit? Your answer shapes hardware choices,
+            scale and location. Next, calculate economics: estimate electricity cost per kilowatt-hour,
+            projected hash rate, hardware efficiency and total upfront investment. Online calculators
+            and community forums can provide realistic estimates, but always account for margin of
+            error and potential changes in difficulty and price.
+          </p>
+
+          <p class="text-gray-700 leading-relaxed">
+            Hardware selection depends on the targeted coin and algorithm. For some networks a
+            high-end GPU rig makes sense; for others, specialized ASICs deliver far better
+            economics. Consider availability and resale value: hardware markets can be volatile and
+            selling used equipment may be necessary when margins tighten. Additionally, factor in
+            reliable cooling, ventilation and stable internet. Small-scale miners will often join a
+            pool to reduce variance. Choose well-known pools with transparent operations and track
+            records. Finally, operational basics — secure wallets, up-to-date mining software,
+            backup plans and basic cybersecurity hygiene — are essential to protect earnings and
+            hardware.
+          </p>
+
+          <p class="text-gray-700 leading-relaxed">
+            A note on maintenance: mining hardware runs continuously and requires monitoring.
+            Components degrade; fans fail; power supplies wear out. Build these costs into
+            projections. Automation and remote monitoring tools can reduce labor costs and detect
+            issues early. For anyone planning growth, consider legal and regulatory frameworks: some
+            jurisdictions have specific requirements for energy-intensive operations, zoning and
+            taxation — align your plans accordingly.
+          </p>
+        </section>
+
+        <!-- Security, attacks and resilience -->
+        <section aria-label="security" class="space-y-4">
+          <p class="text-gray-700 leading-relaxed">
+            Mining contributes to network security, but it is not infallible. The economics of
+            attacks are central: malicious actors weigh the cost of acquiring sufficient hash power
+            against potential gains. In many designs, attempting to rewrite history or censor
+            transactions becomes prohibitively expensive as long as the honest majority holds. Yet,
+            transient attacks, selfish mining strategies and pool collusion are topics of active
+            research and debate. Protocol updates, community coordination and vigilant pool operators
+            all play roles in maintaining resilience.
+          </p>
+
+          <p class="text-gray-700 leading-relaxed">
+            Another security consideration is operational: miners must secure wallets and private
+            keys, protect management interfaces and keep firmware and software patched. Physical
+            security is equally important — hardware theft and tampering are real risks for
+            distributed operations. For professional operators, insurance and secure facilities are
+            standard precautions.
+          </p>
+        </section>
+
+       <!-- Regulation and policy -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+        <div class="lg:col-span-2 space-y-4 text-gray-700 leading-relaxed">
+          <p>
+            Regulation plays a pivotal role in shaping the future of crypto-mining. Governments worldwide have taken varying stances, ranging from outright bans to supportive frameworks. In some countries, mining is embraced as a driver of technological innovation and economic growth, while in others it is seen as a threat to financial stability or an environmental burden.
+          </p>
+          <p>
+            Miners operating in regions with favorable regulation often benefit from tax incentives, access to cheaper renewable energy sources, and a supportive legal environment. Conversely, restrictive laws can force miners underground or push them to relocate to more crypto-friendly jurisdictions.
+          </p>
+          <p>
+            Policies targeting environmental sustainability are becoming more common. For instance, some regulators now require mining farms to prove their energy sources or to offset their carbon footprint. These measures aim to align the industry with global climate goals while maintaining innovation.
+          </p>
+          <p>
+            The interplay between regulation and innovation will continue to shape the crypto-mining sector. Adaptive strategies, transparency, and proactive engagement with policymakers will be crucial for miners to thrive in this evolving landscape.
+          </p>
+        </div>
+        <div>
+          <img src="https://images.unsplash.com/photo-1627328715728-7bcc1b5db87d" alt="Regulation and policy in crypto-mining" class="rounded-lg shadow-lg w-full h-auto object-cover">
+        </div>
+      </div>
+    </section>
+
+    <!-- Future of crypto-mining -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+       
+        <div class="lg:col-span-2 space-y-4 text-gray-700 leading-relaxed">
+          <p>
+            The future of crypto-mining will be shaped by a confluence of technological, economic, and environmental factors. As blockchain adoption grows, demand for mining power will continue to evolve, potentially leading to more energy-efficient consensus mechanisms such as Proof of Stake or hybrid models.
+          </p>
+          <p>
+            Artificial intelligence and automation may revolutionize mining operations, enabling predictive maintenance, optimal energy consumption, and enhanced profitability. Likewise, the integration of mining with renewable energy grids can create more sustainable ecosystems.
+          </p>
+          <p>
+            Decentralization will remain a guiding principle, with smaller, more geographically distributed mining setups potentially reducing the risk of centralization and improving network security.
+          </p>
+          <p>
+            Ultimately, the beating heart of crypto-mining will be defined by innovation, adaptability, and the balance between profitability and sustainability. Those who can navigate these changes will lead the industry into its next era.
+          </p>
+        </div>
+      </div>
+    </section>
+</main>
+  
+  <div class="trending-news">
+  <h2>Before You Go:</h2>
+  <ul class="news-list">
+    <li>
+  <span class="news-number">1</span>
+  <div class="news-content">
+    <h3>
+      <a href="storecrypto.html" class="text-[#10375C] hover:text-green-600" ">
+        How to Store Your Crypto Safely (Hardware vs Software Wallets)
+      </a>
+    </h3>
+    <div class="news-meta">
+      <span>1 February, 2019</span>
+      <span class="comments">💬 0</span>
+    </div>
+  </div>
+</li>
+    <li>
+      <span class="news-number">2</span>
+      <div class="news-content">
+        <h3><a href="scams.html" class="text-[#10375C] hover:text-green-600" ">
+       Avoid These Common Crypto Scams</h3>
+        </a>
+          <div class="news-meta">
+          <span>13 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="news-number">3</span>
+      <div class="news-content">
+        <h3><a href="spot.html" class="text-[#10375C] hover:text-green-600" ">
+    How to Spot a Fake Crypto Website or App</h3>
+        </a>
+          <div class="news-meta">
+          <span>11 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="news-number">4</span>
+      <div class="news-content">
+        <h3><a href="seedphrase.html" class="text-[#10375C] hover:text-green-600" ">
+          Why You Should Never Share Your Seed Phrase
+        </a>
+          </h3>
+        <div class="news-meta">
+          <span>7 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="news-number">5</span>
+      <div class="news-content">
+        <h3><a href="wallet.html" class="text-[#10375C] hover:text-green-600" ">
+          Hot Wallet vs Cold Wallet: What’s the Difference?
+        </a>
+       </h3>
+        <div class="news-meta">
+          <span>5 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="news-number">6</span>
+      <div class="news-content">
+        <h3><a href="holding.html" class="text-[#10375C] hover:text-green-600" ">
+          Best Cold Wallets for Long-Term Holding
+        </a>
+        </h3>
+        <div class="news-meta">
+          <span>5 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+  </ul>
+</div>
+  
+  <!-- Footer -->
+  <footer class="bg-[#0E1621] text-gray-300 py-16 px-6">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-12">
+
+      <!-- Logo and Links -->
+      <div>
+        <div class="flex items-center mb-8">
+          <img src="khanofkhan.png" alt="Logo" class="w-10 h-10 mr-2">
+          <h1 class="text-2xl font-bold text-white">khanofkhan</h1>
+        </div>
+        <ul class="space-y-4 text-sm">
+          <li><a href="about.html" class="hover:underline">About Us</a></li>
+          <li><a href="terms.html" class="hover:underline">Terms & Conditions</a></li>
+          <li><a href="privacy.html" class="hover:underline">Privacy Policy</a></li>
+          <li><a href="adoption.html" class="hover:underline">Adoption & Community</a></li>
+          <li><a href="blockchain.html" class="hover:underline">Blockchain</a></li>
+          <li><a href="investing.html" class="hover:underline">Investing</a></li>
+          <li><a href="contacts.html" class="hover:underline">Contacts</a></li>
+        </ul>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="lg:col-span-2">
+        <h2 class="text-xl font-semibold text-white mb-4">Subscribe to Our Newsletter</h2>
+        <p class="text-sm mb-4">Stay updated with the latest news on crypto, investing, and blockchain from Khanofkhan.</p>
+        <form class="flex flex-col sm:flex-row gap-4">
+          <input
+            type="email"
+            placeholder="Enter your email"
+            class="w-full px-4 py-2 rounded border border-gray-500 bg-transparent text-white placeholder-gray-400"
+          />
+          <button
+            type="submit"
+            class="px-6 py-2 bg-green-500 hover:bg-green-600 text-white rounded transition"
+          >
+            Subscribe
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Bottom note -->
+    <div class="text-center text-xs text-gray-500 mt-12">&copy; 2025 Khanofkhan. All rights reserved.</div>
+
+    <!-- Scroll to Top Button -->
+    <div class="fixed bottom-4 right-4">
+      <a href="#" class="bg-green-500 text-white p-3 rounded-full shadow hover:bg-green-600 transition">
+        ▲
+      </a>
+    </div>
+    
+     <!-- 🔵 Crypto JS Logic -->
+  <script>
+    async function fetchCryptoPrices() {
+      try {
+        const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,binancecoin,cardano&vs_currencies=usd&include_24hr_change=true');
+        const data = await res.json();
+
+        const cryptos = {
+  bitcoin: { name: 'Bitcoin', logo: 'https://assets.coingecko.com/coins/images/1/small/bitcoin.png' },
+  ethereum: { name: 'Ethereum', logo: 'https://assets.coingecko.com/coins/images/279/small/ethereum.png' },
+  solana: { name: 'Solana', logo: 'https://assets.coingecko.com/coins/images/4128/small/solana.png' },
+  binancecoin: { name: 'Binance Coin', logo: 'https://assets.coingecko.com/coins/images/825/small/binance-coin-logo.png' },
+  cardano: { name: 'Cardano', logo: 'https://assets.coingecko.com/coins/images/975/small/cardano.png' },
+};
+
+        const tickerHTML = Object.keys(cryptos).map(key => {
+          const coin = cryptos[key];
+          const price = data[key].usd;
+          const change = data[key].usd_24h_change.toFixed(2);
+          const isUp = change >= 0;
+
+          return `
+            <div class="flex items-center space-x-2">
+              <img src="${coin.logo}" alt="${coin.name}" class="w-5 h-5">
+              <strong>${coin.name}</strong>
+              <span>$${price.toLocaleString()}</span>
+              <span class="${isUp ? 'text-green-600' : 'text-red-600'}">
+                ${isUp ? '▲' : '▼'} ${Math.abs(change)}%
+              </span>
+            </div>
+          `;
+        }).join('');
+
+        document.getElementById('cryptoTicker').innerHTML = tickerHTML;
+        document.getElementById('cryptoTickerClone').innerHTML = tickerHTML;
+
+      } catch (err) {
+        console.error('Error loading crypto prices:', err);
+        document.getElementById('cryptoTicker').innerHTML = '<span class="text-red-600"></span>';
+      }
+    }
+
+    fetchCryptoPrices();
+    setInterval(fetchCryptoPrices, 60000); // update every 1 min
+  </script>
+    
+  </footer>
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+  });
+</script>
+  
+  
+</body>
+</html>

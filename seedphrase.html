@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khanofkhan</title>
+  <link rel="stylesheet" href="khanofkhan.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+  /* Keyframes for smooth horizontal scroll */
+  @keyframes marquee {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* Applies scrolling animation */
+  .animate-marquee {
+    display: inline-block;
+    white-space: nowrap;
+    animation: marquee 10s linear infinite; /* Adjust duration to control speed */
+    will-change: transform;
+  }
+
+  /* Container to hide overflow */
+  .marquee-container {
+    overflow: hidden;
+    background-color: #f3f4f6;
+  }
+
+
+  @keyframes marquee {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+
+  .animate-marquee {
+    display: inline-block;
+    white-space: nowrap;
+    animation: marquee 25s linear infinite;
+    will-change: transform;
+  }
+
+  .marquee-container {
+    overflow: hidden;
+    background-color: #f3f4f6;
+  }
+
+</style>
+
+</head>
+<body class="bg-white text-gray-800">
+
+  <!-- 🔵 Crypto Ticker -->
+  <div class="marquee-container py-2">
+    <div class="flex whitespace-nowrap">
+      <div id="cryptoTicker" class="animate-marquee flex items-center gap-12 text-sm px-4"></div>
+      <div id="cryptoTickerClone" class="animate-marquee flex items-center gap-12 text-sm px-4"></div>
+      
+    </div>
+
+    <div id="cryptoTicker" class="animate-marquee flex items-center gap-6 sm:gap-12 text-xs sm:text-sm px-2 sm:px-4 whitespace-nowrap">
+  <span class="text-gray-400">
+    Subscribe now to KHANOFKHAN on YOUTUBE. Daily tips on crypto, investing, blockchain, finance, and AI!
+  </span>
+</div>
+<div id="cryptoTickerClone" class="animate-marquee flex items-center gap-6 sm:gap-12 text-xs sm:text-sm px-2 sm:px-4 whitespace-nowrap"></div>  
+  
+    
+  </div>
+  
+  <!-- Navbar -->
+<nav class="flex justify-between items-center px-6 py-4 bg-white shadow-md relative">
+  <!-- Logo -->
+  <div class="flex items-center">
+    <img src="khanofkhan.png?text=K" alt="Logo" class="w-15 h-10 mr-2">
+    <h1 class="text-2xl font-bold text-[#10375C]">khanofkhan</h1>
+  </div>
+
+  
+  
+  <!-- Desktop Menu -->
+  <div class="hidden md:flex items-center space-x-6">
+    <a href="khanofkhan.html" class="text-[#10375C] hover:text-green-600">Home</a>
+    <a href="YouTube.html" class="text-[#10375C] hover:text-green-600">YouTube</a>
+    <a href="market.html" class="text-[#10375C] hover:text-green-600">Market</a>
+    <a href="about.html" class="text-[#10375C] hover:text-green-600">About</a>
+    <a href="contacts.html" class="text-[#10375C] hover:text-green-600">Contact</a>
+    <a href="signup.html" class="text-[#10375C] hover:text-green-600">Sign up</a>
+  </div>
+
+
+  <!-- Icons + Hamburger -->
+  <div class="flex items-center space-x-4 md:hidden">
+    
+    <div class="relative">
+  <span class="absolute -top-1 -right-2 bg-green-600 text-white rounded-full text-xs px-1">0</span>
+  <svg class="w-6 h-6 text-[#10375C]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+    <path d="M3 3h18l-1.5 13.5h-15zM7 22a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm6 0a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"/>
+  </svg>
+</div>
+    
+    <!-- Hamburger Button -->
+    <button id="menuBtn" class="focus:outline-none">
+      <svg class="w-6 h-6 text-[#10375C]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="absolute top-full left-0 w-full bg-white shadow-md hidden flex-col px-6 py-4 space-y-3 md:hidden z-10">
+    <a href="khanofkhan.html" class="block text-[#10375C] hover:text-green-600">Home</a>
+    <a href="YouTube.html" class="block text-[#10375C] hover:text-green-600">YouTube</a>
+        <a href="market.html" class="block text-[#10375C] hover:text-green-600">Market</a>
+    <a href="about.html" class="block text-[#10375C] hover:text-green-600">About</a>
+    <a href="contacts.html" class="block text-[#10375C] hover:text-green-600">Contact</a>
+     <a href="signup.html" class="block text-[#10375C] hover:text-green-600">Sign up</a>
+  </div>
+</nav>
+  
+   <!-- 🔍 Search Bar Section -->
+<section class="bg-gray-50 py-4 shadow-sm">
+  <div class="max-w-4xl mx-auto px-4">
+    <form class="flex items-center">
+      <input
+        type="text"
+        placeholder="Search articles..."
+        class="flex-grow px-4 py-2 border border-gray-300 rounded-l-md focus:outline-none focus:ring-2 focus:ring-green-500 text-sm"
+      />
+      <button
+        type="submit"
+        class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-r-md text-sm"
+      >
+        🔍 Search
+      </button>
+    </form>
+  </div>
+</section>
+  
+  
+  <main class="p-6 max-w-4xl mx-auto text-gray-900">
+   <h1 class="text-4xl font-bold mb-6">Why You Should Never Share Your Seed Phrase</h1>
+<img src="seedphrase.jpg" alt="Seed Phrase Warning" class="w-full rounded-xl mb-6 shadow-md">
+ 
+  <p class="text-lg mb-6">
+    If you're new to the world of cryptocurrency, you might have already heard people say, “Never share your seed phrase.” But what does that actually mean? And why is it so important? In crypto, where there are no banks or customer service reps to help you recover lost funds, the seed phrase is the ultimate key to your wallet—and your wealth.
+  </p>
+
+  <h2 class="text-2xl font-semibold mt-8 mb-4">What Is a Seed Phrase?</h2>
+  <p class="mb-4">
+    A seed phrase—also known as a recovery phrase, mnemonic phrase, or backup phrase—is a sequence of 12, 18, or 24 words randomly generated when you first set up a crypto wallet. It’s not just a password; it's the master key that unlocks everything in your wallet, across all devices.
+  </p>
+  <p class="mb-4">
+    With your seed phrase, anyone can gain full access to your wallet, move your funds, and even recreate the wallet on another device. This means if someone else has your seed phrase, they effectively become you in the crypto world. They don't need your username, password, PIN, or even your phone.
+  </p>
+
+  <h2 class="text-2xl font-semibold mt-8 mb-4">Seed Phrase vs. Password: Know the Difference</h2>
+  <p class="mb-4">
+    A wallet password might protect access to your wallet on your current device, but the seed phrase can be used to recreate your wallet on any device globally. Unlike a password, which you can often reset or recover, if your seed phrase is lost or compromised, there is no way to get your crypto back. Period.
+  </p>
+  <p class="mb-4">
+    This makes the seed phrase more sensitive than any password, PIN, or biometric authentication. It's the one thing you must protect above all else.
+  </p>
+
+  <h2 class="text-2xl font-semibold mt-8 mb-4">The Irreversible Nature of Blockchain</h2>
+  <p class="mb-4">
+    One of the main reasons you must never share your seed phrase is that blockchain transactions are irreversible. Once someone gains access to your wallet and transfers funds out, there is no undo button. There’s no fraud department to reverse the transaction. The blockchain records everything, but it doesn’t protect you from bad decisions or social engineering.
+  </p>
+  <p class="mb-4">
+    Scammers know this. That’s why they are always on the hunt for your seed phrase. They can drain your wallet in seconds, and the funds could be gone forever—laundered through multiple wallets or converted into untraceable cryptocurrencies like Monero.
+  </p>
+
+  <h2 class="text-2xl font-semibold mt-8 mb-4">Common Seed Phrase Scams</h2>
+
+  <h3 class="text-xl font-semibold mt-6 mb-2">1. Fake Support Agents</h3>
+  <p class="mb-4">
+    A popular scam involves fake support representatives on Telegram, Discord, or Twitter. After posting a question about a crypto problem, you may get a private message from someone claiming to be “official support.” They’ll say they need your seed phrase to “verify your wallet” or “help recover funds.” This is a lie. Real crypto companies will never ask for your seed phrase under any circumstances.
+  </p>
+
+  <h3 class="text-xl font-semibold mt-6 mb-2">2. Phishing Websites</h3>
+  <p class="mb-4">
+    Some scammers create fake versions of well-known wallets or exchanges. These sites may look exactly like MetaMask or Trust Wallet and ask you to enter your seed phrase to “log in.” Once entered, your wallet is instantly compromised.
+  </p>
+
+  <h3 class="text-xl font-semibold mt-6 mb-2">3. Fake Airdrops or Giveaways</h3>
+  <p class="mb-4">
+    You may receive emails or see ads claiming you’ve won free crypto. To claim the prize, you’re told to “verify your wallet” by entering your seed phrase. That’s bait. These schemes are designed solely to steal your funds.
+  </p>
+
+  <h3 class="text-xl font-semibold mt-6 mb-2">4. Malicious Browser Extensions or Apps</h3>
+  <p class="mb-4">
+    Some apps that pose as crypto wallets or trading tools are actually trojans. Upon setup, they prompt you to enter your seed phrase. Once entered, the phrase is sent to scammers’ servers and they immediately drain your wallet.
+  </p>
+
+  <h2 class="text-2xl font-semibold mt-8 mb-4">How Scammers Use Your Seed Phrase</h2>
+  <p class="mb-4">
+    As soon as a scammer gets your seed phrase, they import your wallet into their device using standard wallet software. Then they transfer your tokens and coins to their own address. These transactions happen quickly—often within seconds. You might not even realize what's happened until it’s too late.
+  </p>
+  <p class="mb-4">
+    Since blockchain transactions are public, scammers often use tools to instantly detect incoming assets and sweep them automatically, making recovery nearly impossible.
+  </p>
+
+  <h2 class="text-2xl font-semibold mt-8 mb-4">Real-Life Horror Stories</h2>
+  <p class="mb-4">
+    There are countless stories of people losing thousands, even millions, of dollars because they mistakenly shared their seed phrase. One Reddit user reported losing over $300,000 in Ethereum because they entered their seed phrase into a fake MetaMask clone. Another user on Twitter lost their entire NFT collection by falling for a “wallet connect” scam.
+  </p>
+  <p class="mb-4">
+    These are not isolated cases. Seed phrase scams are one of the most common causes of crypto theft.
+  </p>
+
+  <h2 class="text-2xl font-semibold mt-8 mb-4">How to Protect Your Seed Phrase</h2>
+
+  <h3 class="text-xl font-semibold mt-6 mb-2">1. Store Offline Only</h3>
+  <p class="mb-4">
+    Never store your seed phrase on a phone, computer, cloud drive, or email. Instead, write it down on paper or store it using a metal backup device like Cryptosteel or Billfodl. This protects it from hackers, malware, and accidental deletion.
+  </p>
+
+  <h3 class="text-xl font-semibold mt-6 mb-2">2. Keep It Private</h3>
+  <p class="mb-4">
+    Never share your seed phrase with anyone—not friends, not family, and definitely not anyone online. If you need someone to access your wallet in case of death, use a legal and secure inheritance plan, not a random text message.
+  </p>
+
+  <h3 class="text-xl font-semibold mt-6 mb-2">3. Use a Hardware Wallet</h3>
+  <p class="mb-4">
+    Hardware wallets like Ledger or Trezor never expose your seed phrase online. All signing happens on the device, meaning even if your computer is infected, your keys stay safe.
+  </p>
+
+  <h3 class="text-xl font-semibold mt-6 mb-2">4. Educate Yourself Continuously</h3>
+  <p class="mb-4">
+    Stay up-to-date on the latest scams by following trustworthy crypto sources and communities. Knowledge is your best defense.
+  </p>
+
+  <h2 class="text-2xl font-semibold mt-8 mb-4">What to Do If You Accidentally Shared It</h2>
+  <p class="mb-4">
+    If you've already shared your seed phrase—even for a second—assume your wallet is compromised. Immediately:
+  </p>
+  <ul class="list-disc list-inside mb-4">
+    <li>Create a new wallet</li>
+    <li>Transfer all assets to the new wallet immediately</li>
+    <li>Revoke any connected dApps via tools like <a href="https://revoke.cash" class="text-blue-600 underline" target="_blank">Revoke.cash</a></li>
+    <li>Secure your new seed phrase properly</li>
+  </ul>
+  <p class="mb-4">
+    Don’t wait for something to happen—if you gave your seed phrase to a third party or entered it on an untrusted site, assume the worst and take action fast.
+  </p>
+
+  <h2 class="text-2xl font-semibold mt-8 mb-4">Trusted Sources Never Ask for Your Seed Phrase</h2>
+  <p class="mb-4">
+    No real crypto wallet, exchange, dApp, or blockchain project will ever ask for your seed phrase. If someone does—it's a scam. Period.
+  </p>
+  <p class="mb-4">
+    Always go directly to the official website of a crypto service. Never trust links from emails, DMs, or unverified forums.
+  </p>
+
+  <h2 class="text-2xl font-semibold mt-8 mb-4">Bonus Tips for Advanced Security</h2>
+  <ul class="list-disc list-inside mb-4">
+    <li>Use multi-signature wallets for large holdings</li>
+    <li>Consider splitting your holdings into multiple wallets</li>
+    <li>Back up your seed phrase in multiple secure locations (not online)</li>
+    <li>Use a password manager for all other accounts, but never store your seed phrase there</li>
+  </ul>
+
+  <h2 class="text-2xl font-semibold mt-8 mb-4">Final Thoughts</h2>
+  <p class="mb-4">
+    Your seed phrase is the single most important piece of information in the crypto world. Treat it like the master key to your digital fortune—because that’s exactly what it is. Never, ever share it. Not with anyone, not for any reason.
+  </p>
+  <p class="mb-4">
+    Always remember: <strong class="text-red-600">If someone gets your seed phrase, they get your crypto.</strong> Be cautious, stay informed, and safeguard your digital assets with the seriousness they deserve.
+  </p>
+
+  <p class="text-center text-xl font-semibold text-green-700 mt-10">Stay safe. Stay private. Stay sovereign.</p>
+</main>
+  
+  
+  <div class="trending-news">
+  <h2>Before You Go:</h2>
+  <ul class="news-list">
+    <li>
+      <span class="news-number">1</span>
+      <div class="news-content">
+        <h3>How to Store Your Crypto Safely (Hardware vs Software Wallets)</h3>
+        <div class="news-meta">
+          <span>1 February, 2019</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="news-number">2</span>
+      <div class="news-content">
+        <h3>Avoid These Common Crypto Scams</h3>
+        <div class="news-meta">
+          <span>13 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="news-number">3</span>
+      <div class="news-content">
+        <h3>How to Spot a Fake Crypto Website or App</h3>
+        <div class="news-meta">
+          <span>11 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="news-number">4</span>
+      <div class="news-content">
+        <h3>Why You Should Never Share Your Seed Phrase
+          </h3>
+        <div class="news-meta">
+          <span>7 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="news-number">5</span>
+      <div class="news-content">
+        <h3>
+          Hot Wallet vs Cold Wallet: What’s the Difference?
+        </h3>
+        <div class="news-meta">
+          <span>5 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="news-number">6</span>
+      <div class="news-content">
+        <h3>
+          Best Cold Wallets for Long-Term Holding
+        </h3>
+        <div class="news-meta">
+          <span>5 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+  </ul>
+</div>
+  
+  <!-- Footer -->
+  <footer class="bg-[#0E1621] text-gray-300 py-16 px-6">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-12">
+
+      <!-- Logo and Links -->
+      <div>
+        <div class="flex items-center mb-8">
+          <img src="khanofkhan.png" alt="Logo" class="w-10 h-10 mr-2">
+          <h1 class="text-2xl font-bold text-white">khanofkhan</h1>
+        </div>
+        <ul class="space-y-4 text-sm">
+          <li><a href="about.html" class="hover:underline">About Us</a></li>
+          <li><a href="terms.html" class="hover:underline">Terms & Conditions</a></li>
+          <li><a href="privacy.html" class="hover:underline">Privacy Policy</a></li>
+          <li><a href="adoption.html" class="hover:underline">Adoption & Community</a></li>
+          <li><a href="blockchain.html" class="hover:underline">Blockchain</a></li>
+          <li><a href="investing.html" class="hover:underline">Investing</a></li>
+          <li><a href="contacts.html" class="hover:underline">Contacts</a></li>
+        </ul>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="lg:col-span-2">
+        <h2 class="text-xl font-semibold text-white mb-4">Subscribe to Our Newsletter</h2>
+        <p class="text-sm mb-4">Stay updated with the latest news on crypto, investing, and blockchain from Khanofkhan.</p>
+        <form class="flex flex-col sm:flex-row gap-4">
+          <input
+            type="email"
+            placeholder="Enter your email"
+            class="w-full px-4 py-2 rounded border border-gray-500 bg-transparent text-white placeholder-gray-400"
+          />
+          <button
+            type="submit"
+            class="px-6 py-2 bg-green-500 hover:bg-green-600 text-white rounded transition"
+          >
+            Subscribe
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Bottom note -->
+    <div class="text-center text-xs text-gray-500 mt-12">&copy; 2025 Khanofkhan. All rights reserved.</div>
+
+    <!-- Scroll to Top Button -->
+    <div class="fixed bottom-4 right-4">
+      <a href="#" class="bg-green-500 text-white p-3 rounded-full shadow hover:bg-green-600 transition">
+        ▲
+      </a>
+    </div>
+    
+     <!-- 🔵 Crypto JS Logic -->
+  <script>
+    async function fetchCryptoPrices() {
+      try {
+        const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,binancecoin,cardano&vs_currencies=usd&include_24hr_change=true');
+        const data = await res.json();
+
+        const cryptos = {
+  bitcoin: { name: 'Bitcoin', logo: 'https://assets.coingecko.com/coins/images/1/small/bitcoin.png' },
+  ethereum: { name: 'Ethereum', logo: 'https://assets.coingecko.com/coins/images/279/small/ethereum.png' },
+  solana: { name: 'Solana', logo: 'https://assets.coingecko.com/coins/images/4128/small/solana.png' },
+  binancecoin: { name: 'Binance Coin', logo: 'https://assets.coingecko.com/coins/images/825/small/binance-coin-logo.png' },
+  cardano: { name: 'Cardano', logo: 'https://assets.coingecko.com/coins/images/975/small/cardano.png' },
+};
+
+        const tickerHTML = Object.keys(cryptos).map(key => {
+          const coin = cryptos[key];
+          const price = data[key].usd;
+          const change = data[key].usd_24h_change.toFixed(2);
+          const isUp = change >= 0;
+
+          return `
+            <div class="flex items-center space-x-2">
+              <img src="${coin.logo}" alt="${coin.name}" class="w-5 h-5">
+              <strong>${coin.name}</strong>
+              <span>$${price.toLocaleString()}</span>
+              <span class="${isUp ? 'text-green-600' : 'text-red-600'}">
+                ${isUp ? '▲' : '▼'} ${Math.abs(change)}%
+              </span>
+            </div>
+          `;
+        }).join('');
+
+        document.getElementById('cryptoTicker').innerHTML = tickerHTML;
+        document.getElementById('cryptoTickerClone').innerHTML = tickerHTML;
+
+      } catch (err) {
+        console.error('Error loading crypto prices:', err);
+        document.getElementById('cryptoTicker').innerHTML = '<span class="text-red-600"></span>';
+      }
+    }
+
+    fetchCryptoPrices();
+    setInterval(fetchCryptoPrices, 60000); // update every 1 min
+  </script>
+    
+  </footer>
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+  });
+</script>
+  
+  
+</body>
+</html>

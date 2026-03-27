@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khanofkhan</title>
+  <link rel="stylesheet" href="khanofkhan.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+  /* Keyframes for smooth horizontal scroll */
+  @keyframes marquee {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* Applies scrolling animation */
+  .animate-marquee {
+    display: inline-block;
+    white-space: nowrap;
+    animation: marquee 10s linear infinite; /* Adjust duration to control speed */
+    will-change: transform;
+  }
+
+  /* Container to hide overflow */
+  .marquee-container {
+    overflow: hidden;
+    background-color: #f3f4f6;
+  }
+
+
+  @keyframes marquee {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+
+  .animate-marquee {
+    display: inline-block;
+    white-space: nowrap;
+    animation: marquee 25s linear infinite;
+    will-change: transform;
+  }
+
+  .marquee-container {
+    overflow: hidden;
+    background-color: #f3f4f6;
+  }
+
+</style>
+
+</head>
+<body class="bg-white text-gray-800">
+
+  <!-- 🔵 Crypto Ticker -->
+  <div class="marquee-container py-2">
+    <div class="flex whitespace-nowrap">
+      <div id="cryptoTicker" class="animate-marquee flex items-center gap-12 text-sm px-4"></div>
+      <div id="cryptoTickerClone" class="animate-marquee flex items-center gap-12 text-sm px-4"></div>
+      
+    </div>
+
+    <div id="cryptoTicker" class="animate-marquee flex items-center gap-6 sm:gap-12 text-xs sm:text-sm px-2 sm:px-4 whitespace-nowrap">
+  <span class="text-gray-400">
+    Subscribe now to KHANOFKHAN on YOUTUBE. Daily tips on crypto, investing, blockchain, finance, and AI!
+  </span>
+</div>
+<div id="cryptoTickerClone" class="animate-marquee flex items-center gap-6 sm:gap-12 text-xs sm:text-sm px-2 sm:px-4 whitespace-nowrap"></div>  
+  
+    
+  </div>
+  
+  <!-- Navbar -->
+<nav class="flex justify-between items-center px-6 py-4 bg-white shadow-md relative">
+  <!-- Logo -->
+  <div class="flex items-center">
+    <img src="khanofkhan.png?text=K" alt="Logo" class="w-15 h-10 mr-2">
+    <h1 class="text-2xl font-bold text-[#10375C]">khanofkhan</h1>
+  </div>
+
+  
+  
+  <!-- Desktop Menu -->
+  <div class="hidden md:flex items-center space-x-6">
+    <a href="khanofkhan.html" class="text-[#10375C] hover:text-green-600">Home</a>
+    <a href="YouTube.html" class="text-[#10375C] hover:text-green-600">YouTube</a>
+    <a href="market.html" class="text-[#10375C] hover:text-green-600">Market</a>
+    <a href="about.html" class="text-[#10375C] hover:text-green-600">About</a>
+    <a href="contacts.html" class="text-[#10375C] hover:text-green-600">Contact</a>
+    <a href="signup.html" class="text-[#10375C] hover:text-green-600">Sign up</a>
+  </div>
+
+
+  <!-- Icons + Hamburger -->
+  <div class="flex items-center space-x-4 md:hidden">
+    
+    <div class="relative">
+  <span class="absolute -top-1 -right-2 bg-green-600 text-white rounded-full text-xs px-1">0</span>
+  <svg class="w-6 h-6 text-[#10375C]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+    <path d="M3 3h18l-1.5 13.5h-15zM7 22a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm6 0a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"/>
+  </svg>
+</div>
+    
+    <!-- Hamburger Button -->
+    <button id="menuBtn" class="focus:outline-none">
+      <svg class="w-6 h-6 text-[#10375C]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="absolute top-full left-0 w-full bg-white shadow-md hidden flex-col px-6 py-4 space-y-3 md:hidden z-10">
+    <a href="khanofkhan.html" class="block text-[#10375C] hover:text-green-600">Home</a>
+    <a href="YouTube.html" class="block text-[#10375C] hover:text-green-600">YouTube</a>
+        <a href="market.html" class="block text-[#10375C] hover:text-green-600">Market</a>
+    <a href="about.html" class="block text-[#10375C] hover:text-green-600">About</a>
+    <a href="contacts.html" class="block text-[#10375C] hover:text-green-600">Contact</a>
+     <a href="signup.html" class="block text-[#10375C] hover:text-green-600">Sign up</a>
+  </div>
+</nav>
+  
+   <!-- 🔍 Search Bar Section -->
+<section class="bg-gray-50 py-4 shadow-sm">
+  <div class="max-w-4xl mx-auto px-4">
+    <form class="flex items-center">
+      <input
+        type="text"
+        placeholder="Search articles..."
+        class="flex-grow px-4 py-2 border border-gray-300 rounded-l-md focus:outline-none focus:ring-2 focus:ring-green-500 text-sm"
+      />
+      <button
+        type="submit"
+        class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-r-md text-sm"
+      >
+        🔍 Search
+      </button>
+    </form>
+  </div>
+</section>
+  
+  
+ <main class="p-6 max-w-6xl mx-auto text-gray-800 bg-white">
+  <h1 class="text-3xl font-bold mb-6 text-center">How to Store Your Crypto Safely (Hardware vs Software Wallets)</h1>
+
+  <section class="mb-8">
+    <h2 class="text-2xl font-semibold mb-2">Introduction: Why Crypto Security Matters</h2>
+    <p class="text-lg leading-relaxed">
+      Imagine waking up to find your crypto wallet drained — your Bitcoin, Ethereum, or Solana all gone. No refund. No customer support. Just an empty digital wallet and a heart-sinking realization that someone, somewhere, took your hard-earned investment.
+      <br><br>
+      This is why securing your cryptocurrency isn’t just smart—it’s absolutely essential.
+      <br><br>
+      Whether you’re a curious beginner or a seasoned investor in the crypto space, knowing <strong>how to store your crypto safely</strong> could be the difference between long-term wealth and heartbreaking loss.
+    </p>
+  </section>
+
+  <section class="mb-8">
+    <h2 class="text-2xl font-semibold mb-2">Chapter 1: The Basics — What Is a Crypto Wallet?</h2>
+    
+       
+
+<section class="mb-8">
+  <h2 class="text-2xl font-semibold mb-4">Software Wallet Example</h2>
+  <div class="flex flex-col md:flex-row items-center gap-6">
+    <img src="storecrypto.jpg" 
+         alt="storecrypto" 
+         class="w-full md:w-1/2 rounded-lg shadow-lg" />
+    </section 
+  </div>
+    
+    <p class="text-lg leading-relaxed">
+      Before we dive into hardware vs software wallets, let's break down what a crypto wallet is.
+      <br><br>
+      A crypto wallet is like your digital bank account—but instead of storing cash, it stores <strong>private keys</strong>. These keys are what allow you to <strong>send, receive, and manage</strong> your cryptocurrency.
+      <br><br>
+      <em>Think of it like this</em>: You don’t store your actual Bitcoin in the wallet. Instead, you store the keys that give you access to your Bitcoin, which lives on the blockchain.
+      <br><br>
+      There are two main types of wallets:
+      <ul class="list-disc ml-6 mt-2">
+        <li><strong>Hot wallets (software wallets):</strong> Always connected to the internet.</li>
+        <li><strong>Cold wallets (hardware wallets):</strong> Offline and isolated from the web.</li>
+      </ul>
+    </p>
+  </section>
+
+  <section class="mb-8">
+    <h2 class="text-2xl font-semibold mb-2">Chapter 2: Software Wallets — Convenience With Risk</h2>
+    
+
+<section class="mb-8">
+  <h2 class="text-2xl font-semibold mb-4">Software Wallet Example</h2>
+  <div class="flex flex-col md:flex-row items-center gap-6">
+    <img src="metamask.jpg" 
+         alt="MetaMask Wallet Screenshot" 
+         class="w-full md:w-1/2 rounded-lg shadow-lg" />
+    <p class="text-lg leading-relaxed">
+      MetaMask is a browser extension and mobile app wallet. It allows users to interact with DeFi platforms easily, but since it’s always online, it’s more exposed to phishing and malware.
+    </p>
+  </div>
+</section>
+    
+    <p class="text-lg leading-relaxed">
+      Software wallets are apps or browser extensions that let you easily manage your crypto. Think of MetaMask, Trust Wallet, or Coinbase Wallet.
+      <br><br>
+      <strong>✅ Pros:</strong>
+      <ul class="list-disc ml-6 mt-2">
+        <li>Easy to set up and use.</li>
+        <li>Great for everyday transactions.</li>
+        <li>Free to download and use.</li>
+      </ul>
+      <br>
+      <strong>❌ Cons:</strong>
+      <ul class="list-disc ml-6 mt-2">
+        <li>Always online — making them vulnerable to hacks, phishing, and malware.</li>
+        <li>If your device is stolen or infected, your funds can be at risk.</li>
+      </ul>
+      <br>
+      If you're just getting started and dealing with small amounts, a software wallet might be fine. But the moment you're storing anything significant — you need stronger security.
+    </p>
+  </section>
+
+  <section class="mb-8">
+    <h2 class="text-2xl font-semibold mb-2">Chapter 3: Hardware Wallets — Security in Your Pocket</h2>
+    
+    
+    <section class="mb-8">
+  <h2 class="text-2xl font-semibold mb-4">Hardware Wallet Example</h2>
+  <div class="flex flex-col md:flex-row items-center gap-6">
+    <img src="ledger.jpg" 
+         alt="Ledger Nano S Hardware Wallet" 
+         class="w-full md:w-1/2 rounded-lg shadow-lg" />
+    <p class="text-lg leading-relaxed">
+      The Ledger Nano S is one of the most popular hardware wallets. It stores your crypto offline and requires physical confirmation for transactions, offering top-tier protection against hacks.
+    </p>
+  </div>
+</section>
+    
+    
+    <p class="text-lg leading-relaxed">
+      Hardware wallets are physical devices that store your private keys offline. Popular options include Ledger Nano X, Trezor Model T, and SafePal.
+      <br><br>
+      <strong>✅ Pros:</strong>
+      <ul class="list-disc ml-6 mt-2">
+        <li>Extremely secure — not connected to the internet.</li>
+        <li>Immune to viruses and malware.</li>
+        <li>You have full control over your crypto.</li>
+      </ul>
+      <br>
+      <strong>❌ Cons:</strong>
+      <ul class="list-disc ml-6 mt-2">
+        <li>Costs money ($50 - $200+).</li>
+        <li>Setup and backup require some learning.</li>
+        <li>If lost without a backup phrase, funds are gone forever.</li>
+      </ul>
+      <br>
+      Hardware wallets are best for long-term holders and anyone with significant crypto assets. They add a powerful layer of protection.
+    </p>
+  </section>
+
+  <section class="mb-8">
+    <h2 class="text-2xl font-semibold mb-2">Chapter 4: Side-by-Side Comparison</h2>
+    <div class="overflow-x-auto">
+      <table class="table-auto w-full border border-gray-200 text-left mt-4">
+        <thead class="bg-gray-100">
+          <tr>
+            <th class="px-4 py-2">Feature</th>
+            <th class="px-4 py-2">Software Wallet</th>
+            <th class="px-4 py-2">Hardware Wallet</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-t">
+            <td class="px-4 py-2">Security</td>
+            <td class="px-4 py-2">Moderate (online)</td>
+            <td class="px-4 py-2">High (offline)</td>
+          </tr>
+          <tr class="border-t">
+            <td class="px-4 py-2">Ease of Use</td>
+            <td class="px-4 py-2">Very Easy</td>
+            <td class="px-4 py-2">Takes Learning</td>
+          </tr>
+          <tr class="border-t">
+            <td class="px-4 py-2">Cost</td>
+            <td class="px-4 py-2">Free</td>
+            <td class="px-4 py-2">$50 to $200+</td>
+          </tr>
+          <tr class="border-t">
+            <td class="px-4 py-2">Usage</td>
+            <td class="px-4 py-2">Daily transactions</td>
+            <td class="px-4 py-2">Long-term storage</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="mb-8">
+    <h2 class="text-2xl font-semibold mb-2">Chapter 5: Security Tips (No Matter What Wallet You Use)</h2>
+    <ul class="list-disc ml-6 text-lg leading-relaxed">
+      <li>Always back up your <strong>recovery phrase</strong> (seed phrase) and store it offline.</li>
+      <li>Never share your private key or seed phrase with anyone.</li>
+      <li>Enable two-factor authentication (2FA) where possible.</li>
+      <li>Use strong, unique passwords for wallet apps and accounts.</li>
+      <li>Double-check websites and browser extensions to avoid phishing scams.</li>
+    </ul>
+  </section>
+
+  <section class="mb-8">
+    <h2 class="text-2xl font-semibold mb-2">Chapter 6: Which One Should You Choose?</h2>
+    <p class="text-lg leading-relaxed">
+      Here’s a simple rule of thumb:
+      <br><br>
+      - If you’re new to crypto, just experimenting, or using small amounts regularly, a software wallet is a good start.
+      <br><br>
+      - If you’re holding large amounts or investing long-term, get a hardware wallet. It's like owning a safe versus keeping cash under your mattress.
+      <br><br>
+      Many experienced users even use **both** — keeping spending money in a software wallet and storing the rest in a hardware wallet.
+    </p>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="text-2xl font-semibold mb-2">Conclusion: Take Control of Your Digital Wealth</h2>
+    <p class="text-lg leading-relaxed">
+      Crypto gives you full control over your money. But that freedom comes with responsibility.
+      <br><br>
+      Whether you choose a hot wallet for convenience or a cold wallet for safety, your crypto journey depends on how well you protect your keys. Don’t wait for a hack or a loss to take security seriously.
+      <br><br>
+      Protect your future. Choose the right wallet today — and back it up tomorrow.
+    </p>
+  </section>
+   <section class="mb-8">
+    <h2 class="text-2xl font-semibold mb-2">Chapter 7: Real-World Examples — What Can Go Wrong?</h2>
+    <p class="text-lg leading-relaxed">
+      Let’s bring this home with some true stories from the crypto world that highlight just how important wallet safety really is.
+    </p>
+    <ul class="list-disc ml-6 mt-4 text-lg leading-relaxed">
+      <li><strong>The $24 Million SIM Swap Heist:</strong> A young investor in California lost $24 million in crypto in 2021 when hackers used SIM-swapping to gain access to his email and then his software wallet. All because he didn’t use a hardware wallet or secure his accounts properly.</li>
+      <li><strong>QuadrigaCX Exchange Disaster:</strong> Over $190 million in crypto vanished after the founder of a Canadian exchange reportedly died — taking the hardware wallet’s password to his grave. Users had no access, no backup, no way in.</li>
+      <li><strong>Phishing Site Impersonation:</strong> Thousands of MetaMask users have been tricked by fake websites that look exactly like the real one. Once you enter your seed phrase — boom — your wallet is emptied within seconds.</li>
+    </ul>
+    <p class="text-lg leading-relaxed mt-4">
+      These aren’t just headlines — they’re cautionary tales. And they show that even smart people can lose everything in crypto without the right protection.
+    </p>
+  </section>
+
+  <section class="mb-8">
+    <h2 class="text-2xl font-semibold mb-2">Chapter 8: Mobile Wallets — Convenience at a Cost</h2>
+    <p class="text-lg leading-relaxed">
+      Mobile wallets are technically software wallets, but they deserve their own mention because of how common they’ve become. If you’re using Trust Wallet, MetaMask Mobile, or Binance Wallet, this part is for you.
+    </p>
+    <p class="text-lg leading-relaxed mt-4">
+      Most crypto users start with mobile wallets because they’re fast, easy, and portable. But don’t confuse ease of access with safety.
+    </p>
+    <ul class="list-disc ml-6 mt-4 text-lg leading-relaxed">
+      <li><strong>Phone theft:</strong> If someone steals your phone and you haven’t set up app lock or biometric protection, they could access your wallet.</li>
+      <li><strong>App malware:</strong> Downloading shady apps from outside official app stores can lead to spyware that steals your keys.</li>
+      <li><strong>Clipboard attacks:</strong> Some viruses can replace copied wallet addresses with a scammer’s address while sending funds.</li>
+    </ul>
+    <p class="text-lg leading-relaxed mt-4">
+      Protect your mobile wallet by using fingerprint/Face ID, setting strong phone passwords, and never storing your seed phrase as a screenshot or in Notes.
+    </p>
+  </section>
+
+  <section class="mb-8">
+    <h2 class="text-2xl font-semibold mb-2">Chapter 9: Beyond the Basics — Multi-Sig, Paper Wallets, and Custodial Services</h2>
+    <p class="text-lg leading-relaxed">
+      If you’re handling large crypto portfolios, running a business, or managing group funds, basic wallets might not cut it. Here are some advanced options:
+    </p>
+    <ul class="list-disc ml-6 mt-4 text-lg leading-relaxed">
+      <li><strong>Multi-Sig Wallets:</strong> Require more than one private key to authorize a transaction. Great for partnerships or group control.</li>
+      <li><strong>Paper Wallets:</strong> Your private keys written or printed on paper. Completely offline but dangerous if lost or damaged.</li>
+      <li><strong>Custodial Services:</strong> Third parties (like exchanges or institutions) store your crypto. Convenient but risky if they get hacked or go bankrupt.</li>
+    </ul>
+    <p class="text-lg leading-relaxed mt-4">
+      These are powerful options, but they come with complexity. Use them only if you fully understand how they work—or risk losing access forever.
+    </p>
+  </section>
+
+  <section class="mb-8">
+    <h2 class="text-2xl font-semibold mb-2">Chapter 10: Tips for Wallet Recovery and Backup</h2>
+    <p class="text-lg leading-relaxed">
+      One of the most overlooked parts of crypto storage is <strong>recovery</strong>. If you lose your phone or device, can you still get your assets back?
+    </p>
+    <ul class="list-disc ml-6 mt-4 text-lg leading-relaxed">
+      <li><strong>Write down your seed phrase</strong> (12 or 24 words) and store it in a safe offline place.</li>
+      <li><strong>Do NOT save it digitally</strong> (no screenshots, no cloud storage, no Notes app).</li>
+      <li><strong>Make 2 copies:</strong> Store them in separate locations like a safe, bank vault, or with a trusted family member.</li>
+      <li><strong>Test recovery:</strong> Try restoring your wallet on a new device to make sure your backup works.</li>
+    </ul>
+    <p class="text-lg leading-relaxed mt-4">
+      Treat your seed phrase like a treasure map. If you lose it, you may lose your fortune too.
+    </p>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="text-2xl font-semibold mb-2">Chapter 11: What’s Next? Future Trends in Crypto Wallet Security</h2>
+    <p class="text-lg leading-relaxed">
+      The crypto space is evolving fast — and so are wallets. Here are some innovations on the horizon:
+    </p>
+    <ul class="list-disc ml-6 mt-4 text-lg leading-relaxed">
+      <li><strong>Smart Contract Wallets:</strong> Built-in features like transaction limits, spending approvals, or auto-recovery options using code.</li>
+      <li><strong>Biometric Wallets:</strong> Using facial recognition or fingerprints for secure access, eliminating passwords entirely.</li>
+      <li><strong>Social Recovery:</strong> If you lose your key, trusted contacts can help restore access. Think “web3 meets emergency contact.”</li>
+    </ul>
+    <p class="text-lg leading-relaxed mt-4">
+      The future of wallet security is looking more intuitive, more flexible, and more user-friendly — but one thing won’t change: <strong>your responsibility to stay informed and vigilant</strong>.
+    </p>
+  </section>
+</main> 
+  
+  
+  <div class="trending-news">
+  <h2>Before You Go:</h2>
+  <ul class="news-list">
+    <li>
+      <span class="news-number">1</span>
+      <div class="news-content">
+        <h3>How to Store Your Crypto Safely (Hardware vs Software Wallets)</h3>
+        <div class="news-meta">
+          <span>1 February, 2019</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="news-number">2</span>
+      <div class="news-content">
+        <h3>Avoid These Common Crypto Scams</h3>
+        <div class="news-meta">
+          <span>13 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="news-number">3</span>
+      <div class="news-content">
+        <h3>How to Spot a Fake Crypto Website or App</h3>
+        <div class="news-meta">
+          <span>11 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="news-number">4</span>
+      <div class="news-content">
+        <h3>Why You Should Never Share Your Seed Phrase
+          </h3>
+        <div class="news-meta">
+          <span>7 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="news-number">5</span>
+      <div class="news-content">
+        <h3>
+          Hot Wallet vs Cold Wallet: What’s the Difference?
+        </h3>
+        <div class="news-meta">
+          <span>5 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="news-number">6</span>
+      <div class="news-content">
+        <h3>
+          Best Cold Wallets for Long-Term Holding
+        </h3>
+        <div class="news-meta">
+          <span>5 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+  </ul>
+</div>
+  
+  <!-- Footer -->
+  <footer class="bg-[#0E1621] text-gray-300 py-16 px-6">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-12">
+
+      <!-- Logo and Links -->
+      <div>
+        <div class="flex items-center mb-8">
+          <img src="khanofkhan.png" alt="Logo" class="w-10 h-10 mr-2">
+          <h1 class="text-2xl font-bold text-white">khanofkhan</h1>
+        </div>
+        <ul class="space-y-4 text-sm">
+          <li><a href="about.html" class="hover:underline">About Us</a></li>
+          <li><a href="terms.html" class="hover:underline">Terms & Conditions</a></li>
+          <li><a href="privacy.html" class="hover:underline">Privacy Policy</a></li>
+          <li><a href="adoption.html" class="hover:underline">Adoption & Community</a></li>
+          <li><a href="blockchain.html" class="hover:underline">Blockchain</a></li>
+          <li><a href="investing.html" class="hover:underline">Investing</a></li>
+          <li><a href="contacts.html" class="hover:underline">Contacts</a></li>
+        </ul>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="lg:col-span-2">
+        <h2 class="text-xl font-semibold text-white mb-4">Subscribe to Our Newsletter</h2>
+        <p class="text-sm mb-4">Stay updated with the latest news on crypto, investing, and blockchain from Khanofkhan.</p>
+        <form class="flex flex-col sm:flex-row gap-4">
+          <input
+            type="email"
+            placeholder="Enter your email"
+            class="w-full px-4 py-2 rounded border border-gray-500 bg-transparent text-white placeholder-gray-400"
+          />
+          <button
+            type="submit"
+            class="px-6 py-2 bg-green-500 hover:bg-green-600 text-white rounded transition"
+          >
+            Subscribe
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Bottom note -->
+    <div class="text-center text-xs text-gray-500 mt-12">&copy; 2025 Khanofkhan. All rights reserved.</div>
+
+    <!-- Scroll to Top Button -->
+    <div class="fixed bottom-4 right-4">
+      <a href="#" class="bg-green-500 text-white p-3 rounded-full shadow hover:bg-green-600 transition">
+        ▲
+      </a>
+    </div>
+    
+     <!-- 🔵 Crypto JS Logic -->
+  <script>
+    async function fetchCryptoPrices() {
+      try {
+        const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,binancecoin,cardano&vs_currencies=usd&include_24hr_change=true');
+        const data = await res.json();
+
+        const cryptos = {
+  bitcoin: { name: 'Bitcoin', logo: 'https://assets.coingecko.com/coins/images/1/small/bitcoin.png' },
+  ethereum: { name: 'Ethereum', logo: 'https://assets.coingecko.com/coins/images/279/small/ethereum.png' },
+  solana: { name: 'Solana', logo: 'https://assets.coingecko.com/coins/images/4128/small/solana.png' },
+  binancecoin: { name: 'Binance Coin', logo: 'https://assets.coingecko.com/coins/images/825/small/binance-coin-logo.png' },
+  cardano: { name: 'Cardano', logo: 'https://assets.coingecko.com/coins/images/975/small/cardano.png' },
+};
+
+        const tickerHTML = Object.keys(cryptos).map(key => {
+          const coin = cryptos[key];
+          const price = data[key].usd;
+          const change = data[key].usd_24h_change.toFixed(2);
+          const isUp = change >= 0;
+
+          return `
+            <div class="flex items-center space-x-2">
+              <img src="${coin.logo}" alt="${coin.name}" class="w-5 h-5">
+              <strong>${coin.name}</strong>
+              <span>$${price.toLocaleString()}</span>
+              <span class="${isUp ? 'text-green-600' : 'text-red-600'}">
+                ${isUp ? '▲' : '▼'} ${Math.abs(change)}%
+              </span>
+            </div>
+          `;
+        }).join('');
+
+        document.getElementById('cryptoTicker').innerHTML = tickerHTML;
+        document.getElementById('cryptoTickerClone').innerHTML = tickerHTML;
+
+      } catch (err) {
+        console.error('Error loading crypto prices:', err);
+        document.getElementById('cryptoTicker').innerHTML = '<span class="text-red-600"></span>';
+      }
+    }
+
+    fetchCryptoPrices();
+    setInterval(fetchCryptoPrices, 60000); // update every 1 min
+  </script>
+    
+  </footer>
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+  });
+</script>
+  
+  
+</body>
+</html>

@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khanofkhan</title>
+  <link rel="stylesheet" href="khanofkhan.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+  /* Keyframes for smooth horizontal scroll */
+  @keyframes marquee {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* Applies scrolling animation */
+  .animate-marquee {
+    display: inline-block;
+    white-space: nowrap;
+    animation: marquee 10s linear infinite; /* Adjust duration to control speed */
+    will-change: transform;
+  }
+
+  /* Container to hide overflow */
+  .marquee-container {
+    overflow: hidden;
+    background-color: #f3f4f6;
+  }
+
+
+  @keyframes marquee {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+
+  .animate-marquee {
+    display: inline-block;
+    white-space: nowrap;
+    animation: marquee 25s linear infinite;
+    will-change: transform;
+  }
+
+  .marquee-container {
+    overflow: hidden;
+    background-color: #f3f4f6;
+  }
+
+</style>
+
+</head>
+<body class="bg-white text-gray-800">
+
+  <!-- 🔵 Crypto Ticker -->
+  <div class="marquee-container py-2">
+    <div class="flex whitespace-nowrap">
+      <div id="cryptoTicker" class="animate-marquee flex items-center gap-12 text-sm px-4"></div>
+      <div id="cryptoTickerClone" class="animate-marquee flex items-center gap-12 text-sm px-4"></div>
+      
+    </div>
+
+    <div id="cryptoTicker" class="animate-marquee flex items-center gap-6 sm:gap-12 text-xs sm:text-sm px-2 sm:px-4 whitespace-nowrap">
+  <span class="text-gray-400">
+    Subscribe now to KHANOFKHAN on YOUTUBE. Daily tips on crypto, investing, blockchain, finance, and AI!
+  </span>
+</div>
+<div id="cryptoTickerClone" class="animate-marquee flex items-center gap-6 sm:gap-12 text-xs sm:text-sm px-2 sm:px-4 whitespace-nowrap"></div>  
+  
+    
+  </div>
+  
+  <!-- Navbar -->
+<nav class="flex justify-between items-center px-6 py-4 bg-white shadow-md relative">
+  <!-- Logo -->
+  <div class="flex items-center">
+    <img src="khanofkhan.png?text=K" alt="Logo" class="w-15 h-10 mr-2">
+    <h1 class="text-2xl font-bold text-[#10375C]">khanofkhan</h1>
+  </div>
+
+  
+  
+  <!-- Desktop Menu -->
+  <div class="hidden md:flex items-center space-x-6">
+    <a href="khanofkhan.html" class="text-[#10375C] hover:text-green-600">Home</a>
+    <a href="YouTube.html" class="text-[#10375C] hover:text-green-600">YouTube</a>
+    <a href="market.html" class="text-[#10375C] hover:text-green-600">Market</a>
+    <a href="about.html" class="text-[#10375C] hover:text-green-600">About</a>
+    <a href="contacts.html" class="text-[#10375C] hover:text-green-600">Contact</a>
+    <a href="signup.html" class="text-[#10375C] hover:text-green-600">Sign up</a>
+  </div>
+
+
+  <!-- Icons + Hamburger -->
+  <div class="flex items-center space-x-4 md:hidden">
+    
+    <div class="relative">
+  <span class="absolute -top-1 -right-2 bg-green-600 text-white rounded-full text-xs px-1">0</span>
+  <svg class="w-6 h-6 text-[#10375C]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+    <path d="M3 3h18l-1.5 13.5h-15zM7 22a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm6 0a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"/>
+  </svg>
+</div>
+    
+    <!-- Hamburger Button -->
+    <button id="menuBtn" class="focus:outline-none">
+      <svg class="w-6 h-6 text-[#10375C]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="absolute top-full left-0 w-full bg-white shadow-md hidden flex-col px-6 py-4 space-y-3 md:hidden z-10">
+    <a href="khanofkhan.html" class="block text-[#10375C] hover:text-green-600">Home</a>
+    <a href="YouTube.html" class="block text-[#10375C] hover:text-green-600">YouTube</a>
+        <a href="market.html" class="block text-[#10375C] hover:text-green-600">Market</a>
+    <a href="about.html" class="block text-[#10375C] hover:text-green-600">About</a>
+    <a href="contacts.html" class="block text-[#10375C] hover:text-green-600">Contact</a>
+     <a href="signup.html" class="block text-[#10375C] hover:text-green-600">Sign up</a>
+  </div>
+</nav>
+  
+   <!-- 🔍 Search Bar Section -->
+<section class="bg-gray-50 py-4 shadow-sm">
+  <div class="max-w-4xl mx-auto px-4">
+    <form class="flex items-center">
+      <input
+        type="text"
+        placeholder="Search articles..."
+        class="flex-grow px-4 py-2 border border-gray-300 rounded-l-md focus:outline-none focus:ring-2 focus:ring-green-500 text-sm"
+      />
+      <button
+        type="submit"
+        class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-r-md text-sm"
+      >
+        🔍 Search
+      </button>
+    </form>
+  </div>
+</section>
+ 
+  
+  <main class="px-6 py-12 bg-gray-50 text-gray-800">
+  <div class="max-w-4xl mx-auto">
+    <h1 class="text-4xl font-bold mb-6 text-center text-blue-700">Welcome to Khanofkhan</h1>
+    
+    <section class="mb-8">
+  <div class="flex flex-col md:flex-row items-center gap-6">
+    <img src="welcome.jpg" 
+         alt="welcome" 
+         class="w-full md:w-1/2 rounded-lg shadow-lg" />
+  </section> 
+    
+    <p class="text-lg mb-8 text-center">
+      Khanofkhan is where innovation meets insight, and curiosity fuels discovery. Whether you're into tech, finance, or lifestyle, this is your space to grow, learn, and connect with the future.
+    </p>
+
+    <section class="space-y-10">
+      <!-- Crypto -->
+      <div>
+  <h2 class="text-2xl font-semibold text-indigo-600 mb-2">1. Crypto</h2>
+  <p class="text-gray-700 leading-relaxed">
+    The world of cryptocurrency is fast-moving, complex, and full of opportunities. Whether you're a beginner trying to understand Bitcoin or a seasoned trader looking to stay updated on Ethereum upgrades, navigating this digital frontier can feel overwhelming. That’s where we come in — to break down the noise and deliver clear, concise, and actionable information about all things crypto.
+    <br /><br />
+    Cryptocurrency is no longer just a niche interest; it’s a global financial revolution. What started with the launch of Bitcoin in 2009 has now grown into a thriving ecosystem of thousands of coins and tokens, decentralized applications (dApps), and blockchain innovations reshaping the way we think about money, investing, and data ownership. Our mission is to guide you through this ever-evolving landscape, one article at a time.
+    <br /><br />
+    We cover the latest updates from major cryptocurrencies like <strong>Bitcoin</strong>, <strong>Ethereum</strong>, <strong>Solana</strong>, <strong>Ripple (XRP)</strong>, and <strong>Cardano</strong>, offering real-time insights into price movements, regulatory changes, network upgrades, and market trends. When Ethereum undergoes a new fork or Bitcoin hits a major milestone, you’ll be the first to know — and more importantly, understand what it means for your investments.
+    <br /><br />
+    But crypto isn’t just about the big names. Every week, new coins and tokens enter the market with unique use cases, ecosystems, and technologies. We keep a close eye on <strong>Initial Coin Offerings (ICOs)</strong>, <strong>Initial DEX Offerings (IDOs)</strong>, and <strong>airdrops</strong>, highlighting promising projects and warning you about potential scams. Whether it's a meme coin gaining traction or a revolutionary DeFi protocol, we provide in-depth analysis to help you make informed decisions.
+    <br /><br />
+    For newcomers, our educational resources are designed to build a strong foundation. We explain core concepts like blockchain, mining, staking, smart contracts, wallets, gas fees, and the difference between coins and tokens — all in simple language. For more advanced users, we offer technical breakdowns, trading strategies, and deep dives into protocols and governance models.
+    <br /><br />
+    We also focus on the broader impact of crypto. From the rise of <strong>decentralized finance (DeFi)</strong> and <strong>non-fungible tokens (NFTs)</strong> to the growing role of <strong>stablecoins</strong> and <strong>CBDCs (Central Bank Digital Currencies)</strong>, we explore how blockchain technology is reshaping finance, art, gaming, and global commerce. We highlight emerging trends and innovations so you can position yourself ahead of the curve.
+    <br /><br />
+    Security and regulation are also major concerns in the crypto space. We keep you updated on hacks, exploits, legal developments, and compliance issues so you can protect your assets and stay on the right side of the law.
+    <br /><br />
+    Ultimately, whether you’re here to learn, invest, or simply stay informed, we simplify crypto without dumbing it down. Our goal is to empower you with the knowledge and tools needed to succeed in this digital financial revolution. So buckle up — the future of finance is here, and we’re excited to explore it with you.
+  </p>
+</div>
+
+      <!-- Blockchain -->
+      <div>
+  <h2 class="text-2xl font-semibold text-indigo-600 mb-2">2. Blockchain</h2>
+  <p class="text-gray-700 leading-relaxed">
+    Blockchain is much more than the technology behind cryptocurrencies — it’s a foundational innovation that is transforming industries across the globe. While it gained widespread attention through Bitcoin and other digital assets, the real potential of blockchain lies in its ability to decentralize, secure, and automate processes in ways traditional systems simply can’t match.
+    <br /><br />
+    At its core, blockchain is a distributed digital ledger that records transactions in a secure, transparent, and tamper-proof way. Each transaction is grouped into a "block," and once a block is filled, it is linked to the previous one, creating a "chain" of blocks. This structure ensures that once data is recorded, it cannot be altered without changing every block that follows — making fraud and manipulation nearly impossible.
+    <br /><br />
+    One of the most exciting features of blockchain is the concept of <strong>smart contracts</strong>. These are self-executing contracts with the terms directly written into code. When predefined conditions are met, the contract automatically carries out the agreed-upon actions. This eliminates the need for middlemen, reduces costs, and enhances trust between parties. Industries like real estate, insurance, and legal services are already exploring the benefits of using smart contracts to streamline operations.
+    <br /><br />
+    Blockchain also enables the development of <strong>decentralized applications</strong> (dApps). Unlike traditional apps that run on centralized servers, dApps operate on a peer-to-peer network, giving users more control over their data and digital assets. This decentralized model enhances security, reduces the risk of censorship, and increases resilience against data breaches and outages. Popular use cases include decentralized finance (DeFi), gaming, social media platforms, and supply chain management tools.
+    <br /><br />
+    Beyond finance and tech, blockchain is making waves in sectors like healthcare, logistics, identity verification, and even voting systems. In healthcare, for example, patient records can be stored on a blockchain to ensure privacy, security, and easy access across different providers. In logistics, it can track goods in real-time from source to delivery, reducing fraud and improving efficiency. Governments and institutions are beginning to explore blockchain-based voting systems to ensure transparency and eliminate election fraud.
+    <br /><br />
+    Another key feature of blockchain is its support for <strong>decentralized networks</strong>. These networks distribute control and decision-making across multiple nodes rather than a single authority. This democratized structure fosters transparency and ensures that no single entity can dominate or manipulate the system — a core principle that drives the broader Web3 movement.
+    <br /><br />
+    While blockchain technology is still evolving, its transformative potential is undeniable. Like the internet before it, blockchain is poised to redefine how we interact with digital systems, trust information, and conduct transactions. However, challenges remain, such as scalability, energy consumption, and regulatory uncertainty. That’s why it’s important to stay informed.
+    <br /><br />
+    We simplify blockchain for everyone — whether you're a curious newcomer or an experienced developer. By breaking down technical concepts, highlighting real-world applications, and tracking innovation, we help you understand why blockchain matters now and how it will shape the future.
+  </p>
+</div>
+
+      <!-- Investing -->
+      <div>
+  <h2 class="text-2xl font-semibold text-indigo-600 mb-2">3. Investing</h2>
+  <p class="text-gray-700 leading-relaxed">
+    Investing is one of the most powerful tools for building wealth and achieving long-term financial freedom. Whether you're interested in the stock market, cryptocurrency, real estate, or alternative assets, having a clear strategy and access to reliable insights can make all the difference in your journey toward financial independence.
+    <br /><br />
+    Our mission is to help you navigate the complex world of investing with confidence. We break down key strategies, highlight trends, and share actionable tips tailored for both beginners and experienced investors. No matter your income level or experience, there’s always a smart way to grow your money — and we’re here to show you how.
+    <br /><br />
+    If you're just starting, understanding the basics of investing is crucial. We cover core principles such as risk tolerance, asset allocation, diversification, and compound interest. You’ll learn how to set financial goals, choose the right investment vehicles, and avoid common pitfalls. From creating your first brokerage account to analyzing investment performance, we guide you every step of the way.
+    <br /><br />
+    For stock market enthusiasts, we provide insights into individual stocks, index funds, ETFs, and dividend investing. You’ll gain clarity on how to evaluate a company’s fundamentals, read financial statements, and interpret market signals. Whether you're building a growth portfolio or looking for steady passive income through dividends, our content equips you with practical knowledge to make smart choices.
+    <br /><br />
+    The rise of cryptocurrencies has added a new layer of opportunity — and complexity — to modern investing. We cover popular digital assets like <strong>Bitcoin</strong>, <strong>Ethereum</strong>, and <strong>Solana</strong>, while also exploring altcoins, DeFi protocols, and NFT investments. You'll learn how to manage crypto portfolios, secure your digital assets, and spot new market trends before they go mainstream.
+    <br /><br />
+    Real estate remains one of the most reliable paths to long-term wealth. We explore different strategies such as rental properties, REITs (Real Estate Investment Trusts), land flipping, and property development. You’ll learn how to evaluate property deals, understand market dynamics, and leverage financing to expand your portfolio. Whether you’re aiming for monthly rental income or long-term capital gains, our real estate content helps you make informed, profitable decisions.
+    <br /><br />
+    We also dive into alternative investments — such as precious metals, art, collectibles, startups, and peer-to-peer lending — to help you diversify beyond traditional markets. These opportunities may carry different risks, but with proper research and timing, they can significantly enhance your portfolio’s performance.
+    <br /><br />
+    Ultimately, our goal is to help you become an informed, confident investor. We provide tools, market analysis, and up-to-date commentary to keep you ahead of financial trends and economic shifts. With the right strategies and mindset, investing isn't just about money — it’s about freedom, security, and building a future you can be proud of.
+    <br /><br />
+    Whether you're investing for retirement, buying your first asset, or trying to grow your wealth aggressively, we’re here to support your financial journey — one smart move at a time.
+  </p>
+</div>
+
+      <!-- Finance -->
+      <div>
+  <h2 class="text-2xl font-semibold text-indigo-600 mb-2">4. Finance</h2>
+  <p class="text-gray-700 leading-relaxed">
+    Mastering your personal finances is the foundation for building a secure and fulfilling life. Whether you’re living paycheck to paycheck or managing a growing portfolio, understanding how money works — and how to make it work for you — is essential. Our finance content is designed to empower you with the knowledge, tools, and confidence to take full control of your financial journey.
+    <br /><br />
+    We start with the basics, because good money management begins with the fundamentals. Learn how to create realistic budgets, track spending habits, and build financial discipline that lasts. Whether you’re using apps, spreadsheets, or the envelope system, we help you find a budgeting method that fits your lifestyle and goals.
+    <br /><br />
+    Saving money isn’t just about cutting expenses — it’s about building habits and systems that lead to long-term stability. We explore how to set up emergency funds, plan for short-term and long-term savings, and take advantage of interest-bearing accounts. From saving for a dream vacation to preparing for life’s unexpected moments, we guide you on how to stack your savings wisely.
+    <br /><br />
+    Debt can feel overwhelming, but it doesn’t have to control your life. Our finance content helps you tackle debt head-on — from understanding interest rates and loan terms to mastering strategies like the snowball and avalanche methods. Whether it’s student loans, credit cards, or personal debt, we provide step-by-step advice to reduce what you owe and reclaim your financial freedom.
+    <br /><br />
+    We also emphasize the importance of credit health. Learn how to build and maintain a strong credit score, read credit reports, and avoid common pitfalls that can damage your creditworthiness. Good credit opens doors to lower interest rates, better financing options, and more opportunities to grow your financial life.
+    <br /><br />
+    Beyond the day-to-day, we dive into long-term wealth planning. This includes everything from setting financial goals to exploring retirement accounts like IRAs and 401(k)s. We help you understand how inflation, taxes, and compound interest affect your future wealth. Whether you want to retire early, buy a home, or start a business, financial planning ensures you're prepared for every step.
+    <br /><br />
+    We believe that financial literacy is power. That’s why we break down complex topics like insurance, taxes, financial products, and estate planning into simple, digestible guides. Our goal is to make finance accessible to everyone — regardless of background, age, or income level.
+    <br /><br />
+    Money shouldn't be a source of constant stress. With the right knowledge and habits, it becomes a tool to achieve your dreams and support the people you care about. We’re here to support you, not just in making money, but in managing it wisely and using it to create the life you want.
+    <br /><br />
+    Whether you're getting started with your first budget or optimizing a multi-income portfolio, we’re your trusted partner in personal finance — helping you master your money, build confidence, and plan for the future.
+  </p>
+</div>
+
+      <!-- Artificial Intelligence -->
+      <div>
+  <h2 class="text-2xl font-semibold text-indigo-600 mb-2">5. Artificial Intelligence (AI)</h2>
+  <p class="text-gray-700 leading-relaxed">
+    Artificial Intelligence (AI) is rapidly reshaping our world — from the way we work and learn to how we create, communicate, and solve complex problems. What was once a futuristic concept is now an everyday reality, powering everything from voice assistants and recommendation engines to autonomous vehicles and advanced medical diagnostics. Our goal is to help you stay informed, prepared, and empowered in this AI-driven era.
+    <br /><br />
+    We simplify AI by breaking down complex concepts into easy-to-understand explanations. You don’t need a computer science degree to grasp what machine learning, neural networks, or natural language processing mean — we explain how these technologies work and why they matter in your daily life.
+    <br /><br />
+    AI tools are becoming more accessible than ever. From productivity apps that automate routine tasks to creative tools that generate images, text, and even music, AI is transforming how we work and express ourselves. We explore the latest tools, platforms, and innovations — helping you discover how AI can boost efficiency, creativity, and innovation in your personal and professional life.
+    <br /><br />
+    Education is another sector undergoing a major shift thanks to AI. Intelligent tutoring systems, adaptive learning platforms, and AI-powered research assistants are revolutionizing how people access and engage with knowledge. Whether you're a student, teacher, or lifelong learner, we show you how to make the most of AI in education while remaining critical of its limitations.
+    <br /><br />
+    The workplace is evolving rapidly as AI takes on more roles, from customer service chatbots to data analysis and decision support. We cover how AI is changing job markets, what skills are in demand, and how to future-proof your career. Whether you're looking to pivot into tech or understand how AI may impact your current role, we provide insight to keep you ahead of the curve.
+    <br /><br />
+    But AI isn’t just about technology — it's also about ethics, privacy, and responsibility. As AI systems become more powerful, questions arise about bias, surveillance, and the potential for misuse. We engage with these critical topics to help you understand the ethical dimensions of AI and advocate for a more transparent, fair, and inclusive technological future.
+    <br /><br />
+    Creativity is also being redefined by AI. From AI-generated art and music to co-authored books and scripts, the boundaries between human and machine creativity are being pushed in new directions. We explore how artists, writers, and creators are using AI not as a replacement, but as a powerful tool for inspiration and collaboration.
+    <br /><br />
+    In short, AI is not just a buzzword — it's a transformative force that is already influencing every part of our lives. Our content keeps you updated on the latest trends, breakthroughs, and debates, while offering practical advice on how to use AI tools wisely and ethically.
+    <br /><br />
+    Whether you're a tech enthusiast, a professional, a student, or simply curious about the future, we’re here to help you navigate the AI landscape with clarity and confidence.
+  </p>
+</div>
+
+      <!-- Merchandise -->
+      <div>
+  <h2 class="text-2xl font-semibold text-indigo-600 mb-2">6. Merchandise</h2>
+  <p class="text-gray-700 leading-relaxed">
+    At Khanofkhan, our merchandise is more than just apparel or accessories — it’s a statement of identity, innovation, and lifestyle. We’ve curated a collection that reflects the spirit of modern thinkers, crypto enthusiasts, tech lovers, and wellness seekers. Whether you're passionate about blockchain, into futuristic fashion, or just want to show off your edge, our merch line is built for you.
+    <br /><br />
+    Our crypto-inspired apparel is at the core of our collection. Designed with bold prints, minimalist aesthetics, and iconic references to Bitcoin, Ethereum, and other blockchain elements, these pieces let you wear your values. From streetwear-style hoodies and tees to sleek caps and beanies, our fashion line blends comfort and meaning. It’s not just clothing — it’s conversation-starters for like-minded individuals who understand the future of finance and technology.
+    <br /><br />
+    Tech-savvy gear also takes center stage. We offer smart accessories and essentials designed for digital natives. Think wireless chargers, LED-backlit keyboards, mousepads with motivational crypto slogans, USB-c accessories, and more. Each item is chosen with intention — to enhance your productivity and reflect your connection to the digital world.
+    <br /><br />
+    Our merchandise isn't limited to tech and crypto aesthetics. We also promote a balanced and future-focused lifestyle. That’s why we’ve introduced wellness products such as eco-friendly water bottles, ergonomic support gear for long work sessions, and mindfulness journals tailored to thinkers and creators. Staying sharp means taking care of both your body and mind, and our wellness collection supports that mission.
+    <br /><br />
+    Every product is developed or selected with the Khanofkhan mindset in mind: ambition, innovation, and authenticity. Whether you're outfitting your home workspace, upgrading your daily essentials, or gifting a fellow crypto believer, our merchandise helps you make a subtle yet powerful statement.
+    <br /><br />
+    Sustainability is also important to us. Where possible, we prioritize materials that are eco-conscious and ethically produced. Our apparel uses premium fabrics for long-lasting wear, and we actively seek manufacturing partnerships that align with responsible production practices.
+    <br /><br />
+    Beyond physical products, our merch line builds a sense of belonging. When you wear Khanofkhan gear or use our accessories, you're joining a tribe of forward-thinkers — people who believe in decentralization, financial independence, and digital creativity. It’s more than a brand; it’s a movement.
+    <br /><br />
+    We frequently drop limited-edition items to keep the collection fresh and exclusive. These may include collabs with crypto artists, designs tied to specific market events, or specialty items marking major milestones in the blockchain space. If you like rare, collectible gear with meaning behind it, you’ll love what we’re building.
+    <br /><br />
+    Explore the Khanofkhan merch store to discover fashion, function, and inspiration — all tailored to a lifestyle that embraces the future. Whether it’s for daily wear, your next crypto conference, or just to showcase your forward-thinking values, our merchandise is designed to stand out and spark curiosity.
+  </p>
+</div>
+
+      <!-- Mining -->
+      <div>
+  <h2 class="text-2xl font-semibold text-indigo-600 mb-2">7. Mining</h2>
+  <p class="text-gray-700 leading-relaxed">
+    Crypto mining is one of the core mechanisms that power blockchain networks. It’s the process through which transactions are verified, blocks are added to the blockchain, and new coins are introduced into circulation. But beyond the buzzwords, mining is a fascinating and complex operation that blends computer science, economics, and energy management. Whether you're simply curious or planning to set up your own rig, we’re here to break it all down.
+    <br /><br />
+    At the heart of mining is the concept of <strong>proof-of-work (PoW)</strong>. This process requires miners to solve complex mathematical problems using powerful computers. When a problem is solved, the miner earns the right to validate a block of transactions and add it to the blockchain. In return, they’re rewarded with newly minted cryptocurrency — such as Bitcoin. This reward system not only secures the network but also incentivizes participants to act honestly.
+    <br /><br />
+    To get started with mining, understanding the <strong>equipment</strong> is crucial. Most small-scale miners use <strong>ASICs (Application-Specific Integrated Circuits)</strong> or high-performance <strong>GPUs (Graphics Processing Units)</strong>. ASICs are specialized machines built specifically for mining certain coins like Bitcoin, while GPUs are more flexible and commonly used for altcoins such as Ethereum Classic, Ravencoin, and others. We guide you through choosing the right hardware based on your goals, budget, and power capacity.
+    <br /><br />
+    Mining isn’t just about plugging in a machine and earning crypto — it involves significant <strong>energy consumption</strong>. The high-performance machines required for mining consume a large amount of electricity, which affects profitability and raises concerns about environmental impact. We discuss how to calculate mining costs, optimize energy use, and explore greener alternatives, such as renewable-powered mining farms and more energy-efficient consensus mechanisms like <strong>proof-of-stake (PoS)</strong>.
+    <br /><br />
+    Mining also involves <strong>software and setup</strong>. We cover everything from selecting a mining operating system, installing wallet software, joining a mining pool, and setting up monitoring tools. Mining pools allow individuals to combine their computing power to increase the chances of earning consistent rewards — and we help you choose one that’s trustworthy and fits your strategy.
+    <br /><br />
+    For those seeking passive income through mining, we explore <strong>cloud mining</strong> and <strong>hosted mining solutions</strong>. These services allow you to rent mining power from a data center, removing the need to maintain hardware or handle the technical complexities yourself. While convenient, we also highlight the risks and how to identify legitimate platforms.
+    <br /><br />
+    The world of crypto mining is constantly evolving. From algorithm upgrades to regulatory developments and the growing push for sustainable mining practices, staying informed is key. We report on the latest trends, innovations in mining hardware, and shifts in the global mining landscape — including the rise of new mining hubs in regions with affordable energy and favorable laws.
+    <br /><br />
+    Whether you want to build a mining rig, invest in mining stocks, or simply understand how your crypto is created and secured, we make mining approachable and practical. From setup to strategy, we’ve got you covered.
+  </p>
+</div>
+
+      <!-- Fitness and Lifestyle -->
+      <div>
+  <h2 class="text-2xl font-semibold text-indigo-600 mb-2">8. Fitness and Lifestyle</h2>
+  <p class="text-gray-700 leading-relaxed">
+    Health is wealth — and we believe true success starts with balance. In today’s fast-paced, tech-driven world, it's easy to focus on financial and digital growth while overlooking physical and mental well-being. At Khanofkhan, we’re committed to a holistic approach to success. That means not only staying ahead in crypto, tech, and investing — but also prioritizing fitness, mindfulness, and healthy daily routines.
+    <br /><br />
+    Physical fitness is a cornerstone of a high-performing life. Whether you’re a gym enthusiast, a runner, or someone just getting started, we provide a variety of <strong>workout routines</strong> tailored to different goals and lifestyles. From full-body strength programs and home workouts to beginner-friendly fitness plans, our content makes it easy to stay active and consistent — even with a busy schedule.
+    <br /><br />
+    But fitness isn’t only about the body — your <strong>mental health</strong> matters just as much. That’s why we share practices and insights to help you manage stress, build emotional resilience, and stay mentally sharp. Explore mindfulness exercises, breathing techniques, journaling prompts, and digital detox strategies that support mental clarity and emotional balance in a demanding world.
+    <br /><br />
+    Building a strong lifestyle is also about mastering your <strong>daily routine</strong>. Whether you’re an early riser or a night owl, we offer productivity hacks and time management strategies to help you structure your day for success. Learn how to create effective morning routines, beat procrastination, set realistic goals, and use simple techniques to stay motivated and on track.
+    <br /><br />
+    Nutrition plays a vital role too. While we aren’t a food blog, we touch on essential tips for eating to fuel your mind and body. From quick, nutritious meal ideas to hydration reminders and supplementation basics, our content helps you make smarter choices without the overwhelm.
+    <br /><br />
+    We also explore the lifestyle habits of high achievers — including entrepreneurs, investors, and creators — to see how they maintain performance and focus. By studying their routines, habits, and recovery strategies, we draw out lessons that anyone can apply to their own lives.
+    <br /><br />
+    In the digital age, where many of us spend hours in front of screens, we also highlight ways to stay <strong>physically mobile</strong> and ergonomically healthy. Discover stretches for desk workers, mobility drills, and tech accessories that reduce strain and improve posture.
+    <br /><br />
+    Ultimately, our fitness and lifestyle content is about helping you build a life that supports your ambitions without sacrificing your well-being. Because what's the point of wealth, knowledge, or success if you don’t feel good enough to enjoy it?
+    <br /><br />
+    Whether you’re optimizing your workouts, improving your mindset, or designing your ideal daily routine, we’re here to guide and motivate you. At Khanofkhan, we believe that a strong body, a clear mind, and a focused routine are just as important as any investment — and we’re with you every step of the way.
+  </p>
+</div>
+
+    <div class="mt-12 text-center">
+      <h3 class="text-xl font-bold text-gray-700 mb-4">Join the Movement</h3>
+      <p class="text-gray-600">
+        Khanofkhan is more than a blog — it's a mindset. Stay curious, keep learning, and be part of a community built for the bold.
+      </p>
+      <p class="mt-4 font-semibold text-blue-600">Stay hungry. Stay updated. Stay Khan.</p>
+    </div>
+  </div>
+</main>
+  
+   
+  <div class="trending-news">
+  <h2>Before You Go:</h2>
+  <ul class="news-list">
+    <li>
+      <span class="news-number">1</span>
+      <div class="news-content">
+        <h3>How to Store Your Crypto Safely (Hardware vs Software Wallets)</h3>
+        <div class="news-meta">
+          <span>1 February, 2019</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="news-number">2</span>
+      <div class="news-content">
+        <h3>Avoid These Common Crypto Scams</h3>
+        <div class="news-meta">
+          <span>13 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="news-number">3</span>
+      <div class="news-content">
+        <h3>How to Spot a Fake Crypto Website or App</h3>
+        <div class="news-meta">
+          <span>11 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="news-number">4</span>
+      <div class="news-content">
+        <h3>Why You Should Never Share Your Seed Phrase
+          </h3>
+        <div class="news-meta">
+          <span>7 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="news-number">5</span>
+      <div class="news-content">
+        <h3>
+          Hot Wallet vs Cold Wallet: What’s the Difference?
+        </h3>
+        <div class="news-meta">
+          <span>5 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="news-number">6</span>
+      <div class="news-content">
+        <h3>
+          Best Cold Wallets for Long-Term Holding
+        </h3>
+        <div class="news-meta">
+          <span>5 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+  </ul>
+</div>
+  
+  <!-- Footer -->
+  <footer class="bg-[#0E1621] text-gray-300 py-16 px-6">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-12">
+
+      <!-- Logo and Links -->
+      <div>
+        <div class="flex items-center mb-8">
+          <img src="khanofkhan.png" alt="Logo" class="w-10 h-10 mr-2">
+          <h1 class="text-2xl font-bold text-white">khanofkhan</h1>
+        </div>
+        <ul class="space-y-4 text-sm">
+          <li><a href="about.html" class="hover:underline">About Us</a></li>
+          <li><a href="terms.html" class="hover:underline">Terms & Conditions</a></li>
+          <li><a href="privacy.html" class="hover:underline">Privacy Policy</a></li>
+          <li><a href="adoption.html" class="hover:underline">Adoption & Community</a></li>
+          <li><a href="blockchain.html" class="hover:underline">Blockchain</a></li>
+          <li><a href="investing.html" class="hover:underline">Investing</a></li>
+          <li><a href="contacts.html" class="hover:underline">Contacts</a></li>
+        </ul>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="lg:col-span-2">
+        <h2 class="text-xl font-semibold text-white mb-4">Subscribe to Our Newsletter</h2>
+        <p class="text-sm mb-4">Stay updated with the latest news on crypto, investing, and blockchain from Khanofkhan.</p>
+        <form class="flex flex-col sm:flex-row gap-4">
+          <input
+            type="email"
+            placeholder="Enter your email"
+            class="w-full px-4 py-2 rounded border border-gray-500 bg-transparent text-white placeholder-gray-400"
+          />
+          <button
+            type="submit"
+            class="px-6 py-2 bg-green-500 hover:bg-green-600 text-white rounded transition"
+          >
+            Subscribe
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Bottom note -->
+    <div class="text-center text-xs text-gray-500 mt-12">&copy; 2025 Khanofkhan. All rights reserved.</div>
+
+    <!-- Scroll to Top Button -->
+    <div class="fixed bottom-4 right-4">
+      <a href="#" class="bg-green-500 text-white p-3 rounded-full shadow hover:bg-green-600 transition">
+        ▲
+      </a>
+    </div>
+    
+     <!-- 🔵 Crypto JS Logic -->
+  <script>
+    async function fetchCryptoPrices() {
+      try {
+        const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,binancecoin,cardano&vs_currencies=usd&include_24hr_change=true');
+        const data = await res.json();
+
+        const cryptos = {
+  bitcoin: { name: 'Bitcoin', logo: 'https://assets.coingecko.com/coins/images/1/small/bitcoin.png' },
+  ethereum: { name: 'Ethereum', logo: 'https://assets.coingecko.com/coins/images/279/small/ethereum.png' },
+  solana: { name: 'Solana', logo: 'https://assets.coingecko.com/coins/images/4128/small/solana.png' },
+  binancecoin: { name: 'Binance Coin', logo: 'https://assets.coingecko.com/coins/images/825/small/binance-coin-logo.png' },
+  cardano: { name: 'Cardano', logo: 'https://assets.coingecko.com/coins/images/975/small/cardano.png' },
+};
+
+        const tickerHTML = Object.keys(cryptos).map(key => {
+          const coin = cryptos[key];
+          const price = data[key].usd;
+          const change = data[key].usd_24h_change.toFixed(2);
+          const isUp = change >= 0;
+
+          return `
+            <div class="flex items-center space-x-2">
+              <img src="${coin.logo}" alt="${coin.name}" class="w-5 h-5">
+              <strong>${coin.name}</strong>
+              <span>$${price.toLocaleString()}</span>
+              <span class="${isUp ? 'text-green-600' : 'text-red-600'}">
+                ${isUp ? '▲' : '▼'} ${Math.abs(change)}%
+              </span>
+            </div>
+          `;
+        }).join('');
+
+        document.getElementById('cryptoTicker').innerHTML = tickerHTML;
+        document.getElementById('cryptoTickerClone').innerHTML = tickerHTML;
+
+      } catch (err) {
+        console.error('Error loading crypto prices:', err);
+        document.getElementById('cryptoTicker').innerHTML = '<span class="text-red-600"></span>';
+      }
+    }
+
+    fetchCryptoPrices();
+    setInterval(fetchCryptoPrices, 60000); // update every 1 min
+  </script>
+    
+  </footer>
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+  });
+</script>
+  
+  
+</body>
+</html>

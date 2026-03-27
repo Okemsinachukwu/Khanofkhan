@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khanofkhan</title>
+  <link rel="stylesheet" href="khanofkhan.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+  /* Keyframes for smooth horizontal scroll */
+  @keyframes marquee {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* Applies scrolling animation */
+  .animate-marquee {
+    display: inline-block;
+    white-space: nowrap;
+    animation: marquee 10s linear infinite; /* Adjust duration to control speed */
+    will-change: transform;
+  }
+
+  /* Container to hide overflow */
+  .marquee-container {
+    overflow: hidden;
+    background-color: #f3f4f6;
+  }
+
+
+  @keyframes marquee {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+
+  .animate-marquee {
+    display: inline-block;
+    white-space: nowrap;
+    animation: marquee 25s linear infinite;
+    will-change: transform;
+  }
+
+  .marquee-container {
+    overflow: hidden;
+    background-color: #f3f4f6;
+  }
+
+</style>
+
+</head>
+<body class="bg-white text-gray-800">
+
+  <!-- 🔵 Crypto Ticker -->
+  <div class="marquee-container py-2">
+    <div class="flex whitespace-nowrap">
+      <div id="cryptoTicker" class="animate-marquee flex items-center gap-12 text-sm px-4"></div>
+      <div id="cryptoTickerClone" class="animate-marquee flex items-center gap-12 text-sm px-4"></div>
+      
+    </div>
+
+    <div id="cryptoTicker" class="animate-marquee flex items-center gap-6 sm:gap-12 text-xs sm:text-sm px-2 sm:px-4 whitespace-nowrap">
+  <span class="text-gray-400">
+    Subscribe now to KHANOFKHAN on YOUTUBE. Daily tips on crypto, investing, blockchain, finance, and AI!
+  </span>
+</div>
+<div id="cryptoTickerClone" class="animate-marquee flex items-center gap-6 sm:gap-12 text-xs sm:text-sm px-2 sm:px-4 whitespace-nowrap"></div>  
+  
+    
+  </div>
+  
+  <!-- Navbar -->
+<nav class="flex justify-between items-center px-6 py-4 bg-white shadow-md relative">
+  <!-- Logo -->
+  <div class="flex items-center">
+    <img src="khanofkhan.png?text=K" alt="Logo" class="w-15 h-10 mr-2">
+    <h1 class="text-2xl font-bold text-[#10375C]">khanofkhan</h1>
+  </div>
+
+  
+  
+  <!-- Desktop Menu -->
+  <div class="hidden md:flex items-center space-x-6">
+    <a href="khanofkhan.html" class="text-[#10375C] hover:text-green-600">Home</a>
+    <a href="YouTube.html" class="text-[#10375C] hover:text-green-600">YouTube</a>
+    <a href="market.html" class="text-[#10375C] hover:text-green-600">Market</a>
+    <a href="about.html" class="text-[#10375C] hover:text-green-600">About</a>
+    <a href="contacts.html" class="text-[#10375C] hover:text-green-600">Contact</a>
+    <a href="signup.html" class="text-[#10375C] hover:text-green-600">Sign up</a>
+  </div>
+
+
+  <!-- Icons + Hamburger -->
+  <div class="flex items-center space-x-4 md:hidden">
+    
+    <div class="relative">
+  <span class="absolute -top-1 -right-2 bg-green-600 text-white rounded-full text-xs px-1">0</span>
+  <svg class="w-6 h-6 text-[#10375C]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+    <path d="M3 3h18l-1.5 13.5h-15zM7 22a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm6 0a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"/>
+  </svg>
+</div>
+    
+    <!-- Hamburger Button -->
+    <button id="menuBtn" class="focus:outline-none">
+      <svg class="w-6 h-6 text-[#10375C]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="absolute top-full left-0 w-full bg-white shadow-md hidden flex-col px-6 py-4 space-y-3 md:hidden z-10">
+    <a href="khanofkhan.html" class="block text-[#10375C] hover:text-green-600">Home</a>
+    <a href="YouTube.html" class="block text-[#10375C] hover:text-green-600">YouTube</a>
+        <a href="market.html" class="block text-[#10375C] hover:text-green-600">Market</a>
+    <a href="about.html" class="block text-[#10375C] hover:text-green-600">About</a>
+    <a href="contacts.html" class="block text-[#10375C] hover:text-green-600">Contact</a>
+     <a href="signup.html" class="block text-[#10375C] hover:text-green-600">Sign up</a>
+  </div>
+</nav>
+  
+   <!-- 🔍 Search Bar Section -->
+<section class="bg-gray-50 py-4 shadow-sm">
+  <div class="max-w-4xl mx-auto px-4">
+    <form class="flex items-center">
+      <input
+        type="text"
+        placeholder="Search articles..."
+        class="flex-grow px-4 py-2 border border-gray-300 rounded-l-md focus:outline-none focus:ring-2 focus:ring-green-500 text-sm"
+      />
+      <button
+        type="submit"
+        class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-r-md text-sm"
+      >
+        🔍 Search
+      </button>
+    </form>
+  </div>
+</section>
+  
+  
+  <main class="p-6 max-w-4xl mx-auto text-gray-800">
+  
+  <h1 class="text-4xl font-bold mb-4">How to Spot a Fake Crypto Website or App</h1>
+    <img src= "spot.jpg" alt="Crypto Scam Warning" class="w-full rounded-xl mb-6 shadow-lg">
+ <p class="text-lg mb-6">
+    As cryptocurrencies become more mainstream, scammers are ramping up their tactics. From fake wallets and exchanges to phishing sites and malicious mobile apps, the crypto space is full of traps. Every day, new victims lose their hard-earned money simply because they couldn’t spot the signs of fraud. 
+  </p>
+
+  <h2 class="text-2xl font-semibold mt-8 mb-4">Why Fake Crypto Platforms Are So Dangerous</h2>
+  <p class="mb-4">
+    Unlike traditional financial fraud, crypto scams are harder to reverse. When you lose funds in the blockchain space, they’re usually gone forever. There's no bank to call. No fraud team to reverse the transaction. Scammers know this, and that’s why they’re aggressively targeting new investors through fake websites and apps.
+  </p>
+  <p class="mb-4">
+    Many fraudulent crypto platforms are designed to look exactly like real ones. They may copy branding, use domain names that are one letter off, and even rank on search engines using SEO tricks or paid ads. These fake platforms often lure users with the promise of low fees, high rewards, or exclusive tokens.
+  </p>
+
+  <h2 class="text-2xl font-semibold mt-8 mb-4">1. Check the URL Carefully</h2>
+  <p class="mb-4">
+    The most common trick scammers use is a slight misspelling in the URL of a well-known crypto platform. This is called typosquatting. For example, instead of <code>coinbase.com</code>, a fake site might use <code>co1nbase.com</code> or <code>coinbsae.com</code>. If you're not paying close attention, you might not notice the difference.
+  </p>
+  <p class="mb-4">
+    Always double-check that the URL is correct before entering any personal or financial information. Look for HTTPS in the browser bar—though this alone doesn’t guarantee safety, its absence is an immediate red flag.
+  </p>
+
+  <h2 class="text-2xl font-semibold mt-8 mb-4">2. Look for Red Flags in the Design</h2>
+  <p class="mb-4">
+    While many fake websites mimic legitimate platforms, they often lack polish. Look for poor grammar, broken links, blurry logos, inconsistent fonts, or generic stock images. These may indicate the site was rushed and not professionally built.
+  </p>
+  <p class="mb-4">
+    Legitimate platforms usually invest in quality design and have a consistent, professional layout. If a site looks off, trust your instincts and dig deeper.
+  </p>
+
+  <h2 class="text-2xl font-semibold mt-8 mb-4">3. Verify the Domain History</h2>
+  <p class="mb-4">
+    Tools like WHOIS and domain history checkers (e.g., <a href="https://whois.domaintools.com/" class="text-blue-600 underline" target="_blank">DomainTools</a>) allow you to see when a website was registered and who owns it. If a domain claiming to be a well-known crypto platform was only registered a few weeks ago, that’s a big warning sign.
+  </p>
+  <p class="mb-4">
+    You can also check the site’s historical appearance using the Wayback Machine at <a href="https://web.archive.org" class="text-blue-600 underline" target="_blank">archive.org</a> to see if it existed months or years ago.
+  </p>
+
+  <h2 class="text-2xl font-semibold mt-8 mb-4">4. Research the Team (or Lack of One)</h2>
+  <p class="mb-4">
+    Legitimate crypto projects usually have a public-facing team with LinkedIn profiles, interviews, GitHub contributions, and presence at events. Fake platforms either don’t show a team or display fake profiles with stock images and fabricated bios.
+  </p>
+  <p class="mb-4">
+    Do a reverse image search on any team photos. If the photo appears on unrelated websites or stock image sites, you're probably looking at a scam.
+  </p>
+
+  <h2 class="text-2xl font-semibold mt-8 mb-4">5. Read Reviews and Social Media Feedback</h2>
+  <p class="mb-4">
+    Before using any crypto platform, search online for reviews. Reddit, Twitter, Trustpilot, and forums like BitcoinTalk are excellent resources for checking real user feedback. If people are complaining about being scammed or locked out of their accounts, stay away.
+  </p>
+  <p class="mb-4">
+    Be cautious of overly positive reviews, especially if they sound generic or are repeated across platforms. Scammers often create fake testimonials to build trust.
+  </p>
+
+  <h2 class="text-2xl font-semibold mt-8 mb-4">6. Download Apps from Official Sources Only</h2>
+  <p class="mb-4">
+    Many fake crypto apps sneak into the Google Play Store or third-party app stores. They may even appear to be the real app at first glance. Always verify that you're downloading from the official app store link found on the company's official website.
+  </p>
+  <p class="mb-4">
+    Also, check the developer name and number of downloads. If a “Binance” app only has a few hundred downloads and a vague developer name like “Crypto Tools Inc.” — it’s likely fake.
+  </p>
+
+  <h2 class="text-2xl font-semibold mt-8 mb-4">7. Be Wary of Unrealistic Promises</h2>
+  <p class="mb-4">
+    If it sounds too good to be true, it probably is. Scammers often entice users with claims like “Double your crypto in 24 hours,” “Guaranteed returns,” or “Get free Bitcoin now.” Real crypto platforms will never make such promises.
+  </p>
+  <p class="mb-4">
+    Look for language that appeals to fear of missing out (FOMO). If a site is pressuring you to act fast to claim a bonus, it’s likely trying to bait you before you can think clearly.
+  </p>
+
+  <h2 class="text-2xl font-semibold mt-8 mb-4">8. Use VirusTotal to Scan URLs and Apps</h2>
+  <p class="mb-4">
+    Before visiting a new crypto website or installing an app, you can upload the link or file to <a href="https://virustotal.com" class="text-blue-600 underline" target="_blank">VirusTotal</a>. It will scan the asset with multiple antivirus engines and alert you if it’s known to be malicious.
+  </p>
+  <p class="mb-4">
+    This tool is free and can help you avoid malware that steals your private keys or login credentials.
+  </p>
+
+  <h2 class="text-2xl font-semibold mt-8 mb-4">9. Avoid Using Unknown Wallets</h2>
+  <p class="mb-4">
+    Some scammers create fake wallets that seem functional but are designed to steal your funds. Once you deposit crypto, the scammers either prevent withdrawals or sweep the funds instantly.
+  </p>
+  <p class="mb-4">
+    Stick to reputable wallets like MetaMask, Trust Wallet, Coinbase Wallet, or hardware wallets such as Ledger and Trezor. Always download from the official website, not random forums or Telegram groups.
+  </p>
+
+  <h2 class="text-2xl font-semibold mt-8 mb-4">10. Don't Fall for Impersonators</h2>
+  <p class="mb-4">
+    Fake Telegram admins, Twitter support accounts, or Discord moderators often try to lure victims to malicious platforms. They’ll reach out offering “support” after you post a question, then send you to a phishing site.
+  </p>
+  <p class="mb-4">
+    Legitimate platforms never initiate private support chats or ask for your recovery phrase. Never share your seed phrase or private keys with anyone—no exceptions.
+  </p>
+
+  <h2 class="text-2xl font-semibold mt-8 mb-4">11. Check Smart Contract and Audit Info</h2>
+  <p class="mb-4">
+    If the platform offers DeFi services or tokens, verify the smart contract address on <a href="https://etherscan.io" class="text-blue-600 underline" target="_blank">Etherscan</a> or similar blockchain explorers. Look for audit reports from firms like CertiK, Hacken, or PeckShield.
+  </p>
+  <p class="mb-4">
+    A missing or unaudited smart contract could signal a scam, especially if the developers remain anonymous.
+  </p>
+
+  <h2 class="text-2xl font-semibold mt-8 mb-4">12. Use Community Tools and Databases</h2>
+  <p class="mb-4">
+    Websites like <a href="https://cryptoscamdb.org" class="text-blue-600 underline" target="_blank">CryptoScamDB</a> and <a href="https://www.badbitcoin.org" class="text-blue-600 underline" target="_blank">BadBitcoin.org</a> maintain lists of known scams. Before trusting a platform, search its name or domain in these tools.
+  </p>
+  <p class="mb-4">
+    These databases rely on community reports and often catch scams long before authorities do.
+  </p>
+
+  <h2 class="text-2xl font-semibold mt-8 mb-4">13. Trust Your Gut</h2>
+  <p class="mb-4">
+    If something feels off about a site, don’t ignore that feeling. Crypto scams rely on your hesitation. The moment you feel unsure, pause and verify. Take time to do your research and ask the community.
+  </p>
+  <p class="mb-4">
+    It's better to miss out on a legit opportunity than to fall into a trap and lose everything.
+  </p>
+
+  <h2 class="text-2xl font-semibold mt-8 mb-4">14. What to Do If You’ve Been Scammed</h2>
+  <p class="mb-4">
+    If you believe you've been scammed, immediately report it to:
+  </p>
+  <ul class="list-disc list-inside mb-4">
+    <li>Your local financial crime agency</li>
+    <li>The platform where you found the link or ad</li>
+    <li>Anti-scam communities and blockchain analytics groups</li>
+  </ul>
+  <p class="mb-4">
+    You can also track the scammer’s wallet using explorers and report it to exchanges to blacklist it. Unfortunately, most victims don’t recover funds—but raising awareness can prevent others from falling victim.
+  </p>
+
+  <h2 class="text-2xl font-semibold mt-8 mb-4">Conclusion</h2>
+  <p class="mb-4">
+    The world of crypto is full of opportunities—but also full of traps. Fake websites and apps are among the most dangerous weapons in a scammer’s arsenal. By staying vigilant, double-checking sources, and educating yourself on red flags, you can protect your investments and help build a safer crypto ecosystem for everyone.
+  </p>
+  <p class="mb-4">
+    Bookmark this guide and share it with friends and family who are new to crypto. The more informed we are, the harder it is for scammers to succeed.
+  </p>
+</main>
+  
+  
+  <div class="trending-news">
+  <h2>Before You Go:</h2>
+  <ul class="news-list">
+    <li>
+      <span class="news-number">1</span>
+      <div class="news-content">
+        <h3>How to Store Your Crypto Safely (Hardware vs Software Wallets)</h3>
+        <div class="news-meta">
+          <span>1 February, 2019</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="news-number">2</span>
+      <div class="news-content">
+        <h3>Avoid These Common Crypto Scams</h3>
+        <div class="news-meta">
+          <span>13 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="news-number">3</span>
+      <div class="news-content">
+        <h3>How to Spot a Fake Crypto Website or App</h3>
+        <div class="news-meta">
+          <span>11 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="news-number">4</span>
+      <div class="news-content">
+        <h3>Why You Should Never Share Your Seed Phrase
+          </h3>
+        <div class="news-meta">
+          <span>7 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="news-number">5</span>
+      <div class="news-content">
+        <h3>
+          Hot Wallet vs Cold Wallet: What’s the Difference?
+        </h3>
+        <div class="news-meta">
+          <span>5 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="news-number">6</span>
+      <div class="news-content">
+        <h3>
+          Best Cold Wallets for Long-Term Holding
+        </h3>
+        <div class="news-meta">
+          <span>5 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+  </ul>
+</div>
+  
+  <!-- Footer -->
+  <footer class="bg-[#0E1621] text-gray-300 py-16 px-6">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-12">
+
+      <!-- Logo and Links -->
+      <div>
+        <div class="flex items-center mb-8">
+          <img src="khanofkhan.png" alt="Logo" class="w-10 h-10 mr-2">
+          <h1 class="text-2xl font-bold text-white">khanofkhan</h1>
+        </div>
+        <ul class="space-y-4 text-sm">
+          <li><a href="about.html" class="hover:underline">About Us</a></li>
+          <li><a href="terms.html" class="hover:underline">Terms & Conditions</a></li>
+          <li><a href="privacy.html" class="hover:underline">Privacy Policy</a></li>
+          <li><a href="adoption.html" class="hover:underline">Adoption & Community</a></li>
+          <li><a href="blockchain.html" class="hover:underline">Blockchain</a></li>
+          <li><a href="investing.html" class="hover:underline">Investing</a></li>
+          <li><a href="contacts.html" class="hover:underline">Contacts</a></li>
+        </ul>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="lg:col-span-2">
+        <h2 class="text-xl font-semibold text-white mb-4">Subscribe to Our Newsletter</h2>
+        <p class="text-sm mb-4">Stay updated with the latest news on crypto, investing, and blockchain from Khanofkhan.</p>
+        <form class="flex flex-col sm:flex-row gap-4">
+          <input
+            type="email"
+            placeholder="Enter your email"
+            class="w-full px-4 py-2 rounded border border-gray-500 bg-transparent text-white placeholder-gray-400"
+          />
+          <button
+            type="submit"
+            class="px-6 py-2 bg-green-500 hover:bg-green-600 text-white rounded transition"
+          >
+            Subscribe
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Bottom note -->
+    <div class="text-center text-xs text-gray-500 mt-12">&copy; 2025 Khanofkhan. All rights reserved.</div>
+
+    <!-- Scroll to Top Button -->
+    <div class="fixed bottom-4 right-4">
+      <a href="#" class="bg-green-500 text-white p-3 rounded-full shadow hover:bg-green-600 transition">
+        ▲
+      </a>
+    </div>
+    
+     <!-- 🔵 Crypto JS Logic -->
+  <script>
+    async function fetchCryptoPrices() {
+      try {
+        const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,binancecoin,cardano&vs_currencies=usd&include_24hr_change=true');
+        const data = await res.json();
+
+        const cryptos = {
+  bitcoin: { name: 'Bitcoin', logo: 'https://assets.coingecko.com/coins/images/1/small/bitcoin.png' },
+  ethereum: { name: 'Ethereum', logo: 'https://assets.coingecko.com/coins/images/279/small/ethereum.png' },
+  solana: { name: 'Solana', logo: 'https://assets.coingecko.com/coins/images/4128/small/solana.png' },
+  binancecoin: { name: 'Binance Coin', logo: 'https://assets.coingecko.com/coins/images/825/small/binance-coin-logo.png' },
+  cardano: { name: 'Cardano', logo: 'https://assets.coingecko.com/coins/images/975/small/cardano.png' },
+};
+
+        const tickerHTML = Object.keys(cryptos).map(key => {
+          const coin = cryptos[key];
+          const price = data[key].usd;
+          const change = data[key].usd_24h_change.toFixed(2);
+          const isUp = change >= 0;
+
+          return `
+            <div class="flex items-center space-x-2">
+              <img src="${coin.logo}" alt="${coin.name}" class="w-5 h-5">
+              <strong>${coin.name}</strong>
+              <span>$${price.toLocaleString()}</span>
+              <span class="${isUp ? 'text-green-600' : 'text-red-600'}">
+                ${isUp ? '▲' : '▼'} ${Math.abs(change)}%
+              </span>
+            </div>
+          `;
+        }).join('');
+
+        document.getElementById('cryptoTicker').innerHTML = tickerHTML;
+        document.getElementById('cryptoTickerClone').innerHTML = tickerHTML;
+
+      } catch (err) {
+        console.error('Error loading crypto prices:', err);
+        document.getElementById('cryptoTicker').innerHTML = '<span class="text-red-600"></span>';
+      }
+    }
+
+    fetchCryptoPrices();
+    setInterval(fetchCryptoPrices, 60000); // update every 1 min
+  </script>
+    
+  </footer>
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+  });
+</script>
+  
+  
+</body>
+</html>

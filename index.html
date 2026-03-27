@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khanofkhan</title>
+  <link rel="stylesheet" href="khanofkhan.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+  /* Keyframes for smooth horizontal scroll */
+  @keyframes marquee {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* Applies scrolling animation */
+  .animate-marquee {
+    display: inline-block;
+    white-space: nowrap;
+    animation: marquee 10s linear infinite; /* Adjust duration to control speed */
+    will-change: transform;
+  }
+
+  /* Container to hide overflow */
+  .marquee-container {
+    overflow: hidden;
+    background-color: #f3f4f6;
+  }
+
+
+  @keyframes marquee {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+
+  .animate-marquee {
+    display: inline-block;
+    white-space: nowrap;
+    animation: marquee 25s linear infinite;
+    will-change: transform;
+  }
+
+  .marquee-container {
+    overflow: hidden;
+    background-color: #f3f4f6;
+  }
+
+</style>
+
+</head>
+<body class="bg-white text-gray-800">
+
+  <!-- 🔵 Crypto Ticker -->
+  <div class="marquee-container py-2">
+    <div class="flex whitespace-nowrap">
+      <div id="cryptoTicker" class="animate-marquee flex items-center gap-12 text-sm px-4"></div>
+      <div id="cryptoTickerClone" class="animate-marquee flex items-center gap-12 text-sm px-4"></div>
+      
+    </div>
+
+    <div id="cryptoTicker" class="animate-marquee flex items-center gap-6 sm:gap-12 text-xs sm:text-sm px-2 sm:px-4 whitespace-nowrap">
+  <span class="text-gray-400">
+    Subscribe now to KHANOFKHAN on YOUTUBE. Daily tips on crypto, investing, blockchain, finance, and AI!
+  </span>
+</div>
+<div id="cryptoTickerClone" class="animate-marquee flex items-center gap-6 sm:gap-12 text-xs sm:text-sm px-2 sm:px-4 whitespace-nowrap"></div>  
+  
+    
+  </div>
+
+  <!-- Navbar -->
+<nav class="flex justify-between items-center px-6 py-4 bg-white shadow-md relative">
+  <!-- Logo -->
+  <div class="flex items-center">
+    <img src="khanofkhan.png?text=K" alt="Logo" class="w-15 h-10 mr-2">
+    <h1 class="text-2xl font-bold text-[#10375C]">khanofkhan</h1>
+  </div>
+
+  
+  
+  <!-- Desktop Menu -->
+  <div class="hidden md:flex items-center space-x-6">
+    <a href="khanofkhan.html" class="text-[#10375C] hover:text-green-600">Home</a>
+    <a href="YouTube.html" class="text-[#10375C] hover:text-green-600">YouTube</a>
+    <a href="market.html" class="text-[#10375C] hover:text-green-600">Market</a>
+    <a href="about.html" class="text-[#10375C] hover:text-green-600">About</a>
+    <a href="contacts.html" class="text-[#10375C] hover:text-green-600">Contact</a>
+    <a href="signup.html" class="text-[#10375C] hover:text-green-600">Sign up</a>
+  </div>
+
+
+  <!-- Icons + Hamburger -->
+  <div class="flex items-center space-x-4 md:hidden">
+    
+    <div class="relative">
+  <span class="absolute -top-1 -right-2 bg-green-600 text-white rounded-full text-xs px-1">0</span>
+  <svg class="w-6 h-6 text-[#10375C]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+    <path d="M3 3h18l-1.5 13.5h-15zM7 22a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm6 0a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"/>
+  </svg>
+</div>
+    
+    <!-- Hamburger Button -->
+    <button id="menuBtn" class="focus:outline-none">
+      <svg class="w-6 h-6 text-[#10375C]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="absolute top-full left-0 w-full bg-white shadow-md hidden flex-col px-6 py-4 space-y-3 md:hidden z-10">
+    <a href="khanofkhan.html" class="block text-[#10375C] hover:text-green-600">Home</a>
+    <a href="YouTube.html" class="block text-[#10375C] hover:text-green-600">YouTube</a>
+        <a href="market.html" class="block text-[#10375C] hover:text-green-600">Market</a>
+    <a href="about.html" class="block text-[#10375C] hover:text-green-600">About</a>
+    <a href="contacts.html" class="block text-[#10375C] hover:text-green-600">Contact</a>
+     <a href="signup.html" class="block text-[#10375C] hover:text-green-600">Sign up</a>
+  </div>
+</nav>
+
+  <!-- 🔍 Search Bar Section -->
+<section class="bg-gray-50 py-4 shadow-sm">
+  <div class="max-w-4xl mx-auto px-4">
+    <form class="flex items-center">
+      <input
+        type="text"
+        placeholder="Search articles..."
+        class="flex-grow px-4 py-2 border border-gray-300 rounded-l-md focus:outline-none focus:ring-2 focus:ring-green-500 text-sm"
+      />
+      <button
+        type="submit"
+        class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-r-md text-sm"
+      >
+        🔍 Search
+      </button>
+    </form>
+  </div>
+</section>
+  
+  <!-- Hero Section -->
+ <section class="p-4">
+  <a href="welcome.html" class="block hover:opacity-90 transition-opacity duration-200">
+    <div class="rounded overflow-hidden shadow-lg">
+      <img class="w-full h-48 object-cover" src="welcome.jpg" alt="News">
+      <div class="px-6 py-4">
+        <span class="inline-block bg-green-400 text-white text-xs px-2 py-1 rounded-full mb-2">#NEWS</span>
+        <div class="font-bold text-xl mb-2">Welcome to KhanofKhan</div>
+        <p class="text-gray-600 text-sm">13 April, 2018 <span class="ml-2">💬 0</span></p>
+      </div>
+    </div>
+  </a>
+</section>
+
+  <!-- Tabs -->
+  <div class="flex px-4 mt-4 space-x-2">
+    <button class="flex-1 py-2 bg-blue-900 text-white font-semibold rounded">Hot Stories</button>
+    <button class="flex-1 py-2 bg-gray-100 text-gray-800 rounded">Recommended</button>
+  </div>
+
+  <!-- Blog Posts -->
+  <section class="p-4 space-y-4">
+    <div class="flex space-x-4">
+      <img src="https://via.placeholder.com/80x80.png?text=Post" class="w-20 h-20 object-cover rounded">
+      <div>
+        <h3 class="font-semibold text-lg">Social Media Has Banned Crypto Currency Content Because of Ads</h3>
+        <p class="text-sm text-gray-600">10 March, 2018 <span class="ml-2">💬 0</span></p>
+      </div>
+    </div>
+    <div class="flex space-x-4">
+      <img src="https://via.placeholder.com/80x80.png?text=ETH" class="w-20 h-20 object-cover rounded">
+      <div>
+        <h3 class="font-semibold text-lg">South Asian Airlines are About to Launch Blockchain Payment</h3>
+        <p class="text-sm text-gray-600">8 March, 2018 <span class="ml-2">💬 2</span></p>
+      </div>
+    </div>
+    <div class="flex space-x-4">
+      <img src="https://via.placeholder.com/80x80.png?text=Post" class="w-20 h-20 object-cover rounded">
+      <div>
+        <h3 class="font-semibold text-lg">Social Media Has Banned Crypto Currency Content Because of Ads</h3>
+        <p class="text-sm text-gray-600">10 March, 2018 <span class="ml-2">💬 0</span></p>
+      </div>
+    </div>
+    <div class="flex space-x-4">
+      <img src="https://via.placeholder.com/80x80.png?text=ETH" class="w-20 h-20 object-cover rounded">
+      <div>
+        <h3 class="font-semibold text-lg">South Asian Airlines are About to Launch Blockchain Payment</h3>
+        <p class="text-sm text-gray-600">8 March, 2018 <span class="ml-2">💬 2</span></p>
+      </div>
+    </div>
+    <div class="flex space-x-4">
+      <img src="https://via.placeholder.com/80x80.png?text=Post" class="w-20 h-20 object-cover rounded">
+      <div>
+        <h3 class="font-semibold text-lg">Social Media Has Banned Crypto Currency Content Because of Ads</h3>
+        <p class="text-sm text-gray-600">10 March, 2018 <span class="ml-2">💬 0</span></p>
+      </div>
+    </div>
+    <div class="flex space-x-4">
+      <img src="https://via.placeholder.com/80x80.png?text=ETH" class="w-20 h-20 object-cover rounded">
+      <div>
+        <h3 class="font-semibold text-lg">South Asian Airlines are About to Launch Blockchain Payment</h3>
+        <p class="text-sm text-gray-600">8 March, 2018 <span class="ml-2">💬 2</span></p>
+      </div>
+    </div>
+    
+<div class="flex space-x-4">
+      <img src="https://via.placeholder.com/80x80.png?text=Post" class="w-20 h-20 object-cover rounded">
+      <div>
+        <h3 class="font-semibold text-lg">Social Media Has Banned Crypto Currency Content Because of Ads</h3>
+        <p class="text-sm text-gray-600">10 March, 2018 <span class="ml-2">💬 0</span></p>
+      </div>
+    </div>
+    <div class="flex space-x-4">
+      <img src="https://via.placeholder.com/80x80.png?text=ETH" class="w-20 h-20 object-cover rounded">
+      <div>
+        <h3 class="font-semibold text-lg">South Asian Airlines are About to Launch Blockchain Payment</h3>
+        <p class="text-sm text-gray-600">8 March, 2018 <span class="ml-2">💬 2</span></p>
+      </div>
+    </div>
+    <div class="flex space-x-4">
+      <img src="https://via.placeholder.com/80x80.png?text=Post" class="w-20 h-20 object-cover rounded">
+      <div>
+        <h3 class="font-semibold text-lg">Social Media Has Banned Crypto Currency Content Because of Ads</h3>
+        <p class="text-sm text-gray-600">10 March, 2018 <span class="ml-2">💬 0</span></p>
+      </div>
+    </div>
+    <div class="flex space-x-4">
+      <img src="https://via.placeholder.com/80x80.png?text=ETH" class="w-20 h-20 object-cover rounded">
+      <div>
+        <h3 class="font-semibold text-lg">South Asian Airlines are About to Launch Blockchain Payment</h3>
+        <p class="text-sm text-gray-600">8 March, 2018 <span class="ml-2">💬 2</span></p>
+      </div>
+    </div>
+    <!-- News Section -->
+    <section class="bg-[#F3FAFC] py-10 px-4">
+      <div class="max-w-4xl mx-auto space-y-6">
+        <div class="bg-white rounded-lg shadow overflow-hidden">
+          <img src="https://via.placeholder.com/600x300?text=Blockchain+China" alt="News Image" class="w-full h-48 object-cover">
+          <div class="p-4">
+            <span class="text-sm text-green-600 font-semibold">#NEWS</span>
+            <p class="text-sm text-gray-600 inline-block ml-4">30 March, 2018</p>
+            <p class="text-sm text-gray-600 float-right">💬 0</p>
+            <h2 class="mt-2 text-lg font-bold text-gray-800">Blockchain as the Top System in China</h2>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow overflow-hidden">
+          <img src="https://via.placeholder.com/600x300?text=Crypto+Exchange+US" alt="News Image" class="w-full h-48 object-cover">
+          <div class="p-4">
+            <span class="text-sm text-green-600 font-semibold">#NEWS</span>
+            <p class="text-sm text-gray-600 inline-block ml-4">11 April, 2018</p>
+            <p class="text-sm text-gray-600 float-right">💬 0</p>
+            <h2 class="mt-2 text-lg font-bold text-gray-800">Crypto Exchange Services In the US</h2>
+          </div>
+        </div>
+        
+         <div class="bg-white rounded-lg shadow overflow-hidden">
+          <img src="https://via.placeholder.com/600x300?text=Blockchain+China" alt="News Image" class="w-full h-48 object-cover">
+          <div class="p-4">
+            <span class="text-sm text-green-600 font-semibold">#NEWS</span>
+            <p class="text-sm text-gray-600 inline-block ml-4">30 March, 2018</p>
+            <p class="text-sm text-gray-600 float-right">💬 0</p>
+            <h2 class="mt-2 text-lg font-bold text-gray-800">Blockchain as the Top System in China</h2>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow overflow-hidden">
+          <img src="https://via.placeholder.com/600x300?text=Crypto+Exchange+US" alt="News Image" class="w-full h-48 object-cover">
+          <div class="p-4">
+            <span class="text-sm text-green-600 font-semibold">#NEWS</span>
+            <p class="text-sm text-gray-600 inline-block ml-4">11 April, 2018</p>
+            <p class="text-sm text-gray-600 float-right">💬 0</p>
+            <h2 class="mt-2 text-lg font-bold text-gray-800">Crypto Exchange Services In the US</h2>
+          </div>
+        </div>
+        
+         <div class="bg-white rounded-lg shadow overflow-hidden">
+          <img src="https://via.placeholder.com/600x300?text=Blockchain+China" alt="News Image" class="w-full h-48 object-cover">
+          <div class="p-4">
+            <span class="text-sm text-green-600 font-semibold">#NEWS</span>
+            <p class="text-sm text-gray-600 inline-block ml-4">30 March, 2018</p>
+            <p class="text-sm text-gray-600 float-right">💬 0</p>
+            <h2 class="mt-2 text-lg font-bold text-gray-800">Blockchain as the Top System in China</h2>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow overflow-hidden">
+          <img src="https://via.placeholder.com/600x300?text=Crypto+Exchange+US" alt="News Image" class="w-full h-48 object-cover">
+          <div class="p-4">
+            <span class="text-sm text-green-600 font-semibold">#NEWS</span>
+            <p class="text-sm text-gray-600 inline-block ml-4">11 April, 2018</p>
+            <p class="text-sm text-gray-600 float-right">💬 0</p>
+            <h2 class="mt-2 text-lg font-bold text-gray-800">Crypto Exchange Services In the US</h2>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    
+    <div class="mining-stories">
+  <h2>Mining</h2>
+  <ul class="stories-list">
+    <li>
+   <img src="yet" alt="Story 1">
+    <div class="story-content">
+      <h3><a href="intro.html" class="text-[#10375C] hover:text-green-600">
+   Introduction to Cryptocurrency Mining – What it is and how it works</h3>
+      <div class="story-meta">
+        <span>1 February, 2019</span>
+        <span class="comments">💬 0</span>
+      </div>
+    </div>
+  </a>
+</li>
+    <li>
+      <img src="images/story2.jpg" alt="Story 2">
+      <div class="story-content">
+        <h3>Proof of Work vs Proof of Stake – Mining vs staking explained</h3>
+        <div class="story-meta">
+          <span>13 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+   <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1600&auto=format&fit=crop" alt="Story 1">
+    <div class="story-content">
+      <h3><a href="mining.html" class="text-[#10375C] hover:text-green-600">
+   The Beating Heart of Crypto-minning</h3>
+      <div class="story-meta">
+        <span>1 February, 2019</span>
+        <span class="comments">💬 0</span>
+      </div>
+    </div>
+  </a>
+</li>
+    <li>
+      <img src="images/story4.jpg" alt="Story 4">
+      <div class="story-content">
+        <h3>Best Cryptocurrencies to Mine – Profitability comparison</h3>
+        <div class="story-meta">
+          <span>7 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <img src="images/story5.jpg" alt="Story 5">
+      <div class="story-content">
+        <h3>Mining Rig Setup Guide – Step-by-step build process</h3>
+        <div class="story-meta">
+          <span>5 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <img src="images/story6.jpg" alt="Story 6">
+      <div class="story-content">
+        <h3>Mining Pools Explained – How they work and why miners join them</h3>
+        <div class="story-meta">
+          <span>30 March, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    
+     <div class="Crypto">
+  <h2>Crypto</h2>
+  <ul class="stories-list">
+    <li>
+      <img src="images/story1.jpg" alt="Story 1">
+      <div class="story-content">
+        <h3>Institutional Bitcoin Accumulation & Supply Shock</h3>
+        <div class="story-meta">
+          <span>1 February, 2019</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <img src="images/story2.jpg" alt="Story 2">
+      <div class="story-content">
+        <h3>AI-Powered Crypto Agents in DeFi</h3>
+        <div class="story-meta">
+          <span>13 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <img src="images/story3.jpg" alt="Story 3">
+      <div class="story-content">
+        <h3>Crypto Exchange Services In the US</h3>
+        <div class="story-meta">
+          <span>11 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <img src="images/story4.jpg" alt="Story 4">
+      <div class="story-content">
+        <h3>Ethereum bullish momentum & DeFi growth</h3>
+        <div class="story-meta">
+          <span>7 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <img src="images/story5.jpg" alt="Story 5">
+      <div class="story-content">
+        <h3>Bty</h3>
+        <div class="story-meta">
+          <span>5 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <img src="images/story6.jpg" alt="Story 6">
+      <div class="story-content">
+        <h3>Emerging Markets Holding Sovereign Crypto Reserves</h3>
+        <div class="story-meta">
+          <span>30 March, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    
+     <div class="Blockchain">
+  <h2>Blockchain</h2>
+  <ul class="stories-list">
+    <li>
+      <img src="images/story1.jpg" alt="Story 1">
+      <div class="story-content">
+        <h3>What You Miss in the Market Changes</h3>
+        <div class="story-meta">
+          <span>1 February, 2019</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <img src="images/story2.jpg" alt="Story 2">
+      <div class="story-content">
+        <h3>New Bill Allows to Pay Crypto Taxes</h3>
+        <div class="story-meta">
+          <span>13 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <img src="images/story3.jpg" alt="Story 3">
+      <div class="story-content">
+        <h3>Crypto Exchange Services In the US</h3>
+        <div class="story-meta">
+          <span>11 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <img src="images/story4.jpg" alt="Story 4">
+      <div class="story-content">
+        <h3>Blockchain Can Help with Fundraising</h3>
+        <div class="story-meta">
+          <span>7 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <img src="images/story5.jpg" alt="Story 5">
+      <div class="story-content">
+        <h3>Benefits of Blockchain for Bank Security</h3>
+        <div class="story-meta">
+          <span>5 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <img src="images/story6.jpg" alt="Story 6">
+      <div class="story-content">
+        <h3>Economic Niches that aren’t Occupied</h3>
+        <div class="story-meta">
+          <span>30 March, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    
+    <div class="Investing">
+  <h2>Investing</h2>
+  <ul class="stories-list">
+    <li>
+      <img src="images/story1.jpg" alt="Story 1">
+      <div class="story-content">
+        <h3>What You Miss in the Market Changes</h3>
+        <div class="story-meta">
+          <span>1 February, 2019</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <img src="images/story2.jpg" alt="Story 2">
+      <div class="story-content">
+        <h3>New Bill Allows to Pay Crypto Taxes</h3>
+        <div class="story-meta">
+          <span>13 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <img src="images/story3.jpg" alt="Story 3">
+      <div class="story-content">
+        <h3>Crypto Exchange Services In the US</h3>
+        <div class="story-meta">
+          <span>11 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <img src="images/story4.jpg" alt="Story 4">
+      <div class="story-content">
+        <h3>Blockchain Can Help with Fundraising</h3>
+        <div class="story-meta">
+          <span>7 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <img src="images/story5.jpg" alt="Story 5">
+      <div class="story-content">
+        <h3>Benefits of Blockchain for Bank Security</h3>
+        <div class="story-meta">
+          <span>5 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <img src="images/story6.jpg" alt="Story 6">
+      <div class="story-content">
+        <h3>Economic Niches that aren’t Occupied</h3>
+        <div class="story-meta">
+          <span>30 March, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    
+    <div class="Finance">
+  <h2>Finance</h2>
+  <ul class="stories-list">
+    <li>
+      <img src="images/story1.jpg" alt="Story 1">
+      <div class="story-content">
+        <h3>What You Miss in the Market Changes</h3>
+        <div class="story-meta">
+          <span>1 February, 2019</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <img src="images/story2.jpg" alt="Story 2">
+      <div class="story-content">
+        <h3>New Bill Allows to Pay Crypto Taxes</h3>
+        <div class="story-meta">
+          <span>13 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <img src="images/story3.jpg" alt="Story 3">
+      <div class="story-content">
+        <h3>Crypto Exchange Services In the US</h3>
+        <div class="story-meta">
+          <span>11 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <img src="images/story4.jpg" alt="Story 4">
+      <div class="story-content">
+        <h3>Blockchain Can Help with Fundraising</h3>
+        <div class="story-meta">
+          <span>7 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <img src="images/story5.jpg" alt="Story 5">
+      <div class="story-content">
+        <h3>Benefits of Blockchain for Bank Security</h3>
+        <div class="story-meta">
+          <span>5 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <img src="images/story6.jpg" alt="Story 6">
+      <div class="story-content">
+        <h3>Economic Niches that aren’t Occupied</h3>
+        <div class="story-meta">
+          <span>30 March, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    
+    
+    <div class="Artificial-Intelligence">
+  <h2>Artificial Intelligence (AI)</h2>
+  <ul class="stories-list">
+    <li>
+      <img src="images/story1.jpg" alt="Story 1">
+      <div class="story-content">
+        <h3>What You Miss in the Market Changes</h3>
+        <div class="story-meta">
+          <span>1 February, 2019</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <img src="images/story2.jpg" alt="Story 2">
+      <div class="story-content">
+        <h3>New Bill Allows to Pay Crypto Taxes</h3>
+        <div class="story-meta">
+          <span>13 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <img src="images/story3.jpg" alt="Story 3">
+      <div class="story-content">
+        <h3>Crypto Exchange Services In the US</h3>
+        <div class="story-meta">
+          <span>11 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <img src="images/story4.jpg" alt="Story 4">
+      <div class="story-content">
+        <h3>Blockchain Can Help with Fundraising</h3>
+        <div class="story-meta">
+          <span>7 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <img src="images/story5.jpg" alt="Story 5">
+      <div class="story-content">
+        <h3>Benefits of Blockchain for Bank Security</h3>
+        <div class="story-meta">
+          <span>5 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <img src="images/story6.jpg" alt="Story 6">
+      <div class="story-content">
+        <h3>Economic Niches that aren’t Occupied</h3>
+        <div class="story-meta">
+          <span>30 March, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+      
+      <div class="Fitness-and-Lifestyle">
+      <h2>Fitness and Lifestyle</h2>
+  <ul class="stories-list">
+    <li>
+      <img src="images/story1.jpg" alt="Story 1">
+      <div class="story-content">
+        <h3>What You Miss in the Market Changes</h3>
+        <div class="story-meta">
+          <span>1 February, 2019</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <img src="images/story2.jpg" alt="Story 2">
+      <div class="story-content">
+        <h3>New Bill Allows to Pay Crypto Taxes</h3>
+        <div class="story-meta">
+          <span>13 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <img src="images/story3.jpg" alt="Story 3">
+      <div class="story-content">
+        <h3>Crypto Exchange Services In the US</h3>
+        <div class="story-meta">
+          <span>11 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <img src="images/story4.jpg" alt="Story 4">
+      <div class="story-content">
+        <h3>Blockchain Can Help with Fundraising</h3>
+        <div class="story-meta">
+          <span>7 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    
+    <li>
+      <img src="images/story5.jpg" alt="Story 5">
+      <div class="story-content">
+        <h3>Benefits of Blockchain for Bank Security</h3>
+        <div class="story-meta">
+          <span>5 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <img src="images/story6.jpg" alt="Story 6">
+      <div class="story-content">
+        <h3>Economic Niches that aren’t Occupied</h3>
+        <div class="story-meta">
+          <span>30 March, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+    </li>
+  </ul>
+</div>
+    </div>
+        
+        <div class="Merchandise">
+      <h2>Merchandise</h2>
+  <ul class="stories-list">
+    <li>
+      <img src="images/story1.jpg" alt="Story 1">
+      <div class="story-content">
+        <h3>What You Miss in the Market Changes</h3>
+        <div class="story-meta">
+          <span>1 February, 2019</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <img src="images/story2.jpg" alt="Story 2">
+      <div class="story-content">
+        <h3>New Bill Allows to Pay Crypto Taxes</h3>
+        <div class="story-meta">
+          <span>13 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <img src="images/story3.jpg" alt="Story 3">
+      <div class="story-content">
+        <h3>Crypto Exchange Services In the US</h3>
+        <div class="story-meta">
+          <span>11 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <img src="images/story4.jpg" alt="Story 4">
+      <div class="story-content">
+        <h3>Blockchain Can Help with Fundraising</h3>
+        <div class="story-meta">
+          <span>7 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    
+    <li>
+      <img src="images/story5.jpg" alt="Story 5">
+      <div class="story-content">
+        <h3>Benefits of Blockchain for Bank Security</h3>
+        <div class="story-meta">
+          <span>5 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <img src="images/story6.jpg" alt="Story 6">
+      <div class="story-content">
+        <h3>Economic Niches that aren’t Occupied</h3>
+        <div class="story-meta">
+          <span>30 March, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+    </li>
+  </ul>
+</div>
+    </div>
+    
+  </section>
+
+        <section class="bg-gray-100 py-12">
+  <div class="max-w-6xl mx-auto px-4 text-center">
+    <h2 class="text-3xl font-bold text-gray-800 mb-4">Want to See More?</h2>
+    <p class="text-gray-600 text-lg mb-6">
+      Discover additional features, updates, and exciting content curated just for you.
+    </p>
+    <a href="more.html" class="inline-block bg-blue-600 text-white px-6 py-3 rounded-2xl shadow hover:bg-blue-700 transition">
+      Explore More
+    </a>
+  </div>
+</section>
+        
+  <div class="trending-news">
+  <h2>Before You Go:</h2>
+  <ul class="news-list">
+    <li>
+  <span class="news-number">1</span>
+  <div class="news-content">
+    <h3>
+      <a href="storecrypto.html" class="text-[#10375C] hover:text-green-600" ">
+        How to Store Your Crypto Safely (Hardware vs Software Wallets)
+      </a>
+    </h3>
+    <div class="news-meta">
+      <span>1 February, 2019</span>
+      <span class="comments">💬 0</span>
+    </div>
+  </div>
+</li>
+    <li>
+      <span class="news-number">2</span>
+      <div class="news-content">
+        <h3><a href="scams.html" class="text-[#10375C] hover:text-green-600" ">
+       Avoid These Common Crypto Scams</h3>
+        </a>
+          <div class="news-meta">
+          <span>13 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="news-number">3</span>
+      <div class="news-content">
+        <h3><a href="spot.html" class="text-[#10375C] hover:text-green-600" ">
+    How to Spot a Fake Crypto Website or App</h3>
+        </a>
+          <div class="news-meta">
+          <span>11 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="news-number">4</span>
+      <div class="news-content">
+        <h3><a href="seedphrase.html" class="text-[#10375C] hover:text-green-600" ">
+          Why You Should Never Share Your Seed Phrase
+        </a>
+          </h3>
+        <div class="news-meta">
+          <span>7 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="news-number">5</span>
+      <div class="news-content">
+        <h3><a href="wallet.html" class="text-[#10375C] hover:text-green-600" ">
+          Hot Wallet vs Cold Wallet: What’s the Difference?
+        </a>
+       </h3>
+        <div class="news-meta">
+          <span>5 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="news-number">6</span>
+      <div class="news-content">
+        <h3><a href="holding.html" class="text-[#10375C] hover:text-green-600" ">
+          Best Cold Wallets for Long-Term Holding
+        </a>
+        </h3>
+        <div class="news-meta">
+          <span>5 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+  </ul>
+</div>
+  
+  <!-- Footer -->
+  <footer class="bg-[#0E1621] text-gray-300 py-16 px-6">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-12">
+
+      <!-- Logo and Links -->
+      <div>
+        <div class="flex items-center mb-8">
+          <img src="khanofkhan.png" alt="Logo" class="w-10 h-10 mr-2">
+          <h1 class="text-2xl font-bold text-white">khanofkhan</h1>
+        </div>
+        <ul class="space-y-4 text-sm">
+          <li><a href="about.html" class="hover:underline">About Us</a></li>
+          <li><a href="terms.html" class="hover:underline">Terms & Conditions</a></li>
+          <li><a href="privacy.html" class="hover:underline">Privacy Policy</a></li>
+          <li><a href="adoption.html" class="hover:underline">Adoption & Community</a></li>
+          <li><a href="blockchain.html" class="hover:underline">Blockchain</a></li>
+          <li><a href="investing.html" class="hover:underline">Investing</a></li>
+          <li><a href="contacts.html" class="hover:underline">Contacts</a></li>
+        </ul>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="lg:col-span-2">
+        <h2 class="text-xl font-semibold text-white mb-4">Subscribe to Our Newsletter</h2>
+        <p class="text-sm mb-4">Stay updated with the latest news on crypto, investing, and blockchain from Khanofkhan.</p>
+        <form class="flex flex-col sm:flex-row gap-4">
+          <input
+            type="email"
+            placeholder="Enter your email"
+            class="w-full px-4 py-2 rounded border border-gray-500 bg-transparent text-white placeholder-gray-400"
+          />
+          <button
+            type="submit"
+            class="px-6 py-2 bg-green-500 hover:bg-green-600 text-white rounded transition"
+          >
+            Subscribe
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Bottom note -->
+    <div class="text-center text-xs text-gray-500 mt-12">&copy; 2025 Khanofkhan. All rights reserved.</div>
+
+    <!-- Scroll to Top Button -->
+    <div class="fixed bottom-4 right-4">
+      <a href="#" class="bg-green-500 text-white p-3 rounded-full shadow hover:bg-green-600 transition">
+        ▲
+      </a>
+    </div>
+    
+     <!-- 🔵 Crypto JS Logic -->
+  <script>
+    async function fetchCryptoPrices() {
+      try {
+        const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,binancecoin,cardano&vs_currencies=usd&include_24hr_change=true');
+        const data = await res.json();
+
+        const cryptos = {
+  bitcoin: { name: 'Bitcoin', logo: 'https://assets.coingecko.com/coins/images/1/small/bitcoin.png' },
+  ethereum: { name: 'Ethereum', logo: 'https://assets.coingecko.com/coins/images/279/small/ethereum.png' },
+  solana: { name: 'Solana', logo: 'https://assets.coingecko.com/coins/images/4128/small/solana.png' },
+  binancecoin: { name: 'Binance Coin', logo: 'https://assets.coingecko.com/coins/images/825/small/binance-coin-logo.png' },
+  cardano: { name: 'Cardano', logo: 'https://assets.coingecko.com/coins/images/975/small/cardano.png' },
+};
+
+        const tickerHTML = Object.keys(cryptos).map(key => {
+          const coin = cryptos[key];
+          const price = data[key].usd;
+          const change = data[key].usd_24h_change.toFixed(2);
+          const isUp = change >= 0;
+
+          return `
+            <div class="flex items-center space-x-2">
+              <img src="${coin.logo}" alt="${coin.name}" class="w-5 h-5">
+              <strong>${coin.name}</strong>
+              <span>$${price.toLocaleString()}</span>
+              <span class="${isUp ? 'text-green-600' : 'text-red-600'}">
+                ${isUp ? '▲' : '▼'} ${Math.abs(change)}%
+              </span>
+            </div>
+          `;
+        }).join('');
+
+        document.getElementById('cryptoTicker').innerHTML = tickerHTML;
+        document.getElementById('cryptoTickerClone').innerHTML = tickerHTML;
+
+      } catch (err) {
+        console.error('Error loading crypto prices:', err);
+        document.getElementById('cryptoTicker').innerHTML = '<span class="text-red-600"></span>';
+      }
+    }
+
+    fetchCryptoPrices();
+    setInterval(fetchCryptoPrices, 60000); // update every 1 min
+  </script>
+    
+  </footer>
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+  });
+</script>
+  
+  
+</body>
+</html>

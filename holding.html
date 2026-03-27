@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khanofkhan</title>
+  <link rel="stylesheet" href="khanofkhan.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+  /* Keyframes for smooth horizontal scroll */
+  @keyframes marquee {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* Applies scrolling animation */
+  .animate-marquee {
+    display: inline-block;
+    white-space: nowrap;
+    animation: marquee 10s linear infinite; /* Adjust duration to control speed */
+    will-change: transform;
+  }
+
+  /* Container to hide overflow */
+  .marquee-container {
+    overflow: hidden;
+    background-color: #f3f4f6;
+  }
+
+
+  @keyframes marquee {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+
+  .animate-marquee {
+    display: inline-block;
+    white-space: nowrap;
+    animation: marquee 25s linear infinite;
+    will-change: transform;
+  }
+
+  .marquee-container {
+    overflow: hidden;
+    background-color: #f3f4f6;
+  }
+
+</style>
+
+</head>
+<body class="bg-white text-gray-800">
+
+  <!-- 🔵 Crypto Ticker -->
+  <div class="marquee-container py-2">
+    <div class="flex whitespace-nowrap">
+      <div id="cryptoTicker" class="animate-marquee flex items-center gap-12 text-sm px-4"></div>
+      <div id="cryptoTickerClone" class="animate-marquee flex items-center gap-12 text-sm px-4"></div>
+      
+    </div>
+
+    <div id="cryptoTicker" class="animate-marquee flex items-center gap-6 sm:gap-12 text-xs sm:text-sm px-2 sm:px-4 whitespace-nowrap">
+  <span class="text-gray-400">
+    Subscribe now to KHANOFKHAN on YOUTUBE. Daily tips on crypto, investing, blockchain, finance, and AI!
+  </span>
+</div>
+<div id="cryptoTickerClone" class="animate-marquee flex items-center gap-6 sm:gap-12 text-xs sm:text-sm px-2 sm:px-4 whitespace-nowrap"></div>  
+  
+    
+  </div>
+  
+  <!-- Navbar -->
+<nav class="flex justify-between items-center px-6 py-4 bg-white shadow-md relative">
+  <!-- Logo -->
+  <div class="flex items-center">
+    <img src="khanofkhan.png?text=K" alt="Logo" class="w-15 h-10 mr-2">
+    <h1 class="text-2xl font-bold text-[#10375C]">khanofkhan</h1>
+  </div>
+
+  
+  
+  <!-- Desktop Menu -->
+  <div class="hidden md:flex items-center space-x-6">
+    <a href="khanofkhan.html" class="text-[#10375C] hover:text-green-600">Home</a>
+    <a href="YouTube.html" class="text-[#10375C] hover:text-green-600">YouTube</a>
+    <a href="market.html" class="text-[#10375C] hover:text-green-600">Market</a>
+    <a href="about.html" class="text-[#10375C] hover:text-green-600">About</a>
+    <a href="contacts.html" class="text-[#10375C] hover:text-green-600">Contact</a>
+    <a href="signup.html" class="text-[#10375C] hover:text-green-600">Sign up</a>
+  </div>
+
+
+  <!-- Icons + Hamburger -->
+  <div class="flex items-center space-x-4 md:hidden">
+    
+    <div class="relative">
+  <span class="absolute -top-1 -right-2 bg-green-600 text-white rounded-full text-xs px-1">0</span>
+  <svg class="w-6 h-6 text-[#10375C]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+    <path d="M3 3h18l-1.5 13.5h-15zM7 22a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm6 0a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"/>
+  </svg>
+</div>
+    
+    <!-- Hamburger Button -->
+    <button id="menuBtn" class="focus:outline-none">
+      <svg class="w-6 h-6 text-[#10375C]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="absolute top-full left-0 w-full bg-white shadow-md hidden flex-col px-6 py-4 space-y-3 md:hidden z-10">
+    <a href="khanofkhan.html" class="block text-[#10375C] hover:text-green-600">Home</a>
+    <a href="YouTube.html" class="block text-[#10375C] hover:text-green-600">YouTube</a>
+        <a href="market.html" class="block text-[#10375C] hover:text-green-600">Market</a>
+    <a href="about.html" class="block text-[#10375C] hover:text-green-600">About</a>
+    <a href="contacts.html" class="block text-[#10375C] hover:text-green-600">Contact</a>
+     <a href="signup.html" class="block text-[#10375C] hover:text-green-600">Sign up</a>
+  </div>
+</nav>
+  
+   <!-- 🔍 Search Bar Section -->
+<section class="bg-gray-50 py-4 shadow-sm">
+  <div class="max-w-4xl mx-auto px-4">
+    <form class="flex items-center">
+      <input
+        type="text"
+        placeholder="Search articles..."
+        class="flex-grow px-4 py-2 border border-gray-300 rounded-l-md focus:outline-none focus:ring-2 focus:ring-green-500 text-sm"
+      />
+      <button
+        type="submit"
+        class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-r-md text-sm"
+      >
+        🔍 Search
+      </button>
+    </form>
+  </div>
+</section>
+  
+  
+  <main class="p-6 max-w-4xl mx-auto text-gray-900 leading-relaxed">
+  <h1 class="text-4xl font-bold mb-4">Best Cold Wallets for Long-Term Holding</h1>
+  <img src="coldwallet.jpg" alt="Cold Wallet Security" class="w-full rounded-xl mb-6 shadow-md">
+
+    <p class="text-lg mb-6">
+    If you're serious about cryptocurrency and plan to hold your assets for the long haul, you need to secure them properly. One of the safest ways to protect your crypto is by using a **cold wallet**—a storage method that keeps your private keys completely offline, away from internet-based threats. In this comprehensive guide, we’ll walk through what makes a cold wallet reliable, the best options available in 2025, and tips for long-term asset protection.
+  </p>
+
+  <h2 class="text-2xl font-semibold mt-8 mb-4">Why Cold Wallets Matter</h2>
+  <p class="mb-4">
+    Unlike hot wallets, which are connected to the internet and vulnerable to malware and hacks, cold wallets are isolated from the online world. This makes them ideal for long-term storage, especially for users holding significant crypto assets or planning for multi-year investments. If you lose access to a hot wallet due to a virus or scam, your funds could be gone forever. But with a cold wallet, your private keys stay secure, under your physical control.
+  </p>
+
+  <h2 class="text-2xl font-semibold mt-8 mb-4">What to Look for in a Cold Wallet</h2>
+  <ul class="list-disc list-inside mb-4">
+    <li><strong>Security:</strong> Hardware-level encryption, secure chip (EAL5+), PIN protection</li>
+    <li><strong>Recovery Options:</strong> Clear backup and seed phrase procedures</li>
+    <li><strong>Supported Assets:</strong> Compatibility with major coins like BTC, ETH, USDT, and tokens</li>
+    <li><strong>User Experience:</strong> Easy-to-use interface and responsive support</li>
+    <li><strong>Reputation:</strong> Community trust, verified audits, and transparent development</li>
+  </ul>
+
+  <h2 class="text-2xl font-semibold mt-8 mb-4">Top Cold Wallets for 2025</h2>
+
+  <h3 class="text-xl font-semibold mt-6 mb-2">1. Ledger Nano X</h3>
+  <p class="mb-4">
+    The Ledger Nano X is widely regarded as one of the most secure and feature-rich cold wallets on the market. It supports over 5,500 cryptocurrencies, offers Bluetooth connectivity, and comes with a built-in battery for mobile use. The device uses a certified Secure Element chip (CC EAL5+), providing industry-grade protection for your private keys.
+  </p>
+  <p class="mb-4">
+    <strong>Pros:</strong>
+  </p>
+  <ul class="list-disc list-inside mb-4">
+    <li>Supports a wide range of crypto assets</li>
+    <li>Mobile-friendly with Bluetooth support</li>
+    <li>Secure chip for robust protection</li>
+    <li>Access via the Ledger Live app</li>
+  </ul>
+  <p class="mb-4">
+    <strong>Cons:</strong>
+  </p>
+  <ul class="list-disc list-inside mb-4">
+    <li>Higher price ($149)</li>
+    <li>Bluetooth may raise concerns for some security purists</li>
+  </ul>
+
+  <h3 class="text-xl font-semibold mt-6 mb-2">2. Trezor Model T</h3>
+  <p class="mb-4">
+    Trezor, developed by SatoshiLabs, is another pioneer in the hardware wallet space. The Model T is its premium product and includes a touchscreen for easy navigation, advanced features like Shamir Backup, and support for over 1,200 assets. Unlike Ledger, Trezor is open-source, which gives users more transparency into its codebase.
+  </p>
+  <p class="mb-4">
+    <strong>Pros:</strong>
+  </p>
+  <ul class="list-disc list-inside mb-4">
+    <li>Touchscreen for improved usability</li>
+    <li>Shamir backup for multi-part seed recovery</li>
+    <li>Strong community and open-source code</li>
+    <li>Supports passphrase encryption</li>
+  </ul>
+  <p class="mb-4">
+    <strong>Cons:</strong>
+  </p>
+  <ul class="list-disc list-inside mb-4">
+    <li>More expensive (~$219)</li>
+    <li>Fewer tokens supported compared to Ledger</li>
+  </ul>
+
+  <h3 class="text-xl font-semibold mt-6 mb-2">3. Coldcard Mk4 (Bitcoin Only)</h3>
+  <p class="mb-4">
+    Coldcard is built specifically for Bitcoin maximalists. It’s a high-security device built for offline signing and air-gapped transactions. The Coldcard Mk4 doesn’t support altcoins, but it's one of the most secure wallets for BTC long-term storage. It has no Bluetooth, no Wi-Fi, and uses a numeric keypad and secure microSD card backups.
+  </p>
+  <p class="mb-4">
+    <strong>Pros:</strong>
+  </p>
+  <ul class="list-disc list-inside mb-4">
+    <li>Ultimate offline Bitcoin security</li>
+    <li>Tamper-evident packaging and PIN protection</li>
+    <li>Air-gapped transaction signing</li>
+    <li>Backups via microSD</li>
+  </ul>
+  <p class="mb-4">
+    <strong>Cons:</strong>
+  </p>
+  <ul class="list-disc list-inside mb-4">
+    <li>Only supports Bitcoin</li>
+    <li>Steeper learning curve</li>
+  </ul>
+
+  <h3 class="text-xl font-semibold mt-6 mb-2">4. SafePal S1</h3>
+  <p class="mb-4">
+    SafePal S1 is an affordable hardware wallet backed by Binance. It’s fully air-gapped, meaning it has no USB, Wi-Fi, or Bluetooth—only QR code scanning. It supports a wide range of assets and integrates with the SafePal mobile app for easy management. At around $50, it’s one of the best budget-friendly cold wallets.
+  </p>
+  <p class="mb-4">
+    <strong>Pros:</strong>
+  </p>
+  <ul class="list-disc list-inside mb-4">
+    <li>Affordable and air-gapped</li>
+    <li>Supports 50+ blockchains and thousands of tokens</li>
+    <li>Backed by Binance Labs</li>
+    <li>Secure firmware and self-destruct mode</li>
+  </ul>
+  <p class="mb-4">
+    <strong>Cons:</strong>
+  </p>
+  <ul class="list-disc list-inside mb-4">
+    <li>Less durable build than Ledger/Trezor</li>
+    <li>Requires mobile app pairing</li>
+  </ul>
+
+  <h3 class="text-xl font-semibold mt-6 mb-2">5. Keystone Pro</h3>
+  <p class="mb-4">
+    Keystone is another air-gapped wallet that prioritizes security and multi-chain support. With a touchscreen interface, biometric authentication, and open-source firmware, the Keystone Pro is a serious option for long-term holders. It’s compatible with MetaMask, making it a great companion for DeFi users who want offline signing.
+  </p>
+  <p class="mb-4">
+    <strong>Pros:</strong>
+  </p>
+  <ul class="list-disc list-inside mb-4">
+    <li>Fingerprint unlock and secure element chip</li>
+    <li>QR code signing (fully offline)</li>
+    <li>Integrates with MetaMask, Trust Wallet, and others</li>
+    <li>Open-source and upgradeable</li>
+  </ul>
+  <p class="mb-4">
+    <strong>Cons:</strong>
+  </p>
+  <ul class="list-disc list-inside mb-4">
+    <li>More expensive (~$169+)</li>
+    <li>Requires battery maintenance</li>
+  </ul>
+
+  <h2 class="text-2xl font-semibold mt-8 mb-4">Paper Wallets: Are They Still Relevant?</h2>
+  <p class="mb-4">
+    Paper wallets involve printing your private key and public address on a physical sheet of paper. They offer total offline storage and cost nothing—but they come with major risks. If the paper is lost, destroyed, or accessed by someone else, your funds are gone.
+  </p>
+  <p class="mb-4">
+    For that reason, paper wallets are not generally recommended anymore unless used with extreme care (e.g., stored in a fireproof safe or laminated). Most experts now recommend hardware wallets or metal backups for better security.
+  </p>
+
+  <h2 class="text-2xl font-semibold mt-8 mb-4">Tips for Long-Term Storage</h2>
+  <ul class="list-disc list-inside mb-4">
+    <li><strong>Use a secure backup:</strong> Write down your seed phrase offline, and consider storing it in a fireproof and waterproof location.</li>
+    <li><strong>Avoid cloud storage:</strong> Never save seed phrases in your email, Google Drive, or phone notes.</li>
+    <li><strong>Consider redundancy:</strong> Use metal seed backups or Shamir Secret Sharing for added security.</li>
+    <li><strong>Label but obscure:</strong> Label your wallet backups clearly for yourself, but don’t write “Bitcoin Wallet” on the envelope.</li>
+    <li><strong>Plan for inheritance:</strong> If you're holding assets long-term, consider how loved ones can securely access them if needed.</li>
+  </ul>
+
+  <h2 class="text-2xl font-semibold mt-8 mb-4">Cold Wallet Myths and Misconceptions</h2>
+  <p class="mb-4">
+    Some people avoid cold wallets because they believe they’re too complicated or only for the rich. The truth is, cold wallets are for everyone. Whether you hold $500 or $500,000, you deserve proper security. Most modern cold wallets are user-friendly and supported by communities and tutorials to help you onboard safely.
+  </p>
+
+  <h2 class="text-2xl font-semibold mt-8 mb-4">Conclusion</h2>
+  <p class="mb-4">
+    Cold wallets are the gold standard for crypto security. If you're serious about protecting your digital assets over the long term, investing in a reliable hardware wallet or air-gapped solution is a must. Whether you choose Ledger, Trezor, Coldcard, or SafePal, the most important step is making sure your private keys stay offline and under your control.
+  </p>
+  <p class="mb-4">
+    Don’t wait until you’ve been hacked to take security seriously. Set up a cold wallet today—and give your future self peace of mind.
+  </p>
+
+  <p class="text-center text-lg font-semibold text-green-700 mt-10">Your keys. Your coins. Your responsibility.</p>
+</main>
+  
+  
+  <div class="trending-news">
+  <h2>Before You Go:</h2>
+  <ul class="news-list">
+    <li>
+      <span class="news-number">1</span>
+      <div class="news-content">
+        <h3>How to Store Your Crypto Safely (Hardware vs Software Wallets)</h3>
+        <div class="news-meta">
+          <span>1 February, 2019</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="news-number">2</span>
+      <div class="news-content">
+        <h3>Avoid These Common Crypto Scams</h3>
+        <div class="news-meta">
+          <span>13 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="news-number">3</span>
+      <div class="news-content">
+        <h3>How to Spot a Fake Crypto Website or App</h3>
+        <div class="news-meta">
+          <span>11 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="news-number">4</span>
+      <div class="news-content">
+        <h3>Why You Should Never Share Your Seed Phrase
+          </h3>
+        <div class="news-meta">
+          <span>7 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="news-number">5</span>
+      <div class="news-content">
+        <h3>
+          Hot Wallet vs Cold Wallet: What’s the Difference?
+        </h3>
+        <div class="news-meta">
+          <span>5 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="news-number">6</span>
+      <div class="news-content">
+        <h3>
+          Best Cold Wallets for Long-Term Holding
+        </h3>
+        <div class="news-meta">
+          <span>5 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+  </ul>
+</div>
+  
+  <!-- Footer -->
+  <footer class="bg-[#0E1621] text-gray-300 py-16 px-6">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-12">
+
+      <!-- Logo and Links -->
+      <div>
+        <div class="flex items-center mb-8">
+          <img src="khanofkhan.png" alt="Logo" class="w-10 h-10 mr-2">
+          <h1 class="text-2xl font-bold text-white">khanofkhan</h1>
+        </div>
+        <ul class="space-y-4 text-sm">
+          <li><a href="about.html" class="hover:underline">About Us</a></li>
+          <li><a href="terms.html" class="hover:underline">Terms & Conditions</a></li>
+          <li><a href="privacy.html" class="hover:underline">Privacy Policy</a></li>
+          <li><a href="adoption.html" class="hover:underline">Adoption & Community</a></li>
+          <li><a href="blockchain.html" class="hover:underline">Blockchain</a></li>
+          <li><a href="investing.html" class="hover:underline">Investing</a></li>
+          <li><a href="contacts.html" class="hover:underline">Contacts</a></li>
+        </ul>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="lg:col-span-2">
+        <h2 class="text-xl font-semibold text-white mb-4">Subscribe to Our Newsletter</h2>
+        <p class="text-sm mb-4">Stay updated with the latest news on crypto, investing, and blockchain from Khanofkhan.</p>
+        <form class="flex flex-col sm:flex-row gap-4">
+          <input
+            type="email"
+            placeholder="Enter your email"
+            class="w-full px-4 py-2 rounded border border-gray-500 bg-transparent text-white placeholder-gray-400"
+          />
+          <button
+            type="submit"
+            class="px-6 py-2 bg-green-500 hover:bg-green-600 text-white rounded transition"
+          >
+            Subscribe
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Bottom note -->
+    <div class="text-center text-xs text-gray-500 mt-12">&copy; 2025 Khanofkhan. All rights reserved.</div>
+
+    <!-- Scroll to Top Button -->
+    <div class="fixed bottom-4 right-4">
+      <a href="#" class="bg-green-500 text-white p-3 rounded-full shadow hover:bg-green-600 transition">
+        ▲
+      </a>
+    </div>
+    
+     <!-- 🔵 Crypto JS Logic -->
+  <script>
+    async function fetchCryptoPrices() {
+      try {
+        const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,binancecoin,cardano&vs_currencies=usd&include_24hr_change=true');
+        const data = await res.json();
+
+        const cryptos = {
+  bitcoin: { name: 'Bitcoin', logo: 'https://assets.coingecko.com/coins/images/1/small/bitcoin.png' },
+  ethereum: { name: 'Ethereum', logo: 'https://assets.coingecko.com/coins/images/279/small/ethereum.png' },
+  solana: { name: 'Solana', logo: 'https://assets.coingecko.com/coins/images/4128/small/solana.png' },
+  binancecoin: { name: 'Binance Coin', logo: 'https://assets.coingecko.com/coins/images/825/small/binance-coin-logo.png' },
+  cardano: { name: 'Cardano', logo: 'https://assets.coingecko.com/coins/images/975/small/cardano.png' },
+};
+
+        const tickerHTML = Object.keys(cryptos).map(key => {
+          const coin = cryptos[key];
+          const price = data[key].usd;
+          const change = data[key].usd_24h_change.toFixed(2);
+          const isUp = change >= 0;
+
+          return `
+            <div class="flex items-center space-x-2">
+              <img src="${coin.logo}" alt="${coin.name}" class="w-5 h-5">
+              <strong>${coin.name}</strong>
+              <span>$${price.toLocaleString()}</span>
+              <span class="${isUp ? 'text-green-600' : 'text-red-600'}">
+                ${isUp ? '▲' : '▼'} ${Math.abs(change)}%
+              </span>
+            </div>
+          `;
+        }).join('');
+
+        document.getElementById('cryptoTicker').innerHTML = tickerHTML;
+        document.getElementById('cryptoTickerClone').innerHTML = tickerHTML;
+
+      } catch (err) {
+        console.error('Error loading crypto prices:', err);
+        document.getElementById('cryptoTicker').innerHTML = '<span class="text-red-600"></span>';
+      }
+    }
+
+    fetchCryptoPrices();
+    setInterval(fetchCryptoPrices, 60000); // update every 1 min
+  </script>
+    
+  </footer>
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+  });
+</script>
+  
+  
+</body>
+</html>

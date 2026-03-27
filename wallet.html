@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khanofkhan</title>
+  <link rel="stylesheet" href="khanofkhan.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+  /* Keyframes for smooth horizontal scroll */
+  @keyframes marquee {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* Applies scrolling animation */
+  .animate-marquee {
+    display: inline-block;
+    white-space: nowrap;
+    animation: marquee 10s linear infinite; /* Adjust duration to control speed */
+    will-change: transform;
+  }
+
+  /* Container to hide overflow */
+  .marquee-container {
+    overflow: hidden;
+    background-color: #f3f4f6;
+  }
+
+
+  @keyframes marquee {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+
+  .animate-marquee {
+    display: inline-block;
+    white-space: nowrap;
+    animation: marquee 25s linear infinite;
+    will-change: transform;
+  }
+
+  .marquee-container {
+    overflow: hidden;
+    background-color: #f3f4f6;
+  }
+
+</style>
+
+</head>
+<body class="bg-white text-gray-800">
+
+  <!-- 🔵 Crypto Ticker -->
+  <div class="marquee-container py-2">
+    <div class="flex whitespace-nowrap">
+      <div id="cryptoTicker" class="animate-marquee flex items-center gap-12 text-sm px-4"></div>
+      <div id="cryptoTickerClone" class="animate-marquee flex items-center gap-12 text-sm px-4"></div>
+      
+    </div>
+
+    <div id="cryptoTicker" class="animate-marquee flex items-center gap-6 sm:gap-12 text-xs sm:text-sm px-2 sm:px-4 whitespace-nowrap">
+  <span class="text-gray-400">
+    Subscribe now to KHANOFKHAN on YOUTUBE. Daily tips on crypto, investing, blockchain, finance, and AI!
+  </span>
+</div>
+<div id="cryptoTickerClone" class="animate-marquee flex items-center gap-6 sm:gap-12 text-xs sm:text-sm px-2 sm:px-4 whitespace-nowrap"></div>  
+  
+    
+  </div>
+  
+  <!-- Navbar -->
+<nav class="flex justify-between items-center px-6 py-4 bg-white shadow-md relative">
+  <!-- Logo -->
+  <div class="flex items-center">
+    <img src="khanofkhan.png?text=K" alt="Logo" class="w-15 h-10 mr-2">
+    <h1 class="text-2xl font-bold text-[#10375C]">khanofkhan</h1>
+  </div>
+
+  
+  
+  <!-- Desktop Menu -->
+  <div class="hidden md:flex items-center space-x-6">
+    <a href="khanofkhan.html" class="text-[#10375C] hover:text-green-600">Home</a>
+    <a href="YouTube.html" class="text-[#10375C] hover:text-green-600">YouTube</a>
+    <a href="market.html" class="text-[#10375C] hover:text-green-600">Market</a>
+    <a href="about.html" class="text-[#10375C] hover:text-green-600">About</a>
+    <a href="contacts.html" class="text-[#10375C] hover:text-green-600">Contact</a>
+    <a href="signup.html" class="text-[#10375C] hover:text-green-600">Sign up</a>
+  </div>
+
+
+  <!-- Icons + Hamburger -->
+  <div class="flex items-center space-x-4 md:hidden">
+    
+    <div class="relative">
+  <span class="absolute -top-1 -right-2 bg-green-600 text-white rounded-full text-xs px-1">0</span>
+  <svg class="w-6 h-6 text-[#10375C]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+    <path d="M3 3h18l-1.5 13.5h-15zM7 22a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm6 0a2 2 0 1 1 4 0 2 2 0 0 1-4 0z"/>
+  </svg>
+</div>
+    
+    <!-- Hamburger Button -->
+    <button id="menuBtn" class="focus:outline-none">
+      <svg class="w-6 h-6 text-[#10375C]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="absolute top-full left-0 w-full bg-white shadow-md hidden flex-col px-6 py-4 space-y-3 md:hidden z-10">
+    <a href="khanofkhan.html" class="block text-[#10375C] hover:text-green-600">Home</a>
+    <a href="YouTube.html" class="block text-[#10375C] hover:text-green-600">YouTube</a>
+        <a href="market.html" class="block text-[#10375C] hover:text-green-600">Market</a>
+    <a href="about.html" class="block text-[#10375C] hover:text-green-600">About</a>
+    <a href="contacts.html" class="block text-[#10375C] hover:text-green-600">Contact</a>
+     <a href="signup.html" class="block text-[#10375C] hover:text-green-600">Sign up</a>
+  </div>
+</nav>
+  
+   <!-- 🔍 Search Bar Section -->
+<section class="bg-gray-50 py-4 shadow-sm">
+  <div class="max-w-4xl mx-auto px-4">
+    <form class="flex items-center">
+      <input
+        type="text"
+        placeholder="Search articles..."
+        class="flex-grow px-4 py-2 border border-gray-300 rounded-l-md focus:outline-none focus:ring-2 focus:ring-green-500 text-sm"
+      />
+      <button
+        type="submit"
+        class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-r-md text-sm"
+      >
+        🔍 Search
+      </button>
+    </form>
+  </div>
+</section>
+  
+  
+  <main class="p-6 max-w-4xl mx-auto text-gray-800 leading-relaxed">
+  <img src="wallet.jpg" alt="Wallet Comparison" class="w-full rounded-xl mb-6 shadow-lg">
+
+  <h1 class="text-4xl font-bold mb-4">Hot Wallet vs Cold Wallet: What’s the Difference?</h1>
+  <p class="text-lg mb-6">
+    If you're investing in cryptocurrency, securing your digital assets should be a top priority. One of the first security decisions you’ll face is choosing between a hot wallet and a cold wallet. But what do these terms really mean? And which one is better for your crypto strategy? In this article, we’ll dive into the key differences between hot and cold wallets, their pros and cons, and how to choose the right type for your needs.
+  </p>
+
+  <h2 class="text-2xl font-semibold mt-8 mb-4">What Is a Hot Wallet?</h2>
+  <p class="mb-4">
+    A hot wallet is any cryptocurrency wallet that is connected to the internet. These wallets are often software-based and are designed for quick and easy access to your funds. They are typically available as mobile apps, browser extensions, or desktop software. Examples include MetaMask, Trust Wallet, Coinbase Wallet, and exchanges like Binance or Kraken.
+  </p>
+  <p class="mb-4">
+    Since hot wallets are always online, they are ideal for active traders or users who need to send and receive crypto frequently. However, this constant internet connectivity also makes them more vulnerable to hacking and malware.
+  </p>
+
+  <h3 class="text-xl font-semibold mt-6 mb-2">Examples of Hot Wallets</h3>
+  <ul class="list-disc list-inside mb-6">
+    <li>MetaMask (Browser extension and mobile)</li>
+    <li>Trust Wallet (Mobile app)</li>
+    <li>Exodus (Desktop and mobile)</li>
+    <li>Electrum (Bitcoin desktop wallet)</li>
+    <li>Wallets on centralized exchanges like Binance, Coinbase, and KuCoin</li>
+  </ul>
+
+  <h2 class="text-2xl font-semibold mt-8 mb-4">What Is a Cold Wallet?</h2>
+  <p class="mb-4">
+    A cold wallet, also known as cold storage, is a cryptocurrency wallet that is completely offline. These wallets are not connected to the internet, making them far less vulnerable to online threats. Cold wallets are considered the most secure method of storing crypto long term.
+  </p>
+  <p class="mb-4">
+    Cold wallets can come in the form of hardware devices, paper wallets, or even air-gapped computers. Since they are offline, you need to physically access the device or paper whenever you want to move your funds.
+  </p>
+
+  <h3 class="text-xl font-semibold mt-6 mb-2">Examples of Cold Wallets</h3>
+  <ul class="list-disc list-inside mb-6">
+    <li>Ledger Nano X / Nano S (Hardware wallets)</li>
+    <li>Trezor Model T / One (Hardware wallets)</li>
+    <li>Coldcard (Bitcoin-only hardware wallet)</li>
+    <li>Paper wallets with printed seed phrases or private keys</li>
+    <li>USB drives or air-gapped laptops used for signing transactions offline</li>
+  </ul>
+
+  <h2 class="text-2xl font-semibold mt-8 mb-4">Key Differences Between Hot and Cold Wallets</h2>
+
+  <h3 class="text-xl font-semibold mt-6 mb-2">1. Internet Connectivity</h3>
+  <p class="mb-4">
+    - <strong>Hot Wallet:</strong> Always online and connected to the internet  
+    - <strong>Cold Wallet:</strong> Stored offline and never connected directly to the web
+  </p>
+
+  <h3 class="text-xl font-semibold mt-6 mb-2">2. Security Level</h3>
+  <p class="mb-4">
+    - <strong>Hot Wallet:</strong> More vulnerable to hacking, phishing, malware, and browser exploits  
+    - <strong>Cold Wallet:</strong> Highly secure due to physical isolation from online threats
+  </p>
+
+  <h3 class="text-xl font-semibold mt-6 mb-2">3. Convenience</h3>
+  <p class="mb-4">
+    - <strong>Hot Wallet:</strong> Extremely convenient for everyday use and quick transactions  
+    - <strong>Cold Wallet:</strong> Less convenient; requires physical access and manual steps for each transaction
+  </p>
+
+  <h3 class="text-xl font-semibold mt-6 mb-2">4. Best Use Cases</h3>
+  <p class="mb-4">
+    - <strong>Hot Wallet:</strong> Ideal for active traders, frequent transactions, and small balances  
+    - <strong>Cold Wallet:</strong> Perfect for long-term holders, large amounts of crypto, or inheritance planning
+  </p>
+
+  <h2 class="text-2xl font-semibold mt-8 mb-4">Pros and Cons of Hot Wallets</h2>
+
+  <h3 class="text-xl font-semibold mt-6 mb-2">✅ Pros:</h3>
+  <ul class="list-disc list-inside mb-4">
+    <li>Fast and easy access to funds</li>
+    <li>Simple user interfaces for beginners</li>
+    <li>Available on mobile, desktop, and browser</li>
+    <li>Great for daily transactions</li>
+  </ul>
+
+  <h3 class="text-xl font-semibold mt-6 mb-2">❌ Cons:</h3>
+  <ul class="list-disc list-inside mb-6">
+    <li>Vulnerable to malware, keyloggers, and phishing</li>
+    <li>Private keys may be stored on your device or browser</li>
+    <li>Funds may be lost in the event of a hack or device theft</li>
+  </ul>
+
+  <h2 class="text-2xl font-semibold mt-8 mb-4">Pros and Cons of Cold Wallets</h2>
+
+  <h3 class="text-xl font-semibold mt-6 mb-2">✅ Pros:</h3>
+  <ul class="list-disc list-inside mb-4">
+    <li>Extremely secure from online attacks</li>
+    <li>Private keys remain offline at all times</li>
+    <li>Ideal for long-term holding</li>
+    <li>Harder to compromise without physical access</li>
+  </ul>
+
+  <h3 class="text-xl font-semibold mt-6 mb-2">❌ Cons:</h3>
+  <ul class="list-disc list-inside mb-6">
+    <li>Requires physical access for transactions</li>
+    <li>More expensive (hardware wallets can cost $50–$200+)</li>
+    <li>Setup may be complex for beginners</li>
+    <li>If lost without backup, funds may be unrecoverable</li>
+  </ul>
+
+  <h2 class="text-2xl font-semibold mt-8 mb-4">How to Choose the Right Wallet for You</h2>
+  <p class="mb-4">
+    Choosing between a hot and cold wallet depends on your personal needs, how often you transact, and your tolerance for risk. Ask yourself:
+  </p>
+  <ul class="list-disc list-inside mb-4">
+    <li>Do I trade crypto frequently?</li>
+    <li>Am I storing a large amount of crypto long-term?</li>
+    <li>Do I need to access my funds on the go?</li>
+    <li>Am I tech-savvy enough to use a hardware wallet securely?</li>
+  </ul>
+  <p class="mb-4">
+    If you're a casual user or frequent trader, a reputable hot wallet (with good security hygiene) might be sufficient. But if you're storing significant wealth in crypto, a cold wallet is essential.
+  </p>
+
+  <h2 class="text-2xl font-semibold mt-8 mb-4">Security Tips for Both Types of Wallets</h2>
+  <ul class="list-disc list-inside mb-4">
+    <li>Always back up your seed phrase and store it offline</li>
+    <li>Use 2FA where possible on your hot wallets</li>
+    <li>Keep software wallets updated to the latest version</li>
+    <li>Never share your private keys or seed phrase</li>
+    <li>Store cold wallets in a safe or secure location</li>
+  </ul>
+
+  <h2 class="text-2xl font-semibold mt-8 mb-4">Can You Use Both?</h2>
+  <p class="mb-4">
+    Absolutely. Many experienced crypto users adopt a hybrid strategy:  
+  </p>
+  <ul class="list-disc list-inside mb-4">
+    <li><strong>Hot wallet:</strong> for day-to-day use and small balances</li>
+    <li><strong>Cold wallet:</strong> for long-term storage and large balances</li>
+  </ul>
+  <p class="mb-4">
+    This setup allows for both security and convenience, minimizing risk while maintaining flexibility.
+  </p>
+
+  <h2 class="text-2xl font-semibold mt-8 mb-4">Final Thoughts</h2>
+  <p class="mb-4">
+    Understanding the difference between hot and cold wallets is a crucial step in your crypto journey. It’s not just about ease of access—it’s about protecting your investments. Hot wallets offer speed and flexibility but come with increased risk. Cold wallets provide unmatched security but require more effort to manage.
+  </p>
+  <p class="mb-4">
+    For serious investors, especially those holding significant assets, using a cold wallet is non-negotiable. But for newcomers or frequent traders, a secure and reputable hot wallet may be sufficient—so long as best practices are followed.
+  </p>
+  <p class="mb-4">
+    In the end, the right wallet is the one that balances your need for security with your need for accessibility. Choose wisely, and protect your crypto future.
+  </p>
+
+  <p class="text-center text-lg font-semibold text-blue-700 mt-10">Your crypto, your responsibility. Choose the right wallet and stay secure.</p>
+</main>
+  
+  
+  <div class="trending-news">
+  <h2>Before You Go:</h2>
+  <ul class="news-list">
+    <li>
+      <span class="news-number">1</span>
+      <div class="news-content">
+        <h3>How to Store Your Crypto Safely (Hardware vs Software Wallets)</h3>
+        <div class="news-meta">
+          <span>1 February, 2019</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="news-number">2</span>
+      <div class="news-content">
+        <h3>Avoid These Common Crypto Scams</h3>
+        <div class="news-meta">
+          <span>13 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="news-number">3</span>
+      <div class="news-content">
+        <h3>How to Spot a Fake Crypto Website or App</h3>
+        <div class="news-meta">
+          <span>11 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="news-number">4</span>
+      <div class="news-content">
+        <h3>Why You Should Never Share Your Seed Phrase
+          </h3>
+        <div class="news-meta">
+          <span>7 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="news-number">5</span>
+      <div class="news-content">
+        <h3>
+          Hot Wallet vs Cold Wallet: What’s the Difference?
+        </h3>
+        <div class="news-meta">
+          <span>5 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="news-number">6</span>
+      <div class="news-content">
+        <h3>
+          Best Cold Wallets for Long-Term Holding
+        </h3>
+        <div class="news-meta">
+          <span>5 April, 2018</span>
+          <span class="comments">💬 0</span>
+        </div>
+      </div>
+    </li>
+  </ul>
+</div>
+  
+  <!-- Footer -->
+  <footer class="bg-[#0E1621] text-gray-300 py-16 px-6">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-12">
+
+      <!-- Logo and Links -->
+      <div>
+        <div class="flex items-center mb-8">
+          <img src="khanofkhan.png" alt="Logo" class="w-10 h-10 mr-2">
+          <h1 class="text-2xl font-bold text-white">khanofkhan</h1>
+        </div>
+        <ul class="space-y-4 text-sm">
+          <li><a href="about.html" class="hover:underline">About Us</a></li>
+          <li><a href="terms.html" class="hover:underline">Terms & Conditions</a></li>
+          <li><a href="privacy.html" class="hover:underline">Privacy Policy</a></li>
+          <li><a href="adoption.html" class="hover:underline">Adoption & Community</a></li>
+          <li><a href="blockchain.html" class="hover:underline">Blockchain</a></li>
+          <li><a href="investing.html" class="hover:underline">Investing</a></li>
+          <li><a href="contacts.html" class="hover:underline">Contacts</a></li>
+        </ul>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="lg:col-span-2">
+        <h2 class="text-xl font-semibold text-white mb-4">Subscribe to Our Newsletter</h2>
+        <p class="text-sm mb-4">Stay updated with the latest news on crypto, investing, and blockchain from Khanofkhan.</p>
+        <form class="flex flex-col sm:flex-row gap-4">
+          <input
+            type="email"
+            placeholder="Enter your email"
+            class="w-full px-4 py-2 rounded border border-gray-500 bg-transparent text-white placeholder-gray-400"
+          />
+          <button
+            type="submit"
+            class="px-6 py-2 bg-green-500 hover:bg-green-600 text-white rounded transition"
+          >
+            Subscribe
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Bottom note -->
+    <div class="text-center text-xs text-gray-500 mt-12">&copy; 2025 Khanofkhan. All rights reserved.</div>
+
+    <!-- Scroll to Top Button -->
+    <div class="fixed bottom-4 right-4">
+      <a href="#" class="bg-green-500 text-white p-3 rounded-full shadow hover:bg-green-600 transition">
+        ▲
+      </a>
+    </div>
+    
+     <!-- 🔵 Crypto JS Logic -->
+  <script>
+    async function fetchCryptoPrices() {
+      try {
+        const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana,binancecoin,cardano&vs_currencies=usd&include_24hr_change=true');
+        const data = await res.json();
+
+        const cryptos = {
+  bitcoin: { name: 'Bitcoin', logo: 'https://assets.coingecko.com/coins/images/1/small/bitcoin.png' },
+  ethereum: { name: 'Ethereum', logo: 'https://assets.coingecko.com/coins/images/279/small/ethereum.png' },
+  solana: { name: 'Solana', logo: 'https://assets.coingecko.com/coins/images/4128/small/solana.png' },
+  binancecoin: { name: 'Binance Coin', logo: 'https://assets.coingecko.com/coins/images/825/small/binance-coin-logo.png' },
+  cardano: { name: 'Cardano', logo: 'https://assets.coingecko.com/coins/images/975/small/cardano.png' },
+};
+
+        const tickerHTML = Object.keys(cryptos).map(key => {
+          const coin = cryptos[key];
+          const price = data[key].usd;
+          const change = data[key].usd_24h_change.toFixed(2);
+          const isUp = change >= 0;
+
+          return `
+            <div class="flex items-center space-x-2">
+              <img src="${coin.logo}" alt="${coin.name}" class="w-5 h-5">
+              <strong>${coin.name}</strong>
+              <span>$${price.toLocaleString()}</span>
+              <span class="${isUp ? 'text-green-600' : 'text-red-600'}">
+                ${isUp ? '▲' : '▼'} ${Math.abs(change)}%
+              </span>
+            </div>
+          `;
+        }).join('');
+
+        document.getElementById('cryptoTicker').innerHTML = tickerHTML;
+        document.getElementById('cryptoTickerClone').innerHTML = tickerHTML;
+
+      } catch (err) {
+        console.error('Error loading crypto prices:', err);
+        document.getElementById('cryptoTicker').innerHTML = '<span class="text-red-600"></span>';
+      }
+    }
+
+    fetchCryptoPrices();
+    setInterval(fetchCryptoPrices, 60000); // update every 1 min
+  </script>
+    
+  </footer>
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+  });
+</script>
+  
+  
+</body>
+</html>
